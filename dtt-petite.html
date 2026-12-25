@@ -9,7 +9,7 @@
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
 <body>
-<nav><a target="_blank" rel="noopener noreferrer" href="/">AI Driven</a></nav>
+<nav><a href="/">AI Driven</a></nav>
 <h1>展示类型论（Displayed Type Theory）短导论</h1>
 <p>从一元参数性到半单纯类型的余归纳定义<br>围绕 Kolomatskaia–Shulman 的核心思想<br>2026 年 12 月 26 日</p>
 <p><strong>摘要</strong> 展示类型论（Displayed Type Theory，简称 dTT）是一种带有离散模式与单纯模式的多模态依值类型论。它的核心新意不是再增加一种普通类型构造子，而是引入受模态保护的展示操作：给定一个底元素，类型论能够表达“位于这个元素之上的展示元素”。这种操作可理解为一元参数性的部分内部化。借助它，dTT 可以把半单纯类型定义成一个展示余归纳类型：一个半单纯类型由其顶点类型，以及每个顶点处的展示切片组成（此处略去宇宙层级；论文中 \(\mathsf{SST}\) 位于比顶点类型更高的宇宙）。本文只围绕这条主线展开，解释展示、模态保护、décalage、展示余归纳与半单纯类型之间的关系，并概述其语义根据、与 Narya 实现的差异及能力边界。完整句法规则与语义证明请参阅原论文 [<a target="_blank" rel="noopener noreferrer" href="#ref-KS2025">1</a>]。</p>
