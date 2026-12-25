@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>(∞,1)-范畴的最短定义 | AI Driven</title>
+<style>body{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif;max-width:44em;margin:3em auto;padding:0 1.2em;line-height:1.8;color:#222}h1{font-size:1.8em;line-height:1.4;color:rgb(25,68,122)}h2{margin-top:1.6em;border-bottom:1px solid #ddd;padding-bottom:.2em}h3{margin-top:1.3em}a{color:rgb(25,68,122);word-break:break-all}table{border-collapse:collapse;margin:1em 0;font-size:.92em}th,td{border:1px solid #bbb;padding:5px 8px;text-align:left;vertical-align:top}th{background:#f2f2f2}nav{margin-bottom:2em}pre{background:#f7fafc;border:1px solid #ddd;padding:.8em;overflow-x:auto;line-height:1.5}code{font-family:"Noto Sans Mono CJK SC",monospace}blockquote{border-left:3px solid rgb(25,68,122);margin:1em 0;padding:.2em 1em;color:#444}.source{color:#555}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],packages:{'[+]':['amscd']}},loader:{load:['[tex]/amscd']}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<nav><a href="/">AI Driven</a></nav>
+<h1>(\(\infty,1\))-范畴的最短定义</h1>
+<p class="source">Mike Shulman，<em>The n-Category Café</em>。原文：<a target="_blank" rel="noopener noreferrer" href="https://golem.ph/category/2026/12/the_shortest_definition_of_1ca.html">The shortest definition of (∞,1)-category</a></p>
+<p>对于类型论（type theory）中的高阶范畴论（higher category
+theory）而言，这真是大事不断的一周，而且可能还未结束。几乎在同一时间，<a target="_blank" rel="noopener noreferrer" href="https://github.com/UlrikBuchholtz/classical-sst/tree/main">Ulrik
+Buchholtz</a> 与 <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.38271">Corinthia
+Aberlé</a> 宣布了同伦类型论（homotopy type theory，简称
+HoTT）中悬而未决的“无穷对象问题”（problem of infinite
+objects）的部分解；就在我写下这篇文章时，我又看到 <a target="_blank" rel="noopener noreferrer" href="https://github.com/olympichek/cubical-bonak">Valerii Huhnin</a>
+宣布了另一个解。这些解（目前）仍属部分解，因为它们都假设了额外公理——无论用于构造本身、正确性证明还是非平凡性证明。这一点与此前同样属于部分解的方案形成对比：双层类型论（two-level
+type theory）、单纯类型论（simplicial type
+theory）与展示类型论（displayed type
+theory）都是通过修改判断结构（judgmental structure）来实现的。</p>
+<p>不过，在琢磨 Aberlé 的构造时，Astra Kolomatskaia
+和我各自独立地意识到：一个类似的想法能在参数化/展示类型论（parametric/displayed
+type theory）中导出一个极其直接、简洁且优雅的 <span
+class="math inline">\((\infty,1)\)</span>-范畴定义。在我见过的“HoTT+X”框架下对高阶结构的所有定义中，这是我最喜欢的一个。</p>
+<p>先交代一点背景。对于在 HoTT
+中定义无穷相干高阶结构（infinitely-coherent higher
+structures）的问题，“无穷对象问题”是我最喜欢的叫法。它包含两个最基本、最著名的例子：半单纯类型（semi-simplicial
+types）与 <span class="math inline">\((\infty,1)\)</span>-范畴（<span
+class="math inline">\((\infty,1)\)</span>-categories），二者通常被视为“泛例”（generic）且彼此可相互定义。许多进路选择先构造半单纯类型（这也是
+Voevodsky 最初陈述该问题时采用的版本），而 Aberlé 则直接瞄准 <span
+class="math inline">\((\infty,1)\)</span>-范畴。其核心想法是：由类型和函数构成的范畴是严格结合且严格带单位元的，因此是完全相干的；于是，一个带复合运算的图（graph）是
+<span
+class="math inline">\((\infty,1)\)</span>-范畴，当且仅当它的米田嵌入（Yoneda
+embedding）是一个 <span
+class="math inline">\((\infty,1)\)</span>-函子。真正的困难在于如何在内部表达函数复合的无穷相干性，以及如何从正在定义的
+<span class="math inline">\((\infty,1)\)</span>-范畴概念中提取出 <span
+class="math inline">\((\infty,1)\)</span>-函子的概念。Aberlé 借助了 <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.30913">Jem Lord</a>
+研究过的一条反经典参数性公理（anti-classical parametricity
+axiom）来做到这一点。</p>
+<p>在思考如何改用判断参数化类型论（judgmentally parametric type
+theory）来表述这一想法时，Astra
+和我发现，它其实可以进一步简化为一个直接的 <span
+class="math inline">\((\infty,1)\)</span>-范畴余归纳定义（coinductive
+definition），完全不必涉及关于类型范畴的任何内容。其结果与我们此前给出的<a target="_blank" rel="noopener noreferrer" href="https://golem.ph/category/2024/04/semi-simplicial_types_part_ii_the_main_results.html">半单纯类型的余归纳定义</a>相似，但完全不需要了解任何“单纯理论”的东西。你唯一需要知道的概念就是切片范畴（slice
+categories）。</p>
+<p>设给定一个图 <span class="math inline">\(C\)</span>，即一个对象类型
+<span class="math inline">\(C_0\)</span>，以及一族态射类型 <span
+class="math inline">\(\mathrm{Hom}_C : C_0 \times C_0 \to
+\mathrm{Type}\)</span>。一个<strong>复合运算</strong>（composition
+operation）是一族函数 <span class="math inline">\(\mathrm{Hom}_C(y,z)
+\times \mathrm{Hom}_C(x,y) \to
+\mathrm{Hom}_C(x,z)\)</span>。有了它，我们就能定义下切片范畴（under-category）<span
+class="math inline">\(x/C\)</span> 的底层图：其对象为序对 <span
+class="math inline">\((y,f)\)</span>，其中 <span class="math inline">\(y
+\in C_0\)</span> 且 <span class="math inline">\(f \in
+\mathrm{Hom}_C(x,y)\)</span>；从 <span
+class="math inline">\((y,f)\)</span> 到 <span
+class="math inline">\((z,h)\)</span> 的态射为序对 <span
+class="math inline">\((g,e)\)</span>，其中 <span class="math inline">\(g
+\in \mathrm{Hom}_C(y,z)\)</span>，<span class="math inline">\(e\)</span>
+是 <span class="math inline">\(g \circ f = h\)</span>
+的见证。存在一个图态射（graph morphism）<span class="math inline">\(x/C
+\to C\)</span>，它将 <span class="math inline">\((y,f)\)</span> 送到
+<span class="math inline">\(y\)</span>，将 <span
+class="math inline">\((g,e)\)</span> 送到 <span
+class="math inline">\(g\)</span>。定义如下：</p>
+<p>称图 <span class="math inline">\(C\)</span> 是一个 <span
+class="math inline">\((\infty,1)\)</span>-<strong>半范畴</strong>（<span
+class="math inline">\((\infty,1)\)</span>-semicategory，即缺少恒等态射的范畴），如果：</p>
+<ol type="1">
+<li><span class="math inline">\(C\)</span> 具有一个复合运算；</li>
+<li>对每个 <span class="math inline">\(x \in C_0\)</span>，诱导出的图
+<span class="math inline">\(x/C\)</span> 是一个 <span
+class="math inline">\((\infty,1)\)</span>-半范畴，且图态射 <span
+class="math inline">\(x/C \to C\)</span> 是一个 <span
+class="math inline">\((\infty,1)\)</span>-半函子（<span
+class="math inline">\((\infty,1)\)</span>-semifunctor）。</li>
+</ol>
+<p>（当然，我们也完全可以改用上切片范畴 <span
+class="math inline">\(C/x\)</span>。）这是一个<a target="_blank" rel="noopener noreferrer" href="https://golem.ph/category/2011/07/coinductive_definitions.html">余归纳定义</a>：它用
+<span class="math inline">\((\infty,1)\)</span>-半范畴自身来定义 <span
+class="math inline">\((\infty,1)\)</span>-半范畴，就像我们可以把一条无穷数字流余归纳地定义为一个数字（头部）连同另一条无穷数字流（尾部）一样。</p>
+<p>该定义还涉及 <span
+class="math inline">\((\infty,1)\)</span>-半函子的概念。我们可以像
+Aberlé 那样，借助参数性从 <span
+class="math inline">\((\infty,1)\)</span>-半范畴的概念自动推导出半函子。但另一种选择是：在一元参数化类型论（unary
+parametric type
+theory，例如展示类型论）中——它为每个类型都赋予一种“依值”或“展示”版本——转而注意到切片图
+<span class="math inline">\(x/C\)</span> 自然地<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/1705.04296">展示</a>（displayed）在 <span
+class="math inline">\(C\)</span> 之上。这基本意味着，<span
+class="math inline">\(x/C\)</span> 的对象或态射按定义就是 <span
+class="math inline">\(C\)</span>
+的对象或态射连同额外结构。用这一术语表述，上述定义就变成：</p>
+<p>称图 <span class="math inline">\(C\)</span> 是一个 <span
+class="math inline">\((\infty,1)\)</span>-<strong>半范畴</strong>，如果：</p>
+<ol type="1">
+<li><span class="math inline">\(C\)</span> 具有一个复合运算；</li>
+<li>对每个 <span class="math inline">\(x \in
+C_0\)</span>，展示图（displayed graph）<span
+class="math inline">\(x/C\)</span> 是 <span
+class="math inline">\(C\)</span> 之上的一个展示 <span
+class="math inline">\((\infty,1)\)</span>-半范畴（displayed <span
+class="math inline">\((\infty,1)\)</span>-semicategory）。</li>
+</ol>
+<p>举例来说，我们来看看这一定义如何产生简单的结合律。设给定三个态射
+<span class="math inline">\(f \in \mathrm{Hom}_C(x,y)\)</span>、<span
+class="math inline">\(g \in \mathrm{Hom}_C(y,z)\)</span> 和 <span
+class="math inline">\(h \in \mathrm{Hom}_C(z,w)\)</span>。那么在 <span
+class="math inline">\(x/C\)</span> 中存在两个态射 <span
+class="math inline">\((g,1) : (y,f) \to (z,gf)\)</span> 与 <span
+class="math inline">\((h,1) : (z,gf) \to
+(w,h(gf))\)</span>，它们分别位于 <span class="math inline">\(g\)</span>
+和 <span class="math inline">\(h\)</span> 之上。由于 <span
+class="math inline">\(x/C\)</span> 是 <span
+class="math inline">\(C\)</span> 之上的展示 <span
+class="math inline">\((\infty,1)\)</span>-半范畴，它尤其必须具备一个位于
+<span class="math inline">\(C\)</span>
+的复合运算之上的“展示”复合运算（displayed composition
+operation）。因此，存在复合态射 <span class="math inline">\((h,1) \circ
+(g,1) = (hg,e) : (y,f) \to (w,h(gf))\)</span>。但按 <span
+class="math inline">\(x/C\)</span> 中态射的定义，<span
+class="math inline">\(e\)</span> 正是 <span class="math inline">\((hg)f
+= h(gf)\)</span> 的见证。</p>
+<p>接着，这条结合律同伦（associativity homotopy）<span
+class="math inline">\((hg)f = h(gf)\)</span> 本身又是 <span
+class="math inline">\((\infty,1)\)</span>-半范畴结构的一部分，因此每个
+<span class="math inline">\(x/C\)</span>
+也必须具备一条“展示”结合律。这便编码了 <span
+class="math inline">\(C\)</span> 的 Stasheff 五边形（Stasheff
+pentagon），依此类推。Astra 和我都在新发布的 <a target="_blank" rel="noopener noreferrer" href="https://narya.readthedocs.io/en/latest/parametricity.html#several-directions-of-parametricity">multidirectional
+Narya</a> 中编码了这个定义：我的<a target="_blank" rel="noopener noreferrer" href="https://gist.github.com/mikeshulman/1190afcad70b11927c69e214de664bd5">版本</a>推导出
+Stasheff 五边形的显式形式，而 <a target="_blank" rel="noopener noreferrer" href="https://gist.github.com/FrozenWinters/ffe72e89a44ad753fe2b086e1fd956bb">Astra
+的版本</a>则推导出一般的 <span class="math inline">\(n\)</span>
+元结合律性质（<span class="math inline">\(n\)</span>-ary associativity
+property）。</p>
+<p>一旦有了半范畴，就有<a target="_blank" rel="noopener noreferrer" href="https://nicolaikraus.github.io/docs/short_abstract_semicats_with_identities.pdf">许多方法</a>可以补上恒等态射，使其成为范畴。我最喜欢的是“单价
+Harpaz”（univalent Harpaz）方法：定义 <span class="math inline">\(f \in
+\mathrm{Hom}_C(x,y)\)</span> 为同构，如果与 <span
+class="math inline">\(f\)</span> 的前复合与后复合（pre- and
+post-composition）对任意 <span class="math inline">\(z\)</span>
+分别诱导出等价 <span class="math inline">\(\mathrm{Hom}_C(y,z) \to
+\mathrm{Hom}_C(x,z)\)</span> 与 <span
+class="math inline">\(\mathrm{Hom}_C(z,x) \to
+\mathrm{Hom}_C(z,y)\)</span><a href="#fn1" class="footnote-ref"
+id="fnref1" role="doc-noteref"><sup>1</sup></a>；然后称 <span
+class="math inline">\(C\)</span> 为 <span
+class="math inline">\((\infty,1)\)</span>-范畴，如果每个对象都是唯一一个同构的定义域（即此类同构构成的类型是可缩的，contractible）。除了给出恒等态射之外，这一条件还同时给出了单价性/完备性条件（univalence/completeness
+condition）。</p>
+<p>也许明天就会有人（或者某种“东西”）在完全不加额外公理的裸 HoTT
+中彻底解决无穷对象问题。几周前我还会押注这不可能；而现在看来它似乎颇有可能。但即便真的存在这样的解，除非它比我预想的简单得多，否则我觉得上述余归纳定义依然非常值得推荐：它简洁、优雅且自洽。几年前
+Emily Riehl 曾写过一篇<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2302.07855">论文</a>，质疑综合方法（synthetic
+methods）能否让 <span
+class="math inline">\(\infty\)</span>-范畴论变得能让本科生上手；而这是我见过的第一个让我真正相信“这或许可能”的定义。</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li
+id="fn1"><p>译注：原文中前后复合与两个映射的排列顺序对调，译文按实际复合方向对应排列。<a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</body>
+</html>
