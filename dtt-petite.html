@@ -11,8 +11,8 @@
 <body>
 <nav><a target="_blank" rel="noopener noreferrer" href="/">AI Driven</a></nav>
 <h1>展示类型论（Displayed Type Theory）短导论</h1>
-<p>从一元参数性到半单纯类型的余归纳定义<br>围绕 Kolomatskaia–Shulman 的核心思想<br>2026 年 12 月 26 日（dTT_petite v7）</p>
-<p><strong>摘要</strong> 展示类型论（Displayed Type Theory，简称 dTT）是一种带有离散模式与单纯模式的多模态依值类型论。它的核心新意不是再增加一种普通类型构造子，而是引入受模态保护的展示操作：给定一个底元素，类型论能够表达“位于这个元素之上的展示元素”。这种操作可理解为一元参数性的部分内部化。借助它，dTT 可以把半单纯类型定义成一个展示余归纳类型：一个半单纯类型由其顶点类型，以及每个顶点处的展示切片组成（此处略去宇宙层级；论文中 \(\mathsf{SST}\) 位于比顶点类型更高的宇宙）。本文只围绕这条主线展开，解释展示、模态保护、décalage、展示余归纳与半单纯类型之间的关系，并概述其语义根据、与 Narya 原型的差异及能力边界。完整句法规则与语义证明请参阅原论文 [<a target="_blank" rel="noopener noreferrer" href="#ref-KS2025">1</a>]。</p>
+<p>从一元参数性到半单纯类型的余归纳定义<br>围绕 Kolomatskaia–Shulman 的核心思想<br>2026 年 12 月 26 日</p>
+<p><strong>摘要</strong> 展示类型论（Displayed Type Theory，简称 dTT）是一种带有离散模式与单纯模式的多模态依值类型论。它的核心新意不是再增加一种普通类型构造子，而是引入受模态保护的展示操作：给定一个底元素，类型论能够表达“位于这个元素之上的展示元素”。这种操作可理解为一元参数性的部分内部化。借助它，dTT 可以把半单纯类型定义成一个展示余归纳类型：一个半单纯类型由其顶点类型，以及每个顶点处的展示切片组成（此处略去宇宙层级；论文中 \(\mathsf{SST}\) 位于比顶点类型更高的宇宙）。本文只围绕这条主线展开，解释展示、模态保护、décalage、展示余归纳与半单纯类型之间的关系，并概述其语义根据、与 Narya 实现的差异及能力边界。完整句法规则与语义证明请参阅原论文 [<a target="_blank" rel="noopener noreferrer" href="#ref-KS2025">1</a>]。</p>
 <h2 id="sec1">1 问题从哪里来：半单纯类型需要无穷多层数据</h2>
 <h3 id="sec1-1">1.1 半单纯对象是什么</h3>
 <p>先暂时不谈 dTT。一个半单纯对象（semi-simplicial object）可以理解为一套按维数排列的单纯形数据：</p>
@@ -179,7 +179,7 @@ B^{\mathsf{disp}}(a,a',f(a)).\]</p>
 <p>展示余归纳类型把这个想法推广了一步：析构子的输出不一定是一个普通的同类型数据，它可以是当前余归纳对象之上的展示数据。</p>
 <p>更具体地说，一个展示余归纳定义有“头部数据”和依赖头部的“尾部数据”；尾部属于正在定义的余归纳类型的展示版本。它类似于带索引的 \(M\)-类型，但尾部输出的是展示在原对象之上的结构。</p>
 <h3 id="sec5-2">5.2 半单纯类型的两个析构字段</h3>
-<p>现在可以给出 dTT 最核心的定义。先把两个模式和宇宙层级写清楚。用 \(\mathsf{Type}^{\mathsf{sm}}_{\ell}\) 表示单纯模式中第 \(\ell\) 层的宇宙，用 \(\mathsf{Type}^{\mathsf{dm}}_{\ell}\) 表示离散模式中的相应宇宙。论文中的类型形成与析构字段具有如下模式和层级轮廓：</p>
+<p>现在可以给出 dTT 最核心的定义。先写明两个模式和宇宙层级。用 \(\mathsf{Type}^{\mathsf{sm}}_{\ell}\) 表示单纯模式中第 \(\ell\) 层的宇宙，用 \(\mathsf{Type}^{\mathsf{dm}}_{\ell}\) 表示离散模式中的相应宇宙。论文中的类型形成与析构字段具有如下模式和层级轮廓：</p>
 <p>\[\mathsf{SST}_{\ell}:\mathsf{Type}^{\mathsf{sm}}_{\ell+1},
 \qquad
 \mathsf z:\prod_{A:\mathsf{SST}_{\ell}}\mathsf{Type}^{\mathsf{sm}}_{\ell},
@@ -200,22 +200,22 @@ def SST : Type := codata [
 | X .z : Type
 | X .s : (X .z) -&gt; SST^^(d) X
 ]</code></pre>
-<p>这里展示上标的 ASCII 记法是 <code>^^(d)</code>。当前 Narya 0.1 官方文档仍以 <code>option dtt</code> 展示这一配置及 SST 例子，因此这段代码是有文档依据的语法示例，而不是虚构的伪语法 [<a target="_blank" rel="noopener noreferrer" href="#ref-NaryaDTT">5</a>, <a target="_blank" rel="noopener noreferrer" href="#ref-NaryaHigher">8</a>]。</p>
-<p>必须把论文发表时的原型状态与当前实现区分开。论文 §5.1 描述的是当时的 Narya 原型：它尚无模态，因此 display 的类型检查会清空整个上下文；它已经有对称操作；display 的计算规则只在定义同构意义下成立 [<a target="_blank" rel="noopener noreferrer" href="#ref-KS2025">1</a>]。这是一段有明确时间背景的历史描述，不能再直接当作当前 Narya 的功能说明。</p>
-<p>当前 Narya 0.1 文档把</p>
+<p>这里展示上标的 ASCII 记法是 <code>^^(d)</code>。Narya 0.1 文档以 <code>option dtt</code> 给出这一配置及 SST 例子 [<a target="_blank" rel="noopener noreferrer" href="#ref-NaryaDTT">5</a>, <a target="_blank" rel="noopener noreferrer" href="#ref-NaryaHigher">8</a>]。</p>
+<p>必须把论文发表时的原型状态与后来的实现区分开。论文 §5.1 描述的是当时的 Narya 原型：它尚无模态，因此 display 的类型检查会清空整个上下文；它已经有对称操作；display 的计算规则只在定义同构意义下成立 [<a target="_blank" rel="noopener noreferrer" href="#ref-KS2025">1</a>]。这是有明确时间背景的历史描述，不能直接当作 Narya 0.1 的功能说明。</p>
+<p>截至 2026 年 12 月 26 日，Narya 0.1 文档把</p>
 <pre><code>option dtt</code></pre>
 <p>定义为以下配置的简写：</p>
 <pre><code>option parametric d := 1 (external)
 and modal := tconn (discrete := d)</code></pre>
-<p>也就是说，它启用一元外部参数性，并采用以方向 \(d\) 为离散方向的 <code>tconn</code> 模态理论。官方模态表将 \(\triangle\square\) 列为该模式理论在一元情形下的参数性保护模态（parametricity locker）；外部参数性文档也明确说明，参数性操作可作用于处在适当模态锁中的项 [<a target="_blank" rel="noopener noreferrer" href="#ref-NaryaDTT">5</a>, <a target="_blank" rel="noopener noreferrer" href="#ref-NaryaExternal">6</a>, <a target="_blank" rel="noopener noreferrer" href="#ref-NaryaModal">7</a>]。因此，当前的 <code>option dtt</code> 已经具有模态保护的外部参数性；“没有模态、display 清空整个上下文”只适用于论文描述的早期原型。</p>
-<p>当前官方文档列出的 Narya 与论文 dTT 的主要差异是：</p>
+<p>也就是说，它启用一元外部参数性，并采用以方向 \(d\) 为离散方向的 <code>tconn</code> 模态理论。官方模态表将 \(\triangle\square\) 列为该模式理论在一元情形下的参数性保护模态（parametricity locker）；外部参数性文档也明确说明，参数性操作可作用于处在适当模态锁中的项 [<a target="_blank" rel="noopener noreferrer" href="#ref-NaryaDTT">5</a>, <a target="_blank" rel="noopener noreferrer" href="#ref-NaryaExternal">6</a>, <a target="_blank" rel="noopener noreferrer" href="#ref-NaryaModal">7</a>]。因此，Narya 0.1 的 <code>option dtt</code> 已经具有模态保护的外部参数性；“没有模态、display 清空整个上下文”只适用于论文描述的早期原型。</p>
+<p>Narya 0.1 文档列出的实现与论文 dTT 的主要差异是：</p>
 <ol>
 <li><strong>对称操作：</strong> Narya 有对称操作；论文中的 dTT 则刻意不加入对称操作。对称操作也正是 Narya 能更直接地处理 \(\mathsf{SST}^{\mathsf{disp}}\) 及相关展示余递归的原因之一。</li>
-<li><strong>Display 的计算强度：</strong> Narya 中的 display（即一元参数性）只计算到同构；应用于 \(\mathsf{Type}\) 时，则只计算到同构意义下的 retract（<em>retract up to isomorphism</em>）。这里的 retract 保留范畴论术语：它指由一对映射表达的可缩回关系，其中复合为恒等映射；不要将它译作拓扑学意义上的“收缩”。论文 dTT 中相应的计算规则则是定义等式。</li>
+<li><strong>Display 的计算强度：</strong> Narya 中的 display（即一元参数性）只计算到同构；应用于 \(\mathsf{Type}\) 时，则只计算到同构意义下的 retract（<em>retract up to isomorphism</em>）。这里的 retract 保留范畴论术语：它指由一对映射表达的可缩回关系，其中复合为恒等映射；这里的 retract 是范畴论术语，不宜理解为拓扑学意义上的“收缩”。论文 dTT 中相应的计算规则则是定义等式。</li>
 <li><strong>退化操作的记法：</strong> 这是语法差异而不是数学差异。Narya 的通用退化操作必须加括号，例如写作 \(A^{(d)}\)（ASCII 记法中对应 <code>A^^(d)</code>），而不能省略括号写成 \(A^d\)。</li>
 </ol>
-<p>这些差异以当前 Narya 0.1 的 “Displayed type theory” 文档为准 [<a target="_blank" rel="noopener noreferrer" href="#ref-NaryaDTT">5</a>]。Narya 示例中统一写作 <code>Type</code> 的宇宙记法，也不应被误解为本文展示的完整宇宙层级句法已经在实现中得到逐项对应。</p>
-<p>最后，当前 Narya 文档明确说明：归纳类型与余归纳类型中的递归出现尚未进行严格正性检查；普通递归函数尚无终止性检查；此外，尚未实现生产性检查器（productivity checker）[<a target="_blank" rel="noopener noreferrer" href="#ref-NaryaData">9</a>, <a target="_blank" rel="noopener noreferrer" href="#ref-NaryaCodata">10</a>, <a target="_blank" rel="noopener noreferrer" href="#ref-NaryaMutual">11</a>]。因此，示例代码通过 Narya 当前的语法和类型检查，只说明它符合该实现目前接受的规则，不能读成一致性、严格正性、终止性或生产性的证明，也不能据此推出论文所猜想的规范性与类型检查可判定性。</p>
+<p>这些差异见 Narya 0.1 的 “Displayed type theory” 文档 [<a target="_blank" rel="noopener noreferrer" href="#ref-NaryaDTT">5</a>]。Narya 示例中统一写作 <code>Type</code> 的宇宙记法，也不应被误解为本文展示的完整宇宙层级句法已经在实现中得到逐项对应。</p>
+<p>最后，Narya 0.1 文档说明：归纳类型与余归纳类型中的递归出现尚未进行严格正性检查；普通递归函数尚无终止性检查；此外，尚未实现生产性检查器（productivity checker）[<a target="_blank" rel="noopener noreferrer" href="#ref-NaryaData">9</a>, <a target="_blank" rel="noopener noreferrer" href="#ref-NaryaCodata">10</a>, <a target="_blank" rel="noopener noreferrer" href="#ref-NaryaMutual">11</a>]。因此，即使示例代码通过 Narya 的语法和类型检查，也只说明它符合该实现接受的规则；这不能证明一致性、严格正性、终止性或生产性，也不能推出论文所猜想的规范性与类型检查可判定性。</p>
 <ol>
 <li>对每个半单纯类型 \(A:\mathsf{SST}\)，析构子 \(\mathsf z\) 给出一个类型\[ A_0:=\mathsf z(A), \]它就是 \(A\) 的顶点类型。</li>
 <li>对每个顶点 \(x:A_0\)，析构子 \(\mathsf s\) 给出一个展示在 \(A\) 之上的半单纯类型\[ \mathsf s(A,x):\mathsf{SST}^{\mathsf{disp}}(A). \]这称为 \(A\) 在首顶点 \(x\) 处的切片。</li>
@@ -273,7 +273,7 @@ d_2(\sigma)=f_{01}.\]</p>
 <p>因此，“两个析构字段定义全部维度”的原因不是一个几何比喻本身，而是 dTT 的展示余归纳规则保证了这个几何递归能够成为合法的类型论定义。圆锥图像帮助我们看见为什么规则应当如此；真正的形式化依据则是展示类型与展示余归纳的计算规则。</p>
 <h3 id="sec6-6">6.6 为什么这不是在定义一个普通范畴</h3>
 <p>半单纯类型没有退化映射，因此没有自动给出恒等边。它首先是一种组织顶点、边、三角形和更高维单纯形的结构。</p>
-<p>如果再对某个半单纯对象要求适当的 Segal 条件，即对每个 \(n\ge 2\)，Segal 映射 \(X_n\to\) 相应脊柱（spine）图表的同伦极限（由 \(n\) 条连续可复合边及其相接顶点组成）为等价，那么才得到非单位的高阶范畴式结构（semi-Segal 口径）。若还要单位，则需要另外的退化数据；完备性也须先有退化结构、能按通常方式陈述对象路径与对象间等价的对应之后，才能另行要求，不能在无退化的半单纯对象上只靠补一句完备性条件得到。</p>
+<p>如果再对某个半单纯对象要求适当的 Segal 条件，即对每个 \(n\ge 2\)，Segal 映射 \(X_n\to\) 相应脊柱（spine）图表的同伦极限（由 \(n\) 条连续可复合边及其相接顶点组成）为等价，那么才得到非单位的高阶范畴式结构（semi-Segal 意义下）。若还要单位，则需要另外的退化数据；完备性也须先有退化结构、能按通常方式陈述对象路径与对象间等价的对应之后，才能另行要求，不能在无退化的半单纯对象上直接附加完备性条件得到。</p>
 <p>所以：</p>
 <p>\[\text{半单纯类型}
 \quad\neq\quad
@@ -312,18 +312,18 @@ d_2(\sigma)=f_{01}.\]</p>
 <p>\[X_0\longleftarrow X_1\longleftarrow X_2
 \longleftarrow\cdots.\]</p>
 <p>但须区分两种塔：一般的类型塔只要求相邻映射存在；构造终余代数实际需要的是<em>纤维化塔</em>，即相邻映射均为纤维化的塔的极限。因此，构造 dTT 模型需要的是可数逆序纤维化塔的极限。原论文进一步利用余点端函子的条件，构造展示余归纳类型所需的终余代数。</p>
-<p>这一点的地位需要说清楚：</p>
+<p>须区分这一假设的地位：</p>
 <ul>
 <li>可数逆序纤维化塔的极限是<strong>语义模型的额外结构</strong>；</li>
 <li>它不是 dTT 句法中新增的普通类型构造子；</li>
-<li>具体构造的条件须完整列出（MSCS 2025 正式版 Theorem 36；在 arXiv:2311.18781 预印本中对应 Theorem 4.45）：范畴有终对象；纤维化对拉回稳定；余点自然变换满足 Quillen 预纤维化（Quillen pre-fibration）条件；存在可数逆序纤维化塔的极限；并且端函子 \(F\) 保持这些极限。缺一不可，不能只提拉回稳定性。</li>
+<li>具体构造需要以下条件（MSCS 2025 正式版 Theorem 36；在 arXiv:2311.18781 预印本中对应 Theorem 4.45）：范畴有终对象；纤维化对拉回稳定；余点自然变换满足 Quillen 预纤维化（Quillen pre-fibration）条件；存在可数逆序纤维化塔的极限；并且端函子 \(F\) 保持这些极限。</li>
 </ul>
 <p>本文不展开该定理的完整证明；理解 dTT 的核心机制并不需要先掌握该证明。</p>
 <h3 id="sec7-4">7.4 为什么能覆盖任意 ∞-拓扑斯</h3>
 <p>Shulman 的模型拓扑斯结果 [<a target="_blank" rel="noopener noreferrer" href="#ref-Shulman2019">2</a>] 表明，任意 \(\infty\)-拓扑斯都可以在适当意义下由带有相应可数逆序纤维化塔极限结构的类型论模型呈现。将这样的模型代入上面的语义构造，就得到 dTT 在该 \(\infty\)-拓扑斯中的解释。</p>
 <p>所以，“dTT 能用于任意 \(\infty\)-拓扑斯”并不是说它没有模型论假设，而是说：这些假设可以通过适当的类型论模型为任意 \(\infty\)-拓扑斯提供。</p>
 <p>这也是 dTT 只做部分内部参数化的主要收益之一：它避免把语义局限在完整立方对象的模型中。</p>
-<p>还有一个不能省略的结果：原论文进一步证明，在指定宇宙层级及相应小性条件下，\(\mathsf{SST}\) 经 \(\diamond\) 送入离散模式后，具有分类 Reedy 纤维化半单纯对象的性质。这里的小性条件须点明：是每一维 \(X_n\) 相对于其匹配对象 \(M_nX\) 的小性（即 \(X_n\to M_nX\) 在指定宇宙层级内），而不是笼统的整体小性。直观地说，给定一个满足这种逐维小性条件的 Reedy 纤维化半单纯图，就可以由一个到该分类对象的映射来分类；拉回通用图即可恢复原来的图。这个分类性质是原论文单独证明的正确性定理（见 arXiv 预印本相关小节，如 §4.5.5 与 §4.12 处的讨论），不是仅凭写出两个余归纳析构字段就自动得到的。</p>
+<p>另一个重要结果是：原论文进一步证明，在指定宇宙层级及相应小性条件下，\(\mathsf{SST}\) 经 \(\diamond\) 送入离散模式后，具有分类 Reedy 纤维化半单纯对象的性质。这里的小性条件是每一维 \(X_n\) 相对于其匹配对象 \(M_nX\) 的小性（即 \(X_n\to M_nX\) 在指定宇宙层级内），而不是笼统的整体小性。直观地说，给定一个满足这种逐维小性条件的 Reedy 纤维化半单纯图，就可以由一个到该分类对象的映射来分类；拉回通用图即可恢复原来的图。这个分类性质是原论文单独证明的正确性定理（见 arXiv 预印本相关小节，如 §4.5.5 与 §4.12 处的讨论），不是仅凭写出两个余归纳析构字段就自动得到的。</p>
 <h2 id="sec8">8 dTT 给了我们什么，又没有自动给什么</h2>
 <p>现在可以把整条思路收拢起来：</p>
 <p>\[\boxed{
@@ -355,7 +355,8 @@ d_2(\sigma)=f_{01}.\]</p>
 <li><strong>展示余归纳：</strong> 单纯模式中的 \(\mathsf{SST}\) 由顶点类型及每个顶点上的展示切片组成；离散模式中的分类对象是 \(\diamond\mathsf{SST}\)。几何上的“以首顶点为锥顶”使这两个析构字段能够递归地生成所有维度。</li>
 </ol>
 <p>如果只抓住这三句话，就抓住了 dTT 的设计核心。Reedy 语义、可数逆序极限和具体句法规则，是让这一设计严格成立的技术基础；它们应当帮助我们理解核心，而不应取代核心。</p>
-<h2 id="refs">参考文献</h2><ol>
+<h2 id="refs">参考文献</h2>
+<p>以下 Narya 0.1 文档均为 2026 年 12 月 26 日查阅的版本。</p><ol>
 <li id="ref-KS2025">A. Kolomatskaia and M. Shulman, <em>Displayed Type Theory and Semi-Simplicial Types</em>, Mathematical Structures in Computer Science, 35 (2025), e34. <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1017/S096012952510025X">doi:10.1017/S096012952510025X</a>. Also available as <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2311.18781">arXiv:2311.18781</a>.</li>
 <li id="ref-Shulman2019">M. Shulman, <em>All \((\infty,1)\)-toposes have strict univalent universes</em>, 2019. <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/1904.07004">arXiv:1904.07004</a>.</li>
 <li id="ref-Shulman2015">M. Shulman, <em>Univalence for inverse diagrams and homotopy canonicity</em>, Mathematical Structures in Computer Science, 25(5) (2015), 1203–1277.</li>
