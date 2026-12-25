@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoa 原理的来龙去脉 | AI Driven</title>
+<style>body{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif;max-width:44em;margin:3em auto;padding:0 1.2em;line-height:1.8;color:#222}h1{font-size:1.8em;line-height:1.4;color:rgb(25,68,122)}h2{margin-top:1.6em;border-bottom:1px solid #ddd;padding-bottom:.2em}h3{margin-top:1.3em}a{color:rgb(25,68,122);word-break:break-all}table{border-collapse:collapse;margin:1em 0;font-size:.92em}th,td{border:1px solid #bbb;padding:5px 8px;text-align:left;vertical-align:top}th{background:#f2f2f2}nav{margin-bottom:2em}pre{background:#f7fafc;border:1px solid #ddd;padding:.8em;overflow-x:auto;line-height:1.5}code{font-family:"Noto Sans Mono CJK SC",monospace}blockquote{border-left:3px solid rgb(25,68,122);margin:1em 0;padding:.2em 1em;color:#444}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],packages:{'[+]':['amscd']}},loader:{load:['[tex]/amscd']}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<nav><a href="/">AI Driven</a></nav>
+<h1>Phoa 原理的来龙去脉</h1>
+<p>历史、动机与应用<br>2026 年 12 月 26 日</p>
+<p><strong>摘要</strong> Phoa 原理（Phoa's principle）是合成论域理论（synthetic domain theory, SDT）、合成拓扑和抽象 Stone 对偶（abstract Stone duality, ASD）中的一条重要原则。它刻画区间对象的内部自映射：每个内部自映射都单调，并由两个端点的取值决定。本文先给出一般区间上的精确定义，再介绍有界分配格上的插值公式。随后梳理其历史脉络，并说明典型模型、应用和适用条件。</p>
+<h2 data-number="1" id="sec:intro"><span
+class="header-section-number">1</span> 一句话：它到底在说什么</h2>
+<p>经典 Sierpiński 空间 <span class="math inline">\(\mathbb
+S=\{0,1\}\)</span> 只有三个连续自映射：常值 <span
+class="math inline">\(0\)</span>、恒等映射和常值 <span
+class="math inline">\(1\)</span>。交换两个点的映射不连续。</p>
+<p>合成数学把这一现象放到范畴或类型论宇宙内部讨论。我们选取一个对象，作为
+Sierpiński
+空间或开命题分类器的合成替身。不同理论使用不同对象和记号。常见记号包括
+<span class="math inline">\(\Omega\)</span>、<span
+class="math inline">\(\Sigma\)</span>、<span
+class="math inline">\(\mathbb I\)</span> 和 <span
+class="math inline">\(\mathrm{Open}\)</span>，但它们并不是同一对象的不同名字。</p>
+<p>通常，<span class="math inline">\(\Omega\)</span>
+是子对象分类器或命题分类器；<span class="math inline">\(\Sigma\)</span>
+可以是 <span class="math inline">\(\Omega\)</span> 的一个 dominance
+子对象；<span class="math inline">\(\mathbb I\)</span>
+表示区间对象；<span class="math inline">\(\mathrm{Open}\)</span>
+表示合成拓扑中的开命题类型。它们之间是否存在同构、嵌入或其他关系，要由具体模型和公理决定。</p>
+<p>以下讨论的是所选范畴中的<strong>内部映射</strong>。例如，若载体是
+<span class="math inline">\(\Sigma\)</span>，我们讨论的是内部自映射
+<span
+class="math inline">\(\Sigma\to\Sigma\)</span>，而不是底层集合上的任意外部函数。</p>
+<div class="defi">
+<p><strong>定义 1</strong> (<span
+class="math inline">\(01\)</span>-有界交半格). <em>一个 <strong><span
+class="math inline">\(01\)</span>-有界交半格</strong>（<span
+class="math inline">\(01\)</span>-bounded meet-semilattice）是一个四元组
+<span class="math inline">\((L,\wedge,\bot,\top)\)</span>，其中 <span
+class="math inline">\(L\)</span> 为对象（集合/类型），<span
+class="math inline">\(\wedge:L\times L\to L\)</span>
+为二元运算（称为<strong>交</strong>，meet），<span
+class="math inline">\(\bot,\top\in L\)</span>
+为常元（分别称为<strong>底元/最小元</strong>与<strong>顶元/最大元</strong>），满足以下公理（对任意
+<span class="math inline">\(x,y,z\in L\)</span>）：</em></p>
+<ol>
+<li><p><em><strong>结合律</strong>：<span class="math inline">\((x\wedge
+y)\wedge z = x\wedge(y\wedge z)\)</span>；</em></p></li>
+<li><p><em><strong>交换律</strong>：<span class="math inline">\(x\wedge
+y = y\wedge x\)</span>；</em></p></li>
+<li><p><em><strong>幂等律</strong>：<span class="math inline">\(x\wedge
+x = x\)</span>；</em></p></li>
+<li><p><em><strong><span class="math inline">\(\top\)</span>
+是单位元</strong>：<span class="math inline">\(x\wedge\top =
+x\)</span>；</em></p></li>
+<li><p><em><strong><span class="math inline">\(\bot\)</span>
+是零元/吸收元</strong>：<span class="math inline">\(x\wedge\bot =
+\bot\)</span>。</em></p></li>
+</ol>
+<p><em>交运算在 <span class="math inline">\(L\)</span> 上诱导关系 <span
+class="math display">\[
+x\le y\quad\Longleftrightarrow\quad x\wedge y=x.
+\]</span> 该关系是偏序。交 <span class="math inline">\(x\wedge
+y\)</span> 是 <span class="math inline">\(x,y\)</span>
+的最大下界。因此，对每个 <span class="math inline">\(x\in
+L\)</span>，都有 <span class="math inline">\(\bot\le
+x\le\top\)</span>。</em></p>
+<p><em>等价地，<span
+class="math inline">\(01\)</span>-有界交半格也可以定义为带有最小元和最大元、且任意两元素都有最大下界的偏序集。这里的“<span
+class="math inline">\(01\)</span>-有界”表示同时有底元 <span
+class="math inline">\(\bot\)</span> 和顶元 <span
+class="math inline">\(\top\)</span>。它们也常记为 <span
+class="math inline">\(0\)</span> 和 <span
+class="math inline">\(1\)</span>。交半格本身不预设并运算 <span
+class="math inline">\(\vee\)</span> 或分配律。</em></p>
+</div>
+<p>在单纯类型论语境中，本文所说的区间对象是一个集合（<span
+class="math inline">\(0\)</span>-型），这是 Pugh–Sterling
+定义区间时采用的条件（Definition 2.1）<a target="_blank" rel="noopener noreferrer" href="#ref-ps25">[7]</a>。因此，由交运算定义的序关系是命题值关系。若在一般范畴中讨论，则应将其理解为相应的内部偏序结构。</p>
+<div class="defi">
+<p><strong>定义 2</strong> (Phoa 原理的一般形式). <em>设 <span
+class="math inline">\(I\)</span> 是一个 <span
+class="math inline">\(01\)</span>-有界交半格，底元和顶元记为 <span
+class="math inline">\(0\)</span>、<span
+class="math inline">\(1\)</span>。由交运算诱导偏序 <span
+class="math display">\[
+i\le j\quad\Longleftrightarrow\quad i\wedge j=i.
+\]</span> 记 <span class="math inline">\(\text{𝟚}=\{0,1\}\)</span>（带序
+<span class="math inline">\(0&lt;1\)</span>），并令端点嵌入为 <span
+class="math display">\[
+e:\text{𝟚}\hookrightarrow I,\qquad e(0)=0,\quad e(1)=1.
+\]</span> 定义边界求值映射 <span class="math display">\[
+\partial_I:I^I\longrightarrow I\times I,\qquad
+\partial_I(\alpha)=\bigl(\alpha(0),\alpha(1)\bigr),
+\]</span> 以及有序端点对所成的子对象 <span class="math display">\[
+\Delta_I^2=\{(u,v)\in I\times I\mid u\le v\}.
+\]</span></em></p>
+<p><em>称 <span class="math inline">\(I\)</span> 满足 <strong>Phoa
+原理</strong>，如果以下两个等价条件成立：</em></p>
+<ol>
+<li><p><em>每个内部自映射 <span class="math inline">\(\alpha:I\to
+I\)</span> 都单调，并且端点嵌入 <span
+class="math inline">\(e:\text{𝟚}\hookrightarrow I\)</span> 是一个 <span
+class="math inline">\(I\)</span>-满态射（<span
+class="math inline">\(I\)</span>-epimorphism）。这里的 <span
+class="math inline">\(I\)</span>-满性是相对范畴条件：对任意 <span
+class="math inline">\(g,h:I\to I\)</span>，若 <span
+class="math inline">\(g\circ e=h\circ e\)</span>，则 <span
+class="math inline">\(g=h\)</span>。也就是说，两个内部自映射若在两个端点取值相同，就必须相等；它表达由端点值确定自映射的唯一性，不能误读为底层集合映射的满射。</em></p></li>
+<li><p><em>边界求值映射 <span class="math inline">\(\partial_I\)</span>
+是一个嵌入，而且它的像恰好是 <span
+class="math inline">\(\Delta_I^2\)</span>。因此 <span
+class="math display">\[
+I^I\cong\Delta_I^2.
+\]</span></em></p></li>
+</ol>
+<p><em>Pugh–Sterling 证明了这两个表述等价，并将其作为一般区间上的 Phoa
+原理定义（Definition 5.1）<a target="_blank" rel="noopener noreferrer" href="#ref-ps25">[7]</a>。第一种表述强调单调性和相对满性；第二种表述说明，自映射由端点值唯一决定，而且每一对有序端点值都能实现。</em></p>
+</div>
+<p>若进一步假设 <span class="math inline">\(I\)</span> 是有界分配格，则
+Phoa 原理等价于线性插值公式： <span
+class="math display">\[\begin{equation}
+\label{eq:phoa}
+\alpha(x)=\alpha(0)\vee\bigl(x\wedge\alpha(1)\bigr)
+=\alpha(1)\wedge\bigl(x\vee\alpha(0)\bigr).
+\end{equation}\]</span> 这里的并运算 <span
+class="math inline">\(\vee\)</span>
+和分配律是额外结构，不能把这条公式直接当作一般区间的定义。本文在需要格插值公式时，才额外假设有界分配律。</p>
+<p>该公式也给出一个 retract 结构。令 <span class="math display">\[
+s:I^I\to I\times I,\quad s(\alpha)=(\alpha(0),\alpha(1)),
+\]</span> 并定义 <span class="math display">\[
+r:I\times I\to I^I,\quad r(u,v)(x)=u\vee(x\wedge v).
+\]</span> 插值公式给出 <span class="math inline">\(r\circ
+s=\mathrm{id}_{I^I}\)</span>。反向复合为 <span class="math display">\[
+(s\circ r)(u,v)=(u,u\vee v).
+\]</span> 因此，<span class="math inline">\(s\circ r\)</span>
+把任意端点对送到有序端点对，并且在 <span
+class="math inline">\(\Delta_I^2\)</span> 上等于恒等映射。Bauer
+的讲义采用另一种回缩公式，见第 <a target="_blank" rel="noopener noreferrer" href="#sec:bauer"
+data-reference-type="ref" data-reference="sec:bauer">2.5</a> 节。</p>
+<div class="rem">
+<p><strong>注 3</strong> (如何直观理解 retract). <em>设 <span
+class="math inline">\(A\)</span>、<span class="math inline">\(B\)</span>
+是某个范畴中的对象。若存在态射 <span class="math display">\[
+s:A\to B,\qquad r:B\to A,\qquad r\circ s=\mathrm{id}_A,
+\]</span> 则称 <span class="math inline">\(A\)</span> 是 <span
+class="math inline">\(B\)</span> 的一个 retract。这里 <span
+class="math inline">\(s\)</span> 是截面，<span
+class="math inline">\(r\)</span> 是回缩映射；<span
+class="math inline">\(s\)</span> 是分裂单态射，<span
+class="math inline">\(r\)</span> 是分裂满态射（split
+epimorphism）。</em></p>
+<p><em>复合 <span class="math inline">\(p=s\circ r:B\to B\)</span>
+是幂等映射： <span class="math display">\[
+p\circ p=p.
+\]</span> 因此，<span class="math inline">\(A\)</span> 与 <span
+class="math inline">\(B\)</span> 中被 <span
+class="math inline">\(p\)</span> 固定的部分相对应。retract
+比普通子对象结构更强，但不必是同构。</em></p>
+<p><em><strong>性质传递需要额外条件。</strong> 若 <span
+class="math inline">\(A\)</span> 是 <span
+class="math inline">\(B\)</span> 的拓扑 retract，则 <span
+class="math inline">\(r:B\to A\)</span>
+是连续满射。因此，紧性和连通性可以由 <span
+class="math inline">\(B\)</span> 传给 <span
+class="math inline">\(A\)</span>。若 <span
+class="math inline">\(B\)</span> 具有不动点性质，则对 <span
+class="math inline">\(A\)</span> 上的连续自映射 <span
+class="math inline">\(f\)</span>，考察 <span
+class="math inline">\(s\circ f\circ r:B\to B\)</span>，即可推出 <span
+class="math inline">\(A\)</span> 也有不动点性质。</em></p>
+<p><em>链完备性需要 <span class="math inline">\(s,r\)</span>
+与序结构相容；可枚举性和可计算性则需要它们具有有效编码或可计算性。不能仅凭范畴中的
+retract 关系推出这些性质。这里的 retract
+也不是度量空间中的压缩映射。</em></p>
+</div>
+<div id="rem:misread" class="rem">
+<p><strong>注 4</strong> (不要误读). <em>Phoa
+原理不是说“每个函数都连续”这一句口号本身，而是它在分类器对象上可检验的代数后果。它也不单独构成合成论域理论：通常还要
+dominance 结构、链完备性（chain completeness）与不动点性质、repleteness
+等条件。把 Phoa 原理当作全部公理，是常见夸大。</em></p>
+</div>
+<h2 data-number="2" id="历史脉络"><span
+class="header-section-number">2</span> 历史脉络</h2>
+<h3 data-number="2.1" id="背景为什么需要合成论域理论"><span
+class="header-section-number">2.1</span>
+背景：为什么需要“合成”论域理论</h3>
+<p>经典论域理论（domain theory）为指称语义提供偏序、Scott
+拓扑、连续函数与不动点。</p>
+<p>到 1980 年代，各类论域范畴（代数格、连续格、SFP
+与双有限等）已经很多。不同类别的定义和条件各不相同，非专家很难选用。Dana
+Scott 在 1980 年 Sussex 研讨会报告中提出了合成改革的设想（参见 Hyland
+的回顾 <a target="_blank" rel="noopener noreferrer" href="#ref-hyland">[10]</a>）。</p>
+<p>这一设想是：把论域看成某个数学宇宙中的特殊对象，并在该宇宙内部研究它们。内部态射应自动保留所需的计算和拓扑结构。这与合成微分几何中“所有态射自动光滑”的做法类似。</p>
+<p>Sterling–Ye 与 Pugh–Sterling
+的历史回顾也把这一设想视为合成论域理论的重要起点。常见做法是先选定一个
+topos 作为宇宙，再在其中隔离出 predomain 的满子范畴。</p>
+<p>动机有三层：</p>
+<ol>
+<li><p><strong>概念经济</strong>：连续性和单调性不再是每个定义都要重复验证的外加条件。</p></li>
+<li><p><strong>逻辑内在化</strong>：可观察性质、半可判定性和开性成为命题的一部分。推理可在直觉主义逻辑或依赖类型论内部进行。</p></li>
+<li><p><strong>模型统一</strong>：同一套公理可以在可实现性
+topos、层模型等不同宇宙中解释。</p></li>
+</ol>
+<div class="rem">
+<p><strong>注 5</strong> (术语小注：SFP 与 predomain). </p>
+<ul>
+<li><p><em><strong>SFP 与 bifinite domains</strong>：本文用 <span
+class="math inline">\(\mathrm{SFP}_\bot\)</span> 指带底元的 SFP
+类。它的一种常见刻画是：由有限 pointed posets
+组成的可数嵌入–投影系统，其双极限（bilimit）给出该类对象。Gunter–Jung
+将带可数基的带底元 bifinite domains 称为 Plotkin 的 SFP 对象 <a target="_blank" rel="noopener noreferrer" href="#ref-sfp">[11]</a>。不同文献对 SFP、<span
+class="math inline">\(\mathrm{SFP}_\bot\)</span> 和 bifinite
+的约定并不完全一致，不能不加说明地把所有定义视为等价。</em></p></li>
+<li><p><em><strong>predomain（预论域）</strong>：本文采用“不预设底元”的约定。predomain
+不一定缺少最小元；它只是没有把最小元作为定义的一部分。带点论域（pointed
+domain）则明确带有底元 <span
+class="math inline">\(\bot\)</span>，常用来表示未定义或非终止。需要最小不动点时，可以对相应对象施加
+lift 构造，例如得到 <span class="math inline">\(\mathbb
+N_\bot\)</span>。不同文献对 predomain
+的定义范围略有差异，应以所采用的范畴定义为准。</em></p></li>
+</ul>
+</div>
+<h3 data-number="2.2" id="rosolini-的-dominance1986-前后"><span
+class="header-section-number">2.2</span> Rosolini 的 dominance（1986
+前后）</h3>
+<p>Giuseppe Rosolini 在 1986 年的博士论文 <em>Continuity and
+Effectiveness in Topoi</em> <a target="_blank" rel="noopener noreferrer" href="#ref-rosolini">[9]</a> 中系统研究了
+dominance。它是子对象分类器 <span class="math inline">\(\Omega\)</span>
+的一个子对象 <span class="math display">\[
+\Sigma\hookrightarrow\Omega.
+\]</span> 直观上，<span class="math inline">\(\Sigma\)</span>
+收集一类指定的命题，例如半可判定命题。它可以用来分类某类单射，如开嵌入。</p>
+<p>dominance 包含真命题 <span
+class="math inline">\(\top\)</span>，并对依赖和封闭：若 <span
+class="math inline">\(p:\Sigma\)</span> 且 <span
+class="math inline">\(q:p\to\Sigma\)</span>，则 <span
+class="math display">\[
+\sum_{x:p}q(x)
+\]</span> 仍属于 <span
+class="math inline">\(\Sigma\)</span>。逻辑上，这表示：若 <span
+class="math inline">\(U\in\Sigma\)</span>，并且在假设 <span
+class="math inline">\(U\)</span> 下 <span
+class="math inline">\(P\)</span> 属于 <span
+class="math inline">\(\Sigma\)</span>，那么 <span
+class="math inline">\(U\wedge P\)</span> 也属于 <span
+class="math inline">\(\Sigma\)</span>。</p>
+<p>dominance 的定义本身不提供 Phoa
+原理所需的全部区间结构。特别是，它不自动指定底元 <span
+class="math inline">\(\bot\)</span>。只有在具体模型中进一步给出端点和交半格结构后，才能把它作为这里所说的区间对象。若要使用并运算和线性插值公式，还需要有界分配格结构。</p>
+<p>在有效 topos（effective topos）<span
+class="math inline">\(\mathrm{Eff}\)</span> 中，<span
+class="math inline">\(\Sigma\)</span> 可取为半可判定命题构成的
+dominance。这样，计算性质便进入内部逻辑。在 SDT 的常见模型中，承载 Phoa
+原理的区间往往与某个 dominance 有关；但一般区间满足 Phoa
+原理，并不以它来自 dominance 为定义前提 <a target="_blank" rel="noopener noreferrer" href="#ref-ps25">[7]</a>。</p>
+<div class="rem">
+<p><strong>注 6</strong> (为何 SDT 中也称其为“区间”).
+<em>这里的“区间”不是实数闭区间 <span
+class="math inline">\([0,1]\)</span>。它是一个带有起点和终点的对象，用来表达定向变化。</em></p>
+<p><em>在 SDT 的某些构造中，可以用内部映射 <span class="math display">\[
+p:\Sigma\to X,\qquad p(\bot)=x,\quad p(\top)=y
+\]</span> 来定义 <span class="math inline">\(X\)</span>
+中的一种有向关系。具体关系如何定义，仍取决于模型。不能把所有特殊化序都直接等同于路径存在关系。</em></p>
+<p><em>普通同伦类型论中的路径具有逆路径。定向区间则带有额外的方向结构。Phoa
+原理限制区间的内部自映射，使其不能任意交换两个端点。但这一条件本身并不建立完整的偏序结构。</em></p>
+<p><em>Pugh–Sterling
+说明，在其模型中，边界分离使区间路径成为二元关系；加入 Segal
+完备性后，该关系成为预序；再加入 Rezk 完备性，才得到偏序 <a target="_blank" rel="noopener noreferrer" href="#ref-ps25">[7]</a>。因此，Phoa
+原理是方向结构的重要来源之一，而不是偏序所有性质的唯一来源。</em></p>
+</div>
+<h3 data-number="2.3" id="wesley-phoa-与-1990-年博士论文"><span
+class="header-section-number">2.3</span> Wesley Phoa 与 1990
+年博士论文</h3>
+<p>这一原则以 Wesley Phoa 命名。Phoa 的博士论文题为 <em>Domain theory in
+realizability toposes</em>，于 1990 年 11 月提交剑桥大学 Trinity
+College，LFCS 报告号为 ECS-LFCS-91-171 <a target="_blank" rel="noopener noreferrer" href="#ref-phoa">[1]</a>。</p>
+<p>nLab <a target="_blank" rel="noopener noreferrer" href="#ref-nlab">[5]</a> 和 Bauer–Taylor 2009 年的论文 <a target="_blank" rel="noopener noreferrer" href="#ref-bt09">[3]</a> 都将这一原则归功于 Phoa。需要区分的是：以 Phoa
+命名是后来的文献惯例，不应据此推断他的博士论文已经使用了今天通行的“Phoa
+原理”这一名称。</p>
+<p>在 Phoa 前后，Hyland、Freyd、Mulry、Scott 和 Taylor
+等人推进合成论域理论。Hyland 的回顾 <a target="_blank" rel="noopener noreferrer" href="#ref-hyland">[10]</a>
+讨论了这一纲领的主要目标：在选定的宇宙内部研究特殊对象，并让内部态射自动保留所需结构。Phoa
+原理刻画了区间自映射由端点和序结构决定这一现象。</p>
+<h3 data-number="2.4"
+id="taylor不动点euclidean-原理与-asd19912009"><span
+class="header-section-number">2.4</span> Taylor：不动点、Euclidean
+原理与 ASD（1991–2009）</h3>
+<p>Paul Taylor 的 1991 年 LICS 论文 <em>The Fixed Point Property in
+Synthetic Domain Theory</em> <a target="_blank" rel="noopener noreferrer" href="#ref-taylor91">[2]</a>
+是早期关键文献。它研究合成论域中的不动点性质。</p>
+<p>此后，Taylor 发展抽象 Stone 对偶（ASD）。在 ASD 中，空间 <span
+class="math inline">\(X\)</span> 由指数对象 <span
+class="math inline">\(\Sigma^X\)</span> 对偶地表示。这里的 <span
+class="math inline">\(\Sigma\)</span> 扮演 Sierpiński
+空间的角色。连续映射则对应于开集格之间的逆像映射。</p>
+<p>Taylor 区分 Euclidean 原理和 Phoa 原理。Euclidean 原理写作 <span
+class="math display">\[
+\sigma\wedge F(\sigma)=\sigma\wedge F(\top).
+\]</span> 在合适的格背景中，Phoa 插值公式可由 Euclidean
+原理、其对偶形式和单调性共同得到。因此，Phoa 原理不能简单地理解成单侧
+Euclidean 方程的另一种写法。</p>
+<p>Taylor 的 ASD 综述指出，Phoa
+原理是项演算的重要组成部分。它支持量词、高阶逻辑、lifting
+和开闭对偶等构造 <a target="_blank" rel="noopener noreferrer" href="#ref-asd">[12]</a>。</p>
+<p>在关于 lifting 与递归的稿件中，Taylor 结合 Phoa 原理和 ASD
+的其他结构构造 lift（partial map classifier）<span
+class="math inline">\(X_\bot\)</span>，并得到自然数上的一般递归和搜索算子
+<a target="_blank" rel="noopener noreferrer" href="#ref-taylorlift">[17]</a>。这些结论并非只由 Phoa
+原理一条公式推出。</p>
+<div class="rem">
+<p><strong>注 7</strong> (ASD 中的单子原理、项演算与范畴 <span
+class="math inline">\(\mathcal{C}\)</span>).
+<em>上文提到“单子原理”与“项演算”，这里把其中几个容易混淆的概念一并拆解清楚：</em></p>
+<ol>
+<li><p><em><strong>项演算（term calculus）</strong>：指配备变量、抽象与
+<span
+class="math inline">\(\lambda\)</span>-演算规则的形式化项语言，使人能在
+ASD
+内部直接编写并演算开集与连续映射，而不必退回到集合论与点集拓扑公理。</em></p></li>
+<li><p><em><strong>单子原理、伴随函子与两函子的复合</strong>：先区分伴随的存在与单子性。有限积以及指数对象
+<span class="math inline">\(\Sigma^X\)</span>
+的存在，可以构造下面的反变自伴随。ASD 还把这个自伴随的 monadicity
+作为独立条件；它不能仅从有限积和指数对象的存在推出。Taylor 在 Remark 3.8
+中明确列出这项条件 <a target="_blank" rel="noopener noreferrer" href="#ref-euclid">[18]</a>。</em></p>
+<p><em>单子原理断言开集格函子 <span
+class="math inline">\(\Sigma^{(-)}:\mathcal{C}^{\mathrm{op}}\to\mathcal{C}\)</span>
+是<strong>单子的（monadic）</strong>，即诱导出范畴等价 <span
+class="math display">\[
+\mathcal{C}^{\mathrm{op}}\simeq \mathcal{C}^{\Sigma^{\Sigma^{(-)}}}.
+\]</span> 注意：<span class="math inline">\(\Sigma^{(-)}\)</span>
+<em>本身不是单子</em>（它是从反范畴 <span
+class="math inline">\(\mathcal{C}^{\mathrm{op}}\)</span> 到 <span
+class="math inline">\(\mathcal{C}\)</span>
+的函子，而非自函子）。为了得到一个自函子，需要把 <span
+class="math inline">\(\Sigma^{(-)}\)</span> 与它的对偶方向函子复合：
+<span class="math display">\[
+\mathcal{C}\xrightarrow{\;F=(\Sigma^{(-)})^{\mathrm{op}}\;}\mathcal{C}^{\mathrm{op}}\xrightarrow{\;U=\Sigma^{(-)}\;}\mathcal{C}.
+\]</span></em></p>
+<ul>
+<li><p><em><strong>它们是一对伴随函子（逆变自伴随）</strong>：若 <span
+class="math inline">\(\mathcal{C}\)</span> 有有限积，且对每个 <span
+class="math inline">\(X\in\mathcal{C}\)</span> 都存在指数对象 <span
+class="math inline">\(\Sigma^X\)</span>，便得到反变自伴随。具体来说，对任意
+<span class="math inline">\(X,A\in\mathcal{C}\)</span>，有自然双射 <span
+class="math display">\[
+\begin{aligned}
+\mathrm{Hom}_{\mathcal{C}^{\mathrm{op}}}\bigl(F(X),A\bigr)
+&amp;=\mathrm{Hom}_{\mathcal{C}^{\mathrm{op}}}\bigl(\Sigma^X,A\bigr)
+=\mathrm{Hom}_{\mathcal{C}}\bigl(A,\Sigma^X\bigr)\\
+&amp;\cong\mathrm{Hom}_{\mathcal{C}}(A\times X,\Sigma)
+\cong\mathrm{Hom}_{\mathcal{C}}(X\times A,\Sigma)\\
+&amp;\cong\mathrm{Hom}_{\mathcal{C}}\bigl(X,\Sigma^A\bigr)
+=\mathrm{Hom}_{\mathcal{C}}\bigl(X,U(A)\bigr),
+\end{aligned}
+\]</span> 故 <span
+class="math inline">\(F=(\Sigma^{(-)})^{\mathrm{op}}\dashv
+U=\Sigma^{(-)}\)</span>（左伴随 <span
+class="math inline">\(F\)</span>，右伴随 <span
+class="math inline">\(U\)</span>）。</em></p></li>
+<li><p><em><strong>复合诱导出单子 <span class="math inline">\(T=U\circ
+F\)</span></strong>：每对伴随都自动生成一个单子。这里 <span
+class="math display">\[
+T=U\circ F=\Sigma^{\Sigma^{(-)}}:\mathcal{C}\longrightarrow\mathcal{C}
+\]</span> 的具体作用为：</em></p>
+<ul>
+<li><p><em><strong>对象上</strong>：<span
+class="math inline">\(X\xmapsto{\;F\;}\Sigma^X\xmapsto{\;U\;}\Sigma^{\Sigma^X}\)</span>；</em></p></li>
+<li><p><em><strong>态射上</strong>：对 <span
+class="math inline">\(f:X\to Y\)</span>，先经 <span
+class="math inline">\(F\)</span> 变为 <span
+class="math inline">\(\mathcal{C}^{\mathrm{op}}\)</span> 中的态射 <span
+class="math inline">\(\Sigma^X\to\Sigma^Y\)</span>（即 <span
+class="math inline">\(\mathcal{C}\)</span> 中的拉回 <span
+class="math inline">\(\Sigma^f:\Sigma^Y\to\Sigma^X\)</span>），再经
+<span class="math inline">\(U\)</span> 变为 <span
+class="math inline">\(T(f)=\Sigma^{\Sigma^f}:\Sigma^{\Sigma^X}\to\Sigma^{\Sigma^Y}\)</span>，按
+<span class="math inline">\(\lambda\)</span>-演算写作 <span
+class="math inline">\(T(f)(P)=\lambda\psi.\,P(\psi\circ
+f)\)</span>；</em></p></li>
+<li><p><em><strong>单位 <span class="math inline">\(\eta_X:X\to
+U(F(X))=\Sigma^{\Sigma^X}\)</span></strong>：由伴随下 <span
+class="math inline">\(\mathrm{id}_{\Sigma^X}\)</span> 的转置给出，即
+<span
+class="math inline">\(\eta_X(x)=\lambda\varphi.\,\varphi(x)\)</span>；</em></p></li>
+<li><p><em><strong>余单位 <span
+class="math inline">\(\varepsilon_A:F(U(A))\to A\)</span>（在 <span
+class="math inline">\(\mathcal{C}^{\mathrm{op}}\)</span>
+中）</strong>：换回 <span class="math inline">\(\mathcal{C}\)</span>
+看，箭头反向，恰为 <span
+class="math inline">\(\eta_A:A\to\Sigma^{\Sigma^A}\)</span>；</em></p></li>
+<li><p><em><strong>乘法 <span
+class="math inline">\(\mu_X=U(\varepsilon_{F(X)})=\Sigma^{\eta_{\Sigma^X}}:\Sigma^{\Sigma^{\Sigma^{\Sigma^X}}}\to\Sigma^{\Sigma^X}\)</span></strong>：将四层谓词压平回两层，写作
+<span class="math inline">\(\mu_X(\Phi)(\varphi)=\Phi\bigl(\lambda
+P.\,P(\varphi)\bigr)\)</span>。</em></p></li>
+</ul></li>
+<li><p><em><strong>与“monadic”的严格衔接</strong>：在范畴论中，说一个右伴随
+<span class="math inline">\(U:\mathcal{D}\to\mathcal{C}\)</span>
+是单子的（monadic），正是说它诱导出的比较函子 <span
+class="math inline">\(K:\mathcal{D}\to\mathcal{C}^{U\circ F}\)</span>
+为范畴等价。把 <span
+class="math inline">\(\mathcal{D}=\mathcal{C}^{\mathrm{op}}\)</span>
+代入，便恰好得到 <span
+class="math inline">\(\mathcal{C}^{\mathrm{op}}\simeq\mathcal{C}^{\Sigma^{\Sigma^{(-)}}}\)</span>。</em></p></li>
+</ul></li>
+<li><p><em><strong>涉及的范畴 <span
+class="math inline">\(\mathcal{C}\)</span> 是什么</strong>：<span
+class="math inline">\(\mathcal{C}\)</span>
+是抽象的“空间与连续映射”范畴。它不必是笛卡尔闭范畴；需要有限积，并且对每个对象
+<span class="math inline">\(X\)</span> 都有指数对象 <span
+class="math inline">\(\Sigma^X\)</span>。Taylor 将“<span
+class="math inline">\(\Sigma\)</span> 是 exponentiating
+object”作为独立条件。在典型模型中：</em></p>
+<ul>
+<li><p><em><strong>经典拓扑</strong>：可考虑局部紧清醒空间与连续映射组成的范畴；<span
+class="math inline">\(\Sigma\)</span> 由 Sierpiński 空间承载。不能把全体
+<span class="math inline">\(\mathbf{Top}\)</span>
+不加条件地代入，因为所需指数对象和清醒性条件并非对所有空间都成立。</em></p></li>
+<li><p><em><strong>论域/格模型</strong>：Taylor
+讨论构造性完全分配格的反范畴 <span
+class="math inline">\(\mathbf{CDLat}^{\mathrm{op}}\)</span>。其他 dcpo
+或格范畴只有在满足所需指数性和 monadicity 条件时，才能作为 ASD
+模型。</em></p></li>
+<li><p><em><strong>计算理论/SDT</strong>：可考虑有效 topos
+中的合成对象与可计算映射；此时 <span
+class="math inline">\(\Sigma\)</span> 可解释为半可判定命题的
+dominance。</em></p></li>
+</ul>
+<p><em>不能把任意 dcpo 或任意格都视为自动满足 ASD
+公理的模型；仍须逐项验证这些条件。</em></p></li>
+<li><p><em><strong>单子与 monadic 的直觉</strong>：单子由自函子 <span
+class="math inline">\(T\)</span>、单位 <span
+class="math inline">\(\eta\)</span> 和乘法 <span
+class="math inline">\(\mu\)</span> 组成；<span
+class="math inline">\(T\)</span>-代数则给出相应的求值结构。严格地说，<span
+class="math inline">\(U:\mathcal{D}\to\mathcal{C}\)</span> 是
+monadic，指由伴随诱导的比较函子 <span
+class="math inline">\(\mathcal{D}\to\mathcal{C}^T\)</span>
+是范畴等价。因此，<span class="math inline">\(\mathcal{D}\)</span>
+中的对象和态射都能由 <span
+class="math inline">\(T\)</span>-代数结构完整刻画。</em></p></li>
+<li><p><em><strong>右侧 <span
+class="math inline">\(\mathcal{C}^{\Sigma^{\Sigma^{(-)}}}\)</span>
+的对象与态射</strong>：这是范畴论中的 Eilenberg–Moore
+代数范畴。它的一个对象是一对 <span
+class="math inline">\((A,\alpha)\)</span>，其中 <span
+class="math inline">\(A\in\mathcal{C}\)</span>
+是“开集格/谓词空间”的候选载体，<span
+class="math inline">\(\alpha:\Sigma^{\Sigma^A}\to A\)</span>
+是结构态射（把二阶谓词压回 <span
+class="math inline">\(A\)</span>），并满足单位律 <span
+class="math inline">\(\alpha\circ\eta_A=\mathrm{id}_A\)</span>（其中
+<span
+class="math inline">\(\eta_A(a)=\lambda\varphi.\,\varphi(a)\)</span>）与结合律
+<span class="math inline">\(\alpha\circ
+T(\alpha)=\alpha\circ\mu_A\)</span>。态射 <span
+class="math inline">\(h:(A,\alpha)\to(B,\beta)\)</span> 是满足 <span
+class="math inline">\(h\circ\alpha=\beta\circ\Sigma^{\Sigma^h}\)</span>
+的 <span class="math inline">\(\mathcal{C}\)</span>-态射。</em></p>
+<p><em>对任意空间 <span
+class="math inline">\(X\in\mathcal{C}\)</span>，典型例子是取 <span
+class="math inline">\(A=\Sigma^X\)</span>。此时 <span
+class="math inline">\(T(A)=\Sigma^{\Sigma^A}=\Sigma^{\Sigma^{\Sigma^X}}\)</span>，结构态射取
+<span class="math inline">\(\alpha_X=\Sigma^{\eta_X}:T(A)\to
+A\)</span>，即 <span
+class="math inline">\(\alpha_X:\Sigma^{\Sigma^{\Sigma^X}}\to\Sigma^X\)</span>，写作
+<span class="math inline">\(\lambda\)</span>-表达式即 <span
+class="math display">\[
+\alpha_X(\mathcal{F})(x)=\mathcal{F}\bigl(\eta_X(x)\bigr)=\mathcal{F}\bigl(\lambda\varphi.\,\varphi(x)\bigr).
+\]</span> 单位律可直接计算： <span class="math display">\[
+\alpha_X(\eta_{\Sigma^X}(\varphi))(x)
+=\eta_{\Sigma^X}(\varphi)(\eta_X(x))
+=\varphi(x).
+\]</span> 结合律由伴随的三角恒等式保证。因此，<span
+class="math inline">\((\Sigma^X,\alpha_X)\)</span> 确实是一个 <span
+class="math inline">\(T\)</span>-代数。</em></p></li>
+<li><p><em><strong>为什么不丢失空间信息</strong>：一般拓扑空间若不满足清醒性，可能有不同的点却具有相同的开邻域，因此开集格不能单独区分这些点。ASD
+通过单子原理和清醒性公理恢复这一信息。点 <span
+class="math inline">\(x\in X\)</span> 由评价映射 <span
+class="math display">\[
+\eta_X(x)=\lambda\varphi.\,\varphi(x)
+\]</span> 送入 <span
+class="math inline">\(\Sigma^{\Sigma^X}\)</span>。在相应的清醒性条件下，<span
+class="math inline">\(X\)</span>
+可由指定的等化子图表恢复。单子原理则保证空间范畴与相应的 Eilenberg–Moore
+代数范畴等价。</em></p></li>
+</ol>
+</div>
+<p>Bauer–Taylor 2009 年 <em>The Dedekind reals in abstract Stone
+duality</em>（MSCS 19(4):757–838）<a target="_blank" rel="noopener noreferrer" href="#ref-bt09">[3]</a> 把“Phoa
+principle”这一名称与形式系统化，并用于 Dedekind
+实数的合成构造。这是引用该原理时最常被指的现代出处之一。</p>
+<h3 data-number="2.5" id="sec:bauer"><span
+class="header-section-number">2.5</span>
+Bauer：合成可计算性中的定理形式（2007）</h3>
+<p>在有效 topos 的合成可计算性中，Phoa 原理不是公理而是定理。Bauer 2007
+年 MFPS XXIII 讲义 <a target="_blank" rel="noopener noreferrer" href="#ref-bauer07">[4]</a> 第 34 页直接以“What
+does <span class="math inline">\(\Sigma\to\Sigma\)</span> look
+like?”为题，分三步刻画半可判定真值 <span
+class="math inline">\(\Sigma\)</span> 上自函数空间的形状：</p>
+<ol>
+<li><p><strong>插值公式</strong>：对每个 <span
+class="math inline">\(f:\Sigma\to\Sigma\)</span> 和 <span
+class="math inline">\(x\in\Sigma\)</span>，都有 <span
+class="math display">\[
+f(x)=\bigl(f(\bot)\vee x\bigr)\wedge f(\top),
+\]</span> 这里 <span class="math inline">\(\vee,\wedge\)</span>
+是命题的析取与合取，序关系 <span class="math inline">\(\le\)</span>
+即蕴含 <span
+class="math inline">\(\Rightarrow\)</span>。讲义原文明确注明，证明用到了枚举公理（enumeration
+axiom）与 Markov 原理（“The proof uses Enumeration axiom and Markov
+Principle”）。</p></li>
+<li><p><strong>显式的收缩（retract）结构</strong>：函数空间 <span
+class="math inline">\(\Sigma\to\Sigma\)</span> 是 <span
+class="math inline">\(\Sigma\times\Sigma\)</span>
+的一个收缩，对应的截面与回缩映射为 <span class="math display">\[
+s:f\longmapsto(f(\bot),f(\top)),\qquad r:(u,v)\longmapsto\lambda
+x:\Sigma.\,\bigl(u\vee x\bigr)\wedge v.
+\]</span> 先 <span class="math inline">\(s\)</span> 再 <span
+class="math inline">\(r\)</span> 恰为恒等：<span
+class="math inline">\((r\circ s)(f)=\lambda x.\,(f(\bot)\vee x)\wedge
+f(\top)=f\)</span>，说明每个 <span class="math inline">\(f\)</span>
+都可无损地编码为端点取值对 <span
+class="math inline">\((f(\bot),f(\top))\)</span>。反过来，若对任意 <span
+class="math inline">\((u,v)\in\Sigma\times\Sigma\)</span> 计算 <span
+class="math inline">\((s\circ r)(u,v)\)</span>，会得到 <span
+class="math inline">\((u\wedge v,\,v)\)</span>（对比第 <a target="_blank" rel="noopener noreferrer" href="#sec:intro" data-reference-type="ref"
+data-reference="sec:intro">1</a> 节采用 <span
+class="math inline">\(u\vee(x\wedge v)\)</span> 时得到 <span
+class="math inline">\((u,\,u\vee v)\)</span>）；这两种写法在满足 <span
+class="math inline">\(u\le v\)</span> 的序关系子对象 <span
+class="math inline">\(\{(u,v)\mid u\le v\}\)</span>
+上均与恒等一致。</p></li>
+<li><p><strong>单调性作为一行推论</strong>：无须预先假定 <span
+class="math inline">\(f(\bot)\le f(\top)\)</span>，仅凭 <span
+class="math inline">\(\vee\)</span> 与 <span
+class="math inline">\(\wedge\)</span> 对 <span
+class="math inline">\(x\)</span> 的单调性即可直接推出：若 <span
+class="math inline">\(x\le y\)</span>，则 <span class="math display">\[
+f(x)=\bigl(f(\bot)\vee x\bigr)\wedge f(\top)\le\bigl(f(\bot)\vee
+y\bigr)\wedge f(\top)=f(y).
+\]</span> 取 <span
+class="math inline">\(x=\bot,y=\top\)</span>，便自动得到 <span
+class="math inline">\(f(\bot)\le f(\top)\)</span>。</p></li>
+</ol>
+<p>这一版本最能说明动机：<span class="math inline">\(\Sigma\)</span>
+的元素是“程序终将停机”式的半可判定命题；可计算的观察变换不可能做否定——它无法在“未观察到”时反而断言“已观察到”，因此
+<span class="math inline">\(\Sigma\)</span> 上不存在否定运算。</p>
+<h3 data-number="2.6" id="年代合成-stone-对偶与单纯同伦类型论"><span
+class="header-section-number">2.6</span> 2020 年代：合成 Stone
+对偶与单纯同伦类型论</h3>
+<p>Phoa 原理及其相关结构在类型论中出现了新的形式。</p>
+<p>第一条线是<strong>合成 Stone 对偶</strong>（synthetic Stone
+duality）。Cherubini、Coquand、Geerligs 和 Moeneclaey
+的基础论文定义开命题类型 <span
+class="math inline">\(\mathrm{Open}\)</span>，并将它构造成一个 dominance
+<a target="_blank" rel="noopener noreferrer" href="#ref-ssd">[13]</a>。nLab 也记录了 <span
+class="math inline">\(\mathrm{Open}\)</span> 与 Phoa 原理的联系 <a target="_blank" rel="noopener noreferrer" href="#ref-nlab">[5]</a>。不过，基础论文并未直接陈述这一 Phoa
+结论。若要把它作为定理使用，还应引用给出证明的具体后续工作。</p>
+<p>第二条线是<strong>单纯同伦类型论</strong>（simplicial homotopy type
+theory）。Gratzer、Weinberger 和 Buchholtz 在定向单价研究中给出了 Phoa
+原理的类型论版本。其 Lemma 3.7
+说明：在相应结构下，对区间自映射作端点求值，所得映射是嵌入，且其像恰好是有序端点对
+<a target="_blank" rel="noopener noreferrer" href="#ref-gwb">[6]</a>。Lemma 3.9 进一步给出高维推广。</p>
+<p>Lossin 的 <em>Fibrations in Directed Type Theory</em>
+研究定向类型论中的纤维化结构 <a target="_blank" rel="noopener noreferrer" href="#ref-lossin">[14]</a>。它属于相关的发展方向，但本文不把它作为 Phoa
+原理本身的证明来源。</p>
+<p>第三条线是<strong>高维合成论域理论</strong>。Pugh–Sterling 研究
+partial map classifier、Sierpiński cone 与合成高维范畴公理之间的关系 <a target="_blank" rel="noopener noreferrer" href="#ref-ps25">[7]</a>。该文 Corollary 5.14
+说明：在论文列出的区间假设下，合成 <span
+class="math inline">\(\infty\)</span>-范畴对 partial map classifier
+封闭。这个推论由 Theorems 5.6、5.8、5.12 和 5.13
+支撑。各定理的假设并不完全相同，涉及 Phoa 原理、分配格结构、disjunction
+property 及相应的完备性条件。因此，不能把整组结论简化为“单价基础加 Phoa
+原理”。</p>
+<p>Sterling–Ye
+将合成论域理论中的若干公理与可数版合成拟凝聚原理（synthetic
+quasi-coherence）联系起来 <a target="_blank" rel="noopener noreferrer" href="#ref-sy25">[8]</a>。这些结果依赖文中规定的对象类别和非平凡性条件。这项工作为理解合成论域公理与合成拟凝聚性之间的联系提供了一个统一框架。</p>
+<h2 data-number="3" id="动机再剖析为什么是这个公式"><span
+class="header-section-number">3</span> 动机再剖析：为什么是这个公式</h2>
+<p>公式 <a target="_blank" rel="noopener noreferrer" href="#eq:phoa" data-reference-type="eqref"
+data-reference="eq:phoa">[eq:phoa]</a> 可以从三个角度理解。</p>
+<ul>
+<li><p><strong>拓扑角度</strong>：Sierpiński 空间 <span
+class="math inline">\(\mathbb S=\{0,1\}\)</span> 的开集是 <span
+class="math inline">\(\varnothing\)</span>、<span
+class="math inline">\(\{1\}\)</span> 和 <span
+class="math inline">\(\mathbb S\)</span>。交换两个点的映射把开集 <span
+class="math inline">\(\{1\}\)</span> 的原像变成 <span
+class="math inline">\(\{0\}\)</span>，而后者不是开集。因此，交换端点的映射不连续。Phoa
+原理把这种限制表达为内部代数公式。</p></li>
+<li><p><strong>计算角度</strong>：<span
+class="math inline">\(\sigma\in\Sigma\)</span>
+表示某个半可判定命题。Phoa 公式说，变换 <span
+class="math inline">\(F\)</span> 在 <span
+class="math inline">\(\sigma\)</span> 处的值，只由 <span
+class="math inline">\(F(\bot)\)</span>、<span
+class="math inline">\(F(\top)\)</span> 和 <span
+class="math inline">\(\sigma\)</span>
+决定。它不能任意改变“尚未观察到”和“已经观察到”之间的方向。</p></li>
+<li><p><strong>序论角度</strong>：它说 <span
+class="math inline">\(I^I\)</span> 与有序端点对对象 <span
+class="math inline">\(\Delta_I^2\)</span>
+同构。也就是说，内部自映射的全部信息都记录在两个端点的取值中。</p></li>
+</ul>
+<p>“线性插值”只是格公式的类比。这里的函数不一定是数值函数，公式也不是数值分析中的线性插值。</p>
+<div class="rem">
+<p><strong>注 8</strong> (Euclidean 原理与 Phoa 原理). </p>
+<ol>
+<li><p><em><strong>Euclidean 原理的陈述。</strong>
+在带有顶元和交运算的半格对象 <span
+class="math inline">\((\Sigma,\top,\wedge)\)</span> 上，Euclidean
+原理写作 <span class="math display">\[
+\sigma\wedge F(\sigma)=\sigma\wedge F(\top).
+\]</span> 这个公式只使用顶元和交运算。若要把“对所有内部自映射 <span
+class="math inline">\(F\)</span>”作为一个内部量化的陈述，还需相应的指数对象
+<span class="math inline">\(\Sigma^\Sigma\)</span> 存在。</em></p></li>
+<li><p><em><strong>Euclidean 原理与 dominance。</strong> Taylor 的
+Remark 3.8 列出五项条件（第五项即 Euclidean 原理本身）。Theorem 3.10
+假设其中前四项结构性条件：<span
+class="math inline">\(\mathcal{C}\)</span>
+有有限积且幂等态射可以分裂；<span class="math inline">\(\Sigma\)</span>
+是 exponentiating object，即所需的指数对象 <span
+class="math inline">\(\Sigma^X\)</span> 存在；反变自伴随 <span
+class="math inline">\(\Sigma^{(-)}\dashv\Sigma^{(-)}\)</span> 是
+monadic；<span class="math inline">\((\Sigma,\top,\wedge)\)</span>
+是内部半格。并证明在这四项条件下：<span
+class="math inline">\(\top:1\to\Sigma\)</span> 是相应的
+dominance，当且仅当 Euclidean 原理成立 <a target="_blank" rel="noopener noreferrer" href="#ref-euclid">[18]</a>。因此，有限积和幂等分裂并不是全部假设。</em></p></li>
+<li><p><em><strong>Phoa 蕴含 Euclidean。</strong> 设 <span
+class="math inline">\(\Sigma\)</span> 是有界分配格，并满足 Phoa 公式
+<span class="math display">\[
+F(\sigma)=F(\bot)\vee\bigl(\sigma\wedge F(\top)\bigr).
+\]</span> 由单调性，<span class="math inline">\(F(\bot)\le
+F(\top)\)</span>。于是 <span class="math display">\[
+\begin{aligned}
+\sigma\wedge F(\sigma)
+&amp;=\sigma\wedge\bigl(F(\bot)\vee(\sigma\wedge F(\top))\bigr)\\
+&amp;=(\sigma\wedge F(\bot))\vee(\sigma\wedge F(\top))\\
+&amp;=\sigma\wedge F(\top).
+\end{aligned}
+\]</span> 最后一步使用 <span class="math inline">\(\sigma\wedge
+F(\bot)\le\sigma\wedge F(\top)\)</span>，再由吸收律化简。</em></p></li>
+<li><p><em><strong>Euclidean 不蕴含 Phoa。</strong> 在 <span
+class="math inline">\(\mathbf{Set}\)</span> 中取两点布尔代数 <span
+class="math inline">\(\Omega=\{\bot,\top\}\)</span>，并令 <span
+class="math inline">\(F=\neg\)</span>。对每个 <span
+class="math inline">\(\sigma\)</span>，都有 <span
+class="math display">\[
+\sigma\wedge\neg\sigma=\bot
+=\sigma\wedge\neg\top,
+\]</span> 所以 Euclidean 原理成立。对偶形式也成立，因为 <span
+class="math display">\[
+\sigma\vee\neg\sigma=\top
+=\sigma\vee\neg\bot.
+\]</span> 但 <span class="math inline">\(\neg\)</span> 交换 <span
+class="math inline">\(\bot\)</span> 与 <span
+class="math inline">\(\top\)</span>，因此不单调，Phoa
+原理不成立。这说明即使 Euclidean 原理及其对偶都成立，仍不足以推出 Phoa
+原理。</em></p></li>
+<li><p><em><strong>何时可以由 Euclidean 条件推出 Phoa 公式？</strong>
+在有界分配格中，若对每个 <span class="math inline">\(F\)</span>
+同时假设以下三项，就能推出 Phoa 公式：</em></p>
+<ul>
+<li><p><em>Euclidean 原理： <span class="math display">\[
+\sigma\wedge F(\sigma)=\sigma\wedge F(\top);
+\]</span></em></p></li>
+<li><p><em>对偶 Euclidean 原理： <span class="math display">\[
+\sigma\vee F(\sigma)=\sigma\vee F(\bot);
+\]</span></em></p></li>
+<li><p><em>单调性：若 <span
+class="math inline">\(\sigma\le\tau\)</span>，则 <span
+class="math inline">\(F(\sigma)\le F(\tau)\)</span>。</em></p></li>
+</ul>
+<p><em>证明分成两个不等式。由单调性，<span
+class="math inline">\(F(\bot)\le F(\sigma)\)</span>。又由 Euclidean
+原理， <span class="math display">\[
+\sigma\wedge F(\top)=\sigma\wedge F(\sigma)\le F(\sigma).
+\]</span> 因此 <span class="math display">\[
+F(\bot)\vee(\sigma\wedge F(\top))\le F(\sigma).
+\]</span> 反过来，对偶 Euclidean 原理给出 <span class="math display">\[
+F(\sigma)\le \sigma\vee F(\bot).
+\]</span> 单调性又给出 <span class="math inline">\(F(\sigma)\le
+F(\top)\)</span>。所以 <span class="math display">\[
+\begin{aligned}
+F(\sigma)
+&amp;\le(\sigma\vee F(\bot))\wedge F(\top)\\
+&amp;=(\sigma\wedge F(\top))\vee(F(\bot)\wedge F(\top))\\
+&amp;=F(\bot)\vee(\sigma\wedge F(\top)).
+\end{aligned}
+\]</span> 这里使用分配律以及 <span class="math inline">\(F(\bot)\le
+F(\top)\)</span>。两边合起来便得到 Phoa 公式 <a target="_blank" rel="noopener noreferrer" href="#ref-foufct">[19]</a>。</em></p></li>
+</ol>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><em><strong>对比维度</strong></em></th>
+<th style="text-align: left;"><em><strong>Euclidean
+原理</strong></em></th>
+<th style="text-align: left;"><em><strong>Phoa 原理</strong></em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><em>核心公式</em></td>
+<td style="text-align: left;"><em><span
+class="math inline">\(\sigma\wedge F(\sigma)=\sigma\wedge
+F(\top)\)</span></em></td>
+<td style="text-align: left;"><em><span
+class="math inline">\(F(\sigma)=F(\bot)\vee(\sigma\wedge
+F(\top))\)</span></em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>公式直接使用的格结构</em></td>
+<td style="text-align: left;"><em>顶元与交运算</em></td>
+<td
+style="text-align: left;"><em>一般区间的端点刻画；插值公式则需有界分配格</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>额外的范畴背景</em></td>
+<td
+style="text-align: left;"><em>量化所有内部自映射时需有相应指数对象；dominance
+等价定理还需 ASD 的前四项条件</em></td>
+<td
+style="text-align: left;"><em>一般区间的端点刻画不要求有界分配格；写成插值公式时才需有界分配格</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>是否蕴含单调性</em></td>
+<td style="text-align: left;"><em>否</em></td>
+<td style="text-align: left;"><em>是</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>典型例子</em></td>
+<td style="text-align: left;"><em>topos 中的 <span
+class="math inline">\(\Omega\)</span> 满足 Euclidean 原理</em></td>
+<td style="text-align: left;"><em>有效 topos 中的 <span
+class="math inline">\(\Sigma\)</span>、满足 Phoa
+原理的区间对象</em></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<h2 data-number="4" id="sec:models"><span
+class="header-section-number">4</span> 模型与例子</h2>
+<ul>
+<li><p><strong><span class="math inline">\(\mathbf{Pos}\)</span> 中的
+<span
+class="math inline">\(\text{𝟚}\)</span></strong>：偏序集与单调映射的范畴里，布尔域
+<span class="math inline">\(\text{𝟚}=\{0,1\}\)</span>（带序 <span
+class="math inline">\(0&lt;1\)</span>）满足 Phoa
+原理，因为态射按定义单调。这里原理是平凡的，说明它刻画的正是“态射即单调映射”这一范畴选择。</p></li>
+<li><p><strong>有效 topos 中的 <span
+class="math inline">\(\Sigma\)</span></strong>：半可判定命题的
+dominance，Phoa 原理为定理（Bauer 2007 <a target="_blank" rel="noopener noreferrer" href="#ref-bauer07">[4]</a>）。</p></li>
+<li><p><strong>合成拓扑/论域中的 dominance <span
+class="math inline">\(\Sigma\)</span>（<span
+class="math inline">\(\Omega\)</span>
+的子对象）</strong>：公理化假设，Sierpiński 空间的合成替身。</p></li>
+<li><p><strong>合成 Stone 对偶中的 <span
+class="math inline">\(\mathrm{Open}\)</span></strong>：基础论文将开命题类型构造成
+dominance <a target="_blank" rel="noopener noreferrer" href="#ref-ssd">[13]</a>。nLab 记录了 <span
+class="math inline">\(\mathrm{Open}\)</span> 与 Phoa 原理的联系 <a target="_blank" rel="noopener noreferrer" href="#ref-nlab">[5]</a>，但基础论文没有直接陈述这一结论；若把它作为定理使用，应进一步引用给出证明的具体工作。</p></li>
+<li><p><strong>反例与限制</strong>：在 <span
+class="math inline">\(\mathbf{Set}\)</span> 中 <span
+class="math inline">\(\text{𝟚}\)</span>
+不满足，因为否定是集合函数却不单调。这不是“经典逻辑使原理失效”的笼统说法——准确说法是：原理对载体与宇宙的函数概念敏感；同一载体
+<span class="math inline">\(\text{𝟚}\)</span> 在 <span
+class="math inline">\(\mathbf{Pos}\)</span> 中满足、在 <span
+class="math inline">\(\mathbf{Set}\)</span> 中不满足。若有界分配格 <span
+class="math inline">\(L\)</span> 有交换端点的内部自映射 <span
+class="math inline">\(\neg\)</span>（<span
+class="math inline">\(\neg\top=\bot,\neg\bot=\top\)</span>）且满足 Phoa
+原理，代入插值公式得 <span class="math display">\[
+\neg x=\neg\top\wedge(x\vee\neg\bot)=\bot\wedge(x\vee\top)=\bot,
+\]</span> 再取 <span class="math inline">\(x=\bot\)</span> 得 <span
+class="math inline">\(\top=\neg\bot=\bot\)</span>，故 <span
+class="math inline">\(L\)</span> 只能是平凡格；特别地，若非平凡 Heyting
+代数中的否定 <span class="math inline">\(x\mapsto x\to\bot\)</span>
+是该宇宙中的内部自映射且交换端点，则该格不能满足 Phoa
+原理；外部集合函数未必是内部态射，不能无条件断言。这一条常被误述为“<span
+class="math inline">\(\Sigma\)</span>
+上没有否定”，准确的表述就是上面这一结论。</p></li>
+</ul>
+<h2 data-number="5" id="应用"><span
+class="header-section-number">5</span> 应用</h2>
+<h3 data-number="5.1" id="合成论域理论内部"><span
+class="header-section-number">5.1</span> 合成论域理论内部</h3>
+<p>Phoa 原理保证区间上的内部自映射单调，并由端点值决定。在 SDT 中，它与
+dominance、链完备性和不动点结构配合使用，支持部分映射分类器及递归构造。</p>
+<p>Taylor 在 ASD 中构造 lift <span class="math inline">\(X_\bot\)</span>
+和搜索算子时，也使用 Phoa 原理与 ASD 的其他结构 <a target="_blank" rel="noopener noreferrer" href="#ref-taylorlift">[17]</a>。这些应用不能只从 Phoa
+公式一条公理推出。</p>
+<p>Niu–Sekiyama 2026 年的预印本研究 SDT 中的下、上和凸
+powerdomain，并证明相应的计算充分性 <a target="_blank" rel="noopener noreferrer" href="#ref-ns26">[15]</a>。Phoa
+与 Taylor 的 1990 年未发表稿 <em>The Synthetic Plotkin Powerdomain</em>
+则研究了 Plotkin 幂论域及其内在序 <a target="_blank" rel="noopener noreferrer" href="#ref-pt90">[16]</a>。</p>
+<h3 data-number="5.2" id="抽象-stone-对偶与可计算拓扑"><span
+class="header-section-number">5.2</span> 抽象 Stone
+对偶与可计算拓扑</h3>
+<p>在 ASD 中，Euclidean 原理与 Phoa
+原理分别支撑开子对象和开闭对偶的构造。Bauer–Taylor 将相关方法用于
+Dedekind 实数的合成构造 <a target="_blank" rel="noopener noreferrer" href="#ref-bt09">[3]</a>。Taylor 也强调，Phoa
+原理是 ASD 项演算的重要组成部分。</p>
+<h3 data-number="5.3" id="合成可计算性"><span
+class="header-section-number">5.3</span> 合成可计算性</h3>
+<p>在有效 topos 中，Phoa 原理是关于半可判定真值自变换的定理。Bauer
+的证明使用枚举公理和 Markov 原理 <a target="_blank" rel="noopener noreferrer" href="#ref-bauer07">[4]</a>。这一结果说明，半可判定真值上的内部自映射不能任意反转真值顺序。</p>
+<h3 data-number="5.4" id="定向类型论与高维合成数学"><span
+class="header-section-number">5.4</span> 定向类型论与高维合成数学</h3>
+<p>单纯同伦类型论为定向态射提供内部语言。Gratzer、Weinberger 和
+Buchholtz 的 Lemma 3.7 给出 Phoa 原理的端点评价形式；Lemma 3.9
+给出高维推广 <a target="_blank" rel="noopener noreferrer" href="#ref-gwb">[6]</a>。这说明 Phoa
+原理也出现在定向单价的研究中。</p>
+<p>Pugh–Sterling 进一步研究 Phoa 原理与 partial map
+classifier、Sierpiński cone 的关系 <a target="_blank" rel="noopener noreferrer" href="#ref-ps25">[7]</a>。该文
+Corollary 5.14 由 Theorems 5.6、5.8、5.12 和 5.13
+支撑。相关结论使用不同的区间假设，不能合并为一条无条件定理。</p>
+<p>Sterling–Ye 将合成论域理论中的若干公理与合成拟凝聚性联系起来 <a target="_blank" rel="noopener noreferrer" href="#ref-sy25">[8]</a>。这些结果依赖文中规定的对象类别和非平凡性条件。</p>
+<p>Runze Xue 的论文研究 Phoa 原理及其高维推广，并提供 Cubical Agda
+形式化 <a target="_blank" rel="noopener noreferrer" href="#ref-xue">[20]</a>。在代码提交
+<code>cb26187e4984260ea1f2a5a1790d293ab3c1c4f1</code>
+中，<code>src/Lattice.agda</code> 把 <code>SLinear</code> 写成一个
+<code>postulate</code>。它直接假设自映射等于由端点值给出的插值函数。代码随后从该公设推出单调性，并构造
+<code>Phoa</code> 与 <code>PhoaN</code> 同构。因此，形式化证明的是接受
+<code>SLinear</code> 后的结果；<code>SLinear</code>
+本身没有在该文件中得到证明。</p>
+<p>该仓库的 README 还说明：截至 2026 年 12 月 26
+日，项目依赖一个尚未合并到上游 Cubical Agda 的补丁，该补丁作为
+<code>cubical</code>
+子模块包含在仓库中。该仓库的构建依赖上述未合并补丁。该构建已独立复现（2026
+年 12 月 26 日核查）：仓库提交
+<code>cb26187e4984260ea1f2a5a1790d293ab3c1c4f1</code>，<code>cubical</code>
+子模块提交 <code>1b67f336461ca6377db47fd779d3b92a25601ac1</code>，Agda
+版本输出为 <code>Agda version 2.8.0</code>；在仓库根目录对入口文件
+<code>src/Omega.agda</code> 运行 Agda 类型检查（经
+<code>sdt-agda.agda-lib</code> 引入 <code>src</code> 与
+<code>cubical</code>），检查通过。</p>
+<h2 data-number="6" id="时间线"><span
+class="header-section-number">6</span> 时间线</h2>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>年代</strong></th>
+<th style="text-align: left;"><strong>事件</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Scott 在 Sussex 提出合成论域纲领</td>
+</tr>
+<tr>
+<td style="text-align: left;">前后</td>
+<td style="text-align: left;">Rosolini 引入 dominance</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Phoa 博士论文 <em>Domain theory in
+realizability toposes</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Taylor，合成论域的不动点性质（LICS）</td>
+</tr>
+<tr>
+<td style="text-align: left;">年代–2000 年代</td>
+<td style="text-align: left;">Taylor 发展 ASD；Euclidean/Phoa
+原理系统化</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Bauer 合成可计算性讲义：有效 topos
+中为定理</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Bauer–Taylor，ASD 中的 Dedekind 实数</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Gratzer–Weinberger–Buchholtz：定向单价与
+Phoa 原理（单纯同伦类型论）</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Pugh–Sterling：partial map
+classifier、Sierpiński cone 与 Phoa 原理</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td
+style="text-align: left;">Sterling–Ye：在可数版合成拟凝聚、规定对象类别与非平凡性条件下，合成论域公理由拟凝聚性推出</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Niu–Sekiyama：合成论域中的
+powerdomain</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 data-number="7" id="结语"><span
+class="header-section-number">7</span> 结语</h2>
+<p>Phoa 原理的历史连接了合成可计算性、抽象 Stone
+对偶和定向类型论。它的核心内容很简洁：区间上的内部自映射保持端点诱导的序，并由两个端点的取值决定。不同理论会用不同对象表达这一结构。阅读相关文献时，应先确认对象的定义、内部态射的含义，以及所采用的
+Phoa 原理版本和附加假设。</p>
+<h2 class="unnumbered" id="参考文献">参考文献</h2>
+<ol>
+<li><p><span id="ref-phoa" data-label="ref-phoa"></span> W. Phoa,
+<em>Domain theory in realizability toposes</em>, PhD thesis, Trinity
+College, Cambridge, 1990. LFCS report ECS-LFCS-91-171.</p></li>
+<li><p><span id="ref-taylor91" data-label="ref-taylor91"></span> P.
+Taylor, <em>The Fixed Point Property in Synthetic Domain Theory</em>,
+Proc. LICS 1991. doi:10.1109/LICS.1991.151640.</p></li>
+<li><p><span id="ref-bt09" data-label="ref-bt09"></span> A. Bauer, P.
+Taylor, <em>The Dedekind reals in abstract Stone duality</em>, MSCS
+19(4), 2009, 757–838. doi:10.1017/S0960129509007695.</p></li>
+<li><p><span id="ref-bauer07" data-label="ref-bauer07"></span> A. Bauer,
+<em>Synthetic Computability</em>, MFPS XXIII, 2007. <a target="_blank" rel="noopener noreferrer" href="https://math.andrej.com/wp-content/uploads/2007/05/syncomp-mfps23.pdf"
+class="uri">https://math.andrej.com/wp-content/uploads/2007/05/syncomp-mfps23.pdf</a></p></li>
+<li><p><span id="ref-nlab" data-label="ref-nlab"></span> nLab,
+<em>Phoa's principle</em>. <a target="_blank" rel="noopener noreferrer" href="https://ncatlab.org/nlab/show/Phoa%27s+principle"
+class="uri">https://ncatlab.org/nlab/show/Phoa%27s+principle</a></p></li>
+<li><p><span id="ref-gwb" data-label="ref-gwb"></span> D. Gratzer, J.
+Weinberger, U. Buchholtz, <em>Directed univalence in simplicial homotopy
+type theory</em>, arXiv:2407.09146. <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2407.09146"
+class="uri">https://arxiv.org/abs/2407.09146</a></p></li>
+<li><p><span id="ref-ps25" data-label="ref-ps25"></span> L. Pugh, J.
+Sterling, <em>When is the partial map classifier a Sierpiński
+cone?</em>, Proc. LICS 2025. arXiv:2504.06789. <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2504.06789"
+class="uri">https://arxiv.org/abs/2504.06789</a></p></li>
+<li><p><span id="ref-sy25" data-label="ref-sy25"></span> J. Sterling, L.
+Ye, <em>Domains and Classifying Topoi</em>, arXiv:2505.13096.</p></li>
+<li><p><span id="ref-rosolini" data-label="ref-rosolini"></span> G.
+Rosolini, <em>Continuity and Effectiveness in Topoi</em>, PhD thesis,
+University of Oxford, 1986.</p></li>
+<li><p><span id="ref-hyland" data-label="ref-hyland"></span> J. M. E.
+Hyland, <em>First steps in synthetic domain theory</em>, in <em>Category
+Theory</em> (Como, 1990), Lecture Notes in Mathematics 1488, Springer,
+1991, 131–156.</p></li>
+<li><p><span id="ref-sfp" data-label="ref-sfp"></span> C. A. Gunter, A.
+Jung, <em>Coherence and Consistency in Domains</em>, Journal of Pure and
+Applied Algebra 63 (1990), 49–66. <a target="_blank" rel="noopener noreferrer" href="https://seclab.illinois.edu/wp-content/uploads/2011/04/GunterJ90.pdf"
+class="uri">https://seclab.illinois.edu/wp-content/uploads/2011/04/GunterJ90.pdf</a></p></li>
+<li><p><span id="ref-asd" data-label="ref-asd"></span> P. Taylor,
+Abstract Stone Duality pages, incl. <em>The Phoa Principle</em>. <a target="_blank" rel="noopener noreferrer" href="https://paultaylor.eu/ASD/geohol/phoa.html"
+class="uri">https://paultaylor.eu/ASD/geohol/phoa.html</a></p></li>
+<li><p><span id="ref-ssd" data-label="ref-ssd"></span> F. Cherubini, T.
+Coquand, F. Geerligs, H. Moeneclaey, <em>A Foundation for Synthetic
+Stone Duality</em>, TYPES 2024, LIPIcs. arXiv:2412.03203.</p></li>
+<li><p><span id="ref-lossin" data-label="ref-lossin"></span> B. Lossin,
+<em>Fibrations in Directed Type Theory</em>, arXiv:2604.18668. <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2604.18668"
+class="uri">https://arxiv.org/abs/2604.18668</a></p></li>
+<li><p><span id="ref-ns26" data-label="ref-ns26"></span> Y. Niu, T.
+Sekiyama, <em>Powerdomains and nondeterminism in synthetic domain
+theory</em>, arXiv:2606.22238, 2026. <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2606.22238"
+class="uri">https://arxiv.org/abs/2606.22238</a></p></li>
+<li><p><span id="ref-pt90" data-label="ref-pt90"></span> W. Phoa, P.
+Taylor, <em>The Synthetic Plotkin Powerdomain</em>, unpublished
+manuscript, 1990. Listed at <a target="_blank" rel="noopener noreferrer" href="https://paultaylor.eu/ASD/"
+class="uri">https://paultaylor.eu/ASD/</a></p></li>
+<li><p><span id="ref-taylorlift" data-label="ref-taylorlift"></span> P.
+Taylor, <em>Non-Artin Gluing in Recursion Theory and Lifting in
+ASD</em>, ASD manuscript. <a target="_blank" rel="noopener noreferrer" href="https://paultaylor.eu/ASD/"
+class="uri">https://paultaylor.eu/ASD/</a></p></li>
+<li><p><span id="ref-euclid" data-label="ref-euclid"></span> P. Taylor,
+<em>Geometric and Higher Order Logic in terms of Abstract Stone
+Duality</em>, Remark 3.8 and Theorem 3.10. <a target="_blank" rel="noopener noreferrer" href="https://www.paultaylor.eu/~pt/ASD/geohol/geohol.pdf"
+class="uri">https://www.paultaylor.eu/~pt/ASD/geohol/geohol.pdf</a></p></li>
+<li><p><span id="ref-foufct" data-label="ref-foufct"></span> P. Taylor,
+<em>Foundations for Computable Topology</em>, §§8.1 and 8.5. <a target="_blank" rel="noopener noreferrer" href="https://www.paultaylor.eu/ASD/foufct/foufct.pdf"
+class="uri">https://www.paultaylor.eu/ASD/foufct/foufct.pdf</a></p></li>
+<li><p><span id="ref-xue" data-label="ref-xue"></span> R. Xue,
+<em>Topology in Synthetic Domain Theory and its Formalisation in
+Agda</em>, M.Phil. project, University of Cambridge, submitted 2025;
+arXiv:2607.17292 (2026). Code: <a target="_blank" rel="noopener noreferrer" href="https://github.com/ricky136973/sdt-agda/tree/cb26187e4984260ea1f2a5a1790d293ab3c1c4f1"
+class="uri">https://github.com/ricky136973/sdt-agda/tree/cb26187e4984260ea1f2a5a1790d293ab3c1c4f1</a>.</p></li>
+</ol>
+</body>
+</html>
