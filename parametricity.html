@@ -1860,10 +1860,10 @@ infinitary 结构是可数逆极限：可数逆极限的类型论模型拓扑斯
 <blockquote>
 <p><span> <strong>codata</strong> SST : Type
 <strong>where</strong><br />
-Z : SST <span class="math inline">\(\to\)</span> Type<br />
-S : (A : SST) <span class="math inline">\(\to\)</span> Z A <span
+<span style="padding-left:1.5em">Z : SST <span class="math inline">\(\to\)</span> Type<span style="margin-left:4.8em;color:#666">// 0-单纯形（顶点）</span></span><br />
+<span style="padding-left:1.5em">S : (A : SST) <span class="math inline">\(\to\)</span> Z A <span
 class="math inline">\(\to\)</span> SST<span
-class="math inline">\(^d\)</span> A </span></p>
+class="math inline">\(^d\)</span> A<span style="margin-left:1.2em;color:#666">// 以首顶点 <span class="math inline">\(x\)</span> 为锥顶的切片（展示在 <span class="math inline">\(A\)</span> 上）</span></span> </span></p>
 </blockquote>
 <p>需要区分两件事：论文确实给出 <span class="math inline">\(SST\)</span>
 的展示余归纳定义及其核心余递归原则；但作者指出，在没有对称性的 dTT（截至 2026 年 12 月 26 日）
