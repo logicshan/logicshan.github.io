@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>参数性（Parametricity）：从多态性、逻辑关系到 Scone、依赖类型论与 Narya 的高维参数性 | AI Driven</title>
+<style>body{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif;max-width:44em;margin:3em auto;padding:0 1.2em;line-height:1.8;color:#222}h1{font-size:1.55em;line-height:1.4;color:rgb(25,68,122);margin-top:1.8em}h1.title{font-size:1.8em;margin-top:0}h2{font-size:1.25em;margin-top:1.6em;border-bottom:1px solid #ddd;padding-bottom:.2em}h3{margin-top:1.3em}a{color:rgb(25,68,122);word-break:break-all}table{border-collapse:collapse;margin:1em 0;font-size:.92em;display:block;overflow-x:auto}th,td{border:1px solid #bbb;padding:5px 8px;text-align:left;vertical-align:top}th{background:#f2f2f2}caption{caption-side:top;text-align:left;font-size:.92em;color:#444;margin-bottom:.4em}nav{margin-bottom:2em}pre{background:#f7fafc;border:1px solid #ddd;padding:.8em;overflow-x:auto;line-height:1.5}code{font-family:"Noto Sans Mono CJK SC",monospace}blockquote{border-left:3px solid rgb(25,68,122);margin:1em 0;padding:.2em 1em;color:#444}figure{margin:1.5em 0;text-align:center}figure.diagram{overflow-x:auto}.subtitle{color:#444}.author{margin-bottom:2em}.toc{border:1px solid #ddd;background:#f7fafc;padding:.5em 1.2em 1em}.toc ul{list-style:none;padding-left:0}.toc-l2{padding-left:1.6em;font-size:.95em}.toc-title{border:none;margin-top:.6em}.bibliography li{margin:.5em 0}.footnotes{font-size:.92em}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{Type:'\\mathsf{Type}',Prop:'\\mathsf{Prop}',Set:'\\mathbf{Set}',Bool:'\\mathsf{Bool}',Nat:'\\mathbb{N}',Id:'\\operatorname{Id}',Br:'\\operatorname{Br}',Gel:'\\operatorname{Gel}',Rel:'\\mathsf{Rel}',Syn:'\\operatorname{Syn}',Scone:'\\operatorname{Scone}',Graph:'\\operatorname{Graph}',ListT:'\\operatorname{List}',Hom:'\\operatorname{Hom}',id:'\\operatorname{id}',FV:'\\operatorname{FV}',op:'\\mathrm{op}',defeq:'\\mathrel{\\vcentcolon\\equiv}',sem:['[\\!\\left[#1\\right]\\!]',1],ctx:'\\Gamma',powerset:'\\mathcal{P}',xto:['\\xrightarrow{#1}',1]}}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<nav><a href="/">AI Driven</a></nav>
+<h1 class="title">参数性（Parametricity）：从多态性、逻辑关系到 Scone、依赖类型论与 Narya 的高维参数性</h1>
+<p class="author">2026 年 12 月 28 日</p>
+<nav class="toc"><h2 class="toc-title">目录</h2><ul>
+<li class="toc-l1"><a href="#摘要">摘要</a></li>
+<li class="toc-l1"><a href="#阅读路线与记号约定">阅读路线与记号约定</a></li>
+<li class="toc-l1"><a href="#sec:why">1 为什么需要参数性？</a></li>
+<li class="toc-l2"><a href="#多态性是什么">1.1 多态性是什么</a></li>
+<li class="toc-l2"><a href="#参数多态性与临时多态性">1.2 参数多态性与临时多态性</a></li>
+<li class="toc-l2"><a href="#从直觉到数学问题">1.3 从直觉到数学问题</a></li>
+<li class="toc-l1"><a href="#sec:rel">2 关系及其在类型上的递归解释</a></li>
+<li class="toc-l2"><a href="#关系与关系保持">2.1 关系与关系保持</a></li>
+<li class="toc-l2"><a href="#system-f-的类型语法">2.2 System F 的类型语法</a></li>
+<li class="toc-l2"><a href="#类型变量">2.3 类型变量</a></li>
+<li class="toc-l2"><a href="#积类型">2.4 积类型</a></li>
+<li class="toc-l2"><a href="#和类型">2.5 和类型</a></li>
+<li class="toc-l2"><a href="#函数类型关系解释的关键">2.6 函数类型：关系解释的关键</a></li>
+<li class="toc-l2"><a href="#全称类型参数性的核心规则">2.7 全称类型：参数性的核心规则</a></li>
+<li class="toc-l1"><a href="#sec:basic">3 逻辑关系基本定理</a></li>
+<li class="toc-l2"><a href="#为什么需要基本定理">3.1 为什么需要基本定理</a></li>
+<li class="toc-l2"><a href="#证明的基本步骤">3.2 证明的基本步骤</a></li>
+<li class="toc-l2"><a href="#多态恒等函数唯一性">3.3 多态恒等函数唯一性</a></li>
+<li class="toc-l2"><a href="#为什么任意关系如此重要">3.4 为什么任意关系如此重要</a></li>
+<li class="toc-l1"><a href="#sec:free">4 自由定理与自然性</a></li>
+<li class="toc-l2"><a href="#列表关系">4.1 列表关系</a></li>
+<li class="toc-l2"><a href="#列表多态函数的自由定理">4.2 列表多态函数的自由定理</a></li>
+<li class="toc-l2"><a href="#从参数性到自然变换">4.3 从参数性到自然变换</a></li>
+<li class="toc-l1"><a href="#sec:apps">5 参数性的应用</a></li>
+<li class="toc-l2"><a href="#抽象数据类型与表示无关性">5.1 抽象数据类型与表示无关性</a></li>
+<li class="toc-l2"><a href="#church-自然数与归纳原理">5.2 Church 自然数与归纳原理</a></li>
+<li class="toc-l2"><a href="#程序变换与优化">5.3 程序变换与优化</a></li>
+<li class="toc-l1"><a href="#sec:history">6 简要历史：从逻辑关系到参数性</a></li>
+<li class="toc-l1"><a href="#sec:scone">7 Shulman 的 Scone：逻辑关系的范畴论组织</a></li>
+<li class="toc-l2"><a href="#语法范畴">7.1 语法范畴</a></li>
+<li class="toc-l2"><a href="#全局截面函子">7.2 全局截面函子</a></li>
+<li class="toc-l2"><a href="#原始-sconeunary-见证结构">7.3 原始 Scone：unary 见证结构</a></li>
+<li class="toc-l2"><a href="#当见证是子集时普通-unary-谓词">7.4 当见证是子集时：普通 unary 谓词</a></li>
+<li class="toc-l2"><a href="#指数对象为什么给出函数关系">7.5 指数对象为什么给出函数关系</a></li>
+<li class="toc-l2"><a href="#universe-为什么需要任意提升">7.6 Universe 为什么需要任意提升</a></li>
+<li class="toc-l2"><a href="#scone-如何给出参数性">7.7 Scone 如何给出参数性</a></li>
+<li class="toc-l2"><a href="#unary-与-binary-scone-的区别">7.8 unary 与 binary Scone 的区别</a></li>
+<li class="toc-l2"><a href="#scone-的适用条件与边界">7.9 Scone 的适用条件与边界</a></li>
+<li class="toc-l1"><a href="#sec:dependent">8 依赖类型论中的参数性</a></li>
+<li class="toc-l2"><a href="#为什么简单类型的关系规则不够">8.1 为什么简单类型的关系规则不够</a></li>
+<li class="toc-l2"><a href="#上下文关系">8.2 上下文关系</a></li>
+<li class="toc-l2"><a href="#依赖类型的关系解释">8.3 依赖类型的关系解释</a></li>
+<li class="toc-l2"><a href="#依赖积的关系规则">8.4 依赖积的关系规则</a></li>
+<li class="toc-l2"><a href="#依赖和的关系规则">8.5 依赖和的关系规则</a></li>
+<li class="toc-l2"><a href="#依赖类型论的基本定理">8.6 依赖类型论的基本定理</a></li>
+<li class="toc-l1"><a href="#sec:internal-external">9 内部参数性与外部参数性</a></li>
+<li class="toc-l2"><a href="#外部参数性">9.1 外部参数性</a></li>
+<li class="toc-l2"><a href="#内部参数性">9.2 内部参数性</a></li>
+<li class="toc-l2"><a href="#为什么内部参数性限制额外公理">9.3 为什么内部参数性限制额外公理</a></li>
+<li class="toc-l2"><a href="#narya-的-external-模式与-modal-locker">9.4 Narya 的 external 模式与 modal locker</a></li>
+<li class="toc-l1"><a href="#sec:narya">10 Narya 的 Bridge、Gel 与高维参数性</a></li>
+<li class="toc-l2"><a href="#identity-type-表达什么">10.1 Identity Type 表达什么</a></li>
+<li class="toc-l2"><a href="#bridge-type">10.2 Bridge Type</a></li>
+<li class="toc-l2"><a href="#宇宙上的-bridge">10.3 宇宙上的 Bridge</a></li>
+<li class="toc-l2"><a href="#gel把给定关系编码为宇宙-bridge">10.4 Gel：把给定关系编码为宇宙 Bridge</a></li>
+<li class="toc-l2"><a href="#高维-canonical-types-的构造限制">10.5 高维 canonical types 的构造限制</a></li>
+<li class="toc-l2"><a href="#函数类型上的-bridge">10.6 函数类型上的 Bridge</a></li>
+<li class="toc-l2"><a href="#arity一元二元与多元参数性">10.7 Arity：一元、二元与多元参数性</a></li>
+<li class="toc-l2"><a href="#用-narya-内部参数性证明恒等函数唯一">10.8 用 Narya 内部参数性证明恒等函数唯一</a></li>
+<li class="toc-l2"><a href="#identity-方向与-parametricity-方向">10.9 Identity 方向与 Parametricity 方向</a></li>
+<li class="toc-l2"><a href="#narya-当前的项目状态">10.10 Narya 当前的项目状态</a></li>
+<li class="toc-l1"><a href="#sec:unify">11 三种理论的统一与边界</a></li>
+<li class="toc-l2"><a href="#统一符号">11.1 统一符号</a></li>
+<li class="toc-l2"><a href="#关系见证的证明相关性与表达层次">11.2 关系见证的证明相关性与表达层次</a></li>
+<li class="toc-l2"><a href="#共同点">11.3 共同点</a></li>
+<li class="toc-l2"><a href="#不能混淆的边界">11.4 不能混淆的边界</a></li>
+<li class="toc-l1"><a href="#sec:check">12 学习检查</a></li>
+<li class="toc-l1"><a href="#sec:conclusion">13 结语：怎样真正理解参数性</a></li>
+<li class="toc-l1"><a href="#参考文献与在线资料">参考文献与在线资料</a></li>
+</ul></nav>
+
+<h1 class="unnumbered" id="摘要">摘要</h1>
+<p>参数性研究多态程序在不同类型及其关系之间必须满足的统一性。它最初来自编程语言中的参数多态性与抽象数据类型，随后通过
+Reynolds
+的关系解释和抽象定理获得严格的数学形式，并发展出从类型推导程序性质的自由定理。本文从关系的基本概念开始，逐步建立
+System F 中的关系解释、逻辑关系基本定理及其应用；随后介绍 Shulman 的
+Scone
+构造，说明逻辑关系如何被组织为范畴结构；最后讨论依赖类型论中的内部参数性，以及
+Narya 如何用 Bridge Type、Gel
+和多个高维方向表达关系。全文特别区分元理论关系、范畴论中的关系见证与类型论内部的高维桥，避免把相似的记号误认为相同的数学对象。</p>
+<h1 class="unnumbered" id="阅读路线与记号约定">阅读路线与记号约定</h1>
+<p>本教程按照以下顺序展开：</p>
+<ol>
+<li><p>先理解多态性为何限制程序对类型表示的依赖；</p></li>
+<li><p>再学习关系以及关系在复合类型上的递归解释；</p></li>
+<li><p>用逻辑关系基本定理证明多态恒等函数唯一，并推导自由定理与自然性；</p></li>
+<li><p>了解参数性的历史和应用；</p></li>
+<li><p>通过 Shulman 的 Scone 理解关系解释的范畴论组织方式；</p></li>
+<li><p>将关系解释推广到依赖类型论；</p></li>
+<li><p>最后学习 Narya 的 Bridge、Gel、arity、internal/external
+parametricity。</p></li>
+</ol>
+<p>本文区分三种常见的关系语义：</p>
+<ul>
+<li><p>集合关系：<span class="math inline">\(R\subseteq A\times
+B\)</span>；</p></li>
+<li><p>命题值关系：<span class="math inline">\(R:A\times
+B\to\mathsf{Prop}\)</span>；</p></li>
+<li><p>证明相关关系：<span class="math inline">\(R:A\to
+B\to\mathsf{Type}\)</span>。</p></li>
+</ul>
+<p>它们可以有相似的逻辑形式，但所保留的信息不同。前半部分为了易于理解，先使用集合关系；讨论依赖类型论和
+Narya 时，再转向证明相关的类型族。</p>
+<blockquote>
+<h4 id="需要特别注意." class="unnumbered">需要特别注意.</h4>
+<p>本文用集合和关系解释来说明 System F
+的参数性原理。这是一种便于理解的元理论呈现，不应被误读为：只要把 System
+F
+的类型宇宙直接解释成一个普通的集合，就自动得到一个完整的、无悖论的集合论模型。Reynolds
+关于多态性的研究也揭示了朴素集合论解释的限制。后文会在需要时说明语义假设。</p>
+</blockquote>
+<h1 data-number="1" id="sec:why"><span
+class="header-section-number">1</span> 为什么需要参数性？</h1>
+<h2 data-number="1.1" id="多态性是什么"><span
+class="header-section-number">1.1</span> 多态性是什么</h2>
+<p>先看一个普通函数： <span class="math display">\[
+f:\mathbb{N}\to\mathbb{N}.
+\]</span> 它只需要处理自然数。例如 <span
+class="math inline">\(f(n)=n+1\)</span>。它可以使用自然数上的加法、乘法、比较和零测试。</p>
+<p>现在考虑多态类型： <span class="math display">\[
+f:\forall X.\,X\to X.
+\]</span> 它表示：对于任意类型 <span
+class="math inline">\(X\)</span>，函数都提供一个从 <span
+class="math inline">\(X\)</span> 到自身的映射。把 <span
+class="math inline">\(X\)</span> 实例化为不同类型，可以得到： <span
+class="math display">\[
+f_{\mathbb{N}}:\mathbb{N}\to\mathbb{N},\qquad
+  f_{\mathsf{Bool}}:\mathsf{Bool}\to\mathsf{Bool},\qquad
+  f_{\mathsf{String}}:\mathsf{String}\to\mathsf{String}.
+\]</span></p>
+<p>问题是：这些函数可以彼此毫无关系吗？在纯粹的 System F
+中，答案是否定的。程序不能仅凭类型参数 <span
+class="math inline">\(X\)</span> 就判断“现在的 <span
+class="math inline">\(X\)</span> 是自然数”或“现在的 <span
+class="math inline">\(X\)</span>
+是布尔类型”，因此它不能在某个特定类型上偷偷采用另一套行为。</p>
+<p>典型结论是：对于纯 System F 中满足标准参数性定理的闭项， <span
+class="math display">\[
+f:\forall X.\,X\to X
+\]</span> 只能表现为多态恒等函数： <span class="math display">\[
+f=\Lambda X.\,\lambda x.\,x.
+\]</span> 这里 <span class="math inline">\(\Lambda X\)</span>
+表示类型抽象，<span class="math inline">\(\lambda x\)</span>
+表示项抽象。</p>
+<blockquote>
+<h4 id="直觉." class="unnumbered">直觉.</h4>
+<p>类型 <span class="math inline">\(\forall X. X\to X\)</span>
+没有告诉程序 <span class="math inline">\(X\)</span>
+的任何内部结构。程序只能把一个 <span class="math inline">\(X\)</span>
+元素作为 <span class="math inline">\(X\)</span>
+元素传递下去。参数性把这种直觉变成了严格的关系保持定理。</p>
+</blockquote>
+<h2 data-number="1.2" id="参数多态性与临时多态性"><span
+class="header-section-number">1.2</span> 参数多态性与临时多态性</h2>
+<p>Strachey 区分了两种多态性：</p>
+<dl>
+<dt>临时多态性（ad hoc polymorphism）</dt>
+<dd>
+<p>同一个表面操作可以根据类型采用不同实现。例如整数加法和浮点数加法可能调用不同操作。</p>
+</dd>
+<dt>参数多态性（parametric polymorphism）</dt>
+<dd>
+<p>一个定义以统一方式处理类型参数。例如列表映射 <span
+class="math display">\[
+\operatorname{map}:(A\to
+B)\to\operatorname{List}(A)\to\operatorname{List}(B)
+\]</span> 不需要检查列表元素究竟是什么类型。</p>
+</dd>
+</dl>
+<blockquote>
+<h4 id="需要特别注意.-1" class="unnumbered">需要特别注意.</h4>
+<p>“多态程序不能检查类型”是帮助理解的直觉，不是完整定义。语言中若存在类型反射、类型相等测试、非参数原语或其他能够观察类型表示的机制，经典参数性定理可能失效。带有递归、惰性求值、异常或其他计算效应的语言，也需要对关系解释作相应调整。</p>
+</blockquote>
+<h2 data-number="1.3" id="从直觉到数学问题"><span
+class="header-section-number">1.3</span> 从直觉到数学问题</h2>
+<p>怎样精确表达“两个程序以相同方式处理不同类型”？我们需要一种工具，比较两个可能不同的类型中的元素。这个工具就是关系。</p>
+<h1 data-number="2" id="sec:rel"><span
+class="header-section-number">2</span> 关系及其在类型上的递归解释</h1>
+<h2 data-number="2.1" id="关系与关系保持"><span
+class="header-section-number">2.1</span> 关系与关系保持</h2>
+<h4 class="unnumbered" id="定义-2.1异质二元关系.">定义
+2.1（异质二元关系）.</h4>
+<p>给定集合 <span class="math inline">\(A\)</span> 与 <span
+class="math inline">\(B\)</span>，从 <span
+class="math inline">\(A\)</span> 到 <span
+class="math inline">\(B\)</span> 的二元关系是一个子集 <span
+class="math display">\[
+R\subseteq A\times B.
+\]</span> 记 <span class="math inline">\(a\,R\,b\)</span> 表示 <span
+class="math inline">\((a,b)\in R\)</span>。</p>
+<p>关系的两个端点不必是同一个集合；关系也不必来自函数图像，更不必是等价关系。</p>
+<h4 class="unnumbered" id="定义-2.2函数对关系的保持.">定义
+2.2（函数对关系的保持）.</h4>
+<p>设 <span class="math inline">\(f:A_0\to B_0\)</span>、<span
+class="math inline">\(g:A_1\to B_1\)</span>，输入关系 <span
+class="math inline">\(R\subseteq A_0\times A_1\)</span>，输出关系 <span
+class="math inline">\(S\subseteq B_0\times B_1\)</span>。称 <span
+class="math inline">\((f,g)\)</span> 将 <span
+class="math inline">\(R\)</span> 保持到 <span
+class="math inline">\(S\)</span>，若 <span class="math display">\[
+\forall a_0\in A_0,\ \forall a_1\in A_1,
+  \quad a_0\,R\,a_1\Longrightarrow f(a_0)\,S\,g(a_1).
+\]</span></p>
+<p>在 <span class="math inline">\(R=S\)</span>
+且端点类型相应一致时，这就是通常说的“<span
+class="math inline">\(f\)</span> 和 <span
+class="math inline">\(g\)</span> 保持关系 <span
+class="math inline">\(R\)</span>”。</p>
+<h2 data-number="2.2" id="system-f-的类型语法"><span
+class="header-section-number">2.2</span> System F 的类型语法</h2>
+<p>严格地说，纯 System F 的核心类型语法为 <span class="math display">\[
+A,B ::= X\mid A\to B\mid\forall X.A.
+\]</span>
+为了把关系解释的递归机制展示得更完整，本文在这个核心上显式加入积类型与和类型：
+<span class="math display">\[
+A,B ::= X\mid A\times B\mid A+B\mid A\to B\mid\forall X.A.
+\]</span> 后面的自由定理还会临时加入归纳列表类型 <span
+class="math inline">\(\operatorname{List}(A)\)</span>。因此，凡涉及积、和或列表的地方，讨论的都是相应扩展语言，而不是声称它们属于最小的纯
+System F 语法。</p>
+<p>给每个类型变量 <span class="math inline">\(X\)</span>
+指定一个关系环境条目： <span class="math display">\[
+\rho(X)=(U_0,U_1,R_X),\qquad
+  R_X\subseteq U_0\times U_1.
+\]</span> 这表示同一类型变量在关系解释的左右两端可以分别取不同类型 <span
+class="math inline">\(U_0,U_1\)</span>，同时给定这两个类型之间的关系
+<span class="math inline">\(R_X\)</span>。</p>
+<p>我们递归定义每个类型 <span class="math inline">\(A\)</span>
+的关系解释，记为 <span
+class="math inline">\([\!\left[A\right]\!]_\rho\)</span>。</p>
+<h2 data-number="2.3" id="类型变量"><span
+class="header-section-number">2.3</span> 类型变量</h2>
+<p><span class="math display">\[
+[\!\left[X\right]\!]_\rho=R_X.
+\]</span> 变量的关系解释就是关系环境中给出的关系。</p>
+<h2 data-number="2.4" id="积类型"><span
+class="header-section-number">2.4</span> 积类型</h2>
+<p>若 <span class="math inline">\((a_0,b_0):U_0\times
+V_0\)</span>、<span class="math inline">\((a_1,b_1):U_1\times
+V_1\)</span>，定义： <span class="math display">\[
+\begin{aligned}
+&amp;(a_0,b_0)\;[\!\left[A\times B\right]\!]_\rho\;(a_1,b_1)\\
+&amp;\quad\Longleftrightarrow
+a_0\;[\!\left[A\right]\!]_\rho\;a_1
+\quad\land\quad
+b_0\;[\!\left[B\right]\!]_\rho\;b_1.
+\end{aligned}
+\]</span> 两个有序对相关，当且仅当相应分量分别相关。</p>
+<h2 data-number="2.5" id="和类型"><span
+class="header-section-number">2.5</span> 和类型</h2>
+<p>左右两端必须使用相同的构造子，并且对应分量相关： <span
+class="math display">\[
+\begin{aligned}
+&amp;\operatorname{inl}(a_0)\;[\!\left[A+B\right]\!]_\rho\;\operatorname{inl}(a_1)
+\iff a_0\;[\!\left[A\right]\!]_\rho\;a_1,\\
+&amp;\operatorname{inr}(b_0)\;[\!\left[A+B\right]\!]_\rho\;\operatorname{inr}(b_1)
+\iff b_0\;[\!\left[B\right]\!]_\rho\;b_1.
+\end{aligned}
+\]</span> 一侧为 <span
+class="math inline">\(\operatorname{inl}\)</span>、另一侧为 <span
+class="math inline">\(\operatorname{inr}\)</span> 的两个值不相关。</p>
+<h2 data-number="2.6" id="函数类型关系解释的关键"><span
+class="header-section-number">2.6</span> 函数类型：关系解释的关键</h2>
+<p>设 <span class="math display">\[
+f_0:U_0\to V_0,
+  \qquad f_1:U_1\to V_1.
+\]</span> 定义： <span class="math display">\[
+\boxed{
+\begin{aligned}
+f_0\;[\!\left[A\to B\right]\!]_\rho\;f_1
+\quad\Longleftrightarrow\quad
+\forall a_0,a_1,\;&amp;
+a_0\;[\!\left[A\right]\!]_\rho\;a_1\\[-2pt]
+&amp;\Longrightarrow
+f_0(a_0)\;[\!\left[B\right]\!]_\rho\;f_1(a_1).
+\end{aligned}}
+\]</span> 两个函数相关，当且仅当它们把相关输入送到相关输出。</p>
+<blockquote>
+<h4 id="直觉.-1" class="unnumbered">直觉.</h4>
+<p>函数类型的关系解释并不是要求两个函数处处相等，而是要求它们尊重输入类型和输出类型之间已经指定的关系。这就是把“关系保持”递归提升到函数空间。</p>
+</blockquote>
+<h2 data-number="2.7" id="全称类型参数性的核心规则"><span
+class="header-section-number">2.7</span> 全称类型：参数性的核心规则</h2>
+<p>设 <span class="math inline">\(f_0,f_1\)</span> 的类型均为 <span
+class="math inline">\(\forall X.A\)</span>。定义： <span
+class="math display">\[
+\boxed{
+\begin{aligned}
+f_0\;[\!\left[\forall X.A\right]\!]_\rho\;f_1
+\quad\Longleftrightarrow\quad
+&amp;\forall U_0,U_1,\ \forall R\subseteq U_0\times U_1,\\
+&amp;f_0[U_0]\;[\!\left[A\right]\!]_{\rho[X\mapsto(U_0,U_1,R)]}\;f_1[U_1].
+\end{aligned}}
+\]</span></p>
+<p>这里：</p>
+<ul>
+<li><p><span class="math inline">\(U_0,U_1\)</span> 是类型变量 <span
+class="math inline">\(X\)</span> 的左右两个实例化；</p></li>
+<li><p><span class="math inline">\(R\)</span>
+是这两个类型之间的任意关系；</p></li>
+<li><p><span class="math inline">\(\rho[X\mapsto(U_0,U_1,R)]\)</span>
+是把这条信息加入关系环境；</p></li>
+<li><p><span class="math inline">\(f_0[U_0]\)</span> 与 <span
+class="math inline">\(f_1[U_1]\)</span>
+是多态函数在左右类型上的实例。</p></li>
+</ul>
+<blockquote>
+<h4 id="本节要点." class="unnumbered">本节要点.</h4>
+<p>全称类型的关系解释要求：对任意两个类型，以及它们之间的任意关系，多态程序的左右两个实例都必须保持相应关系。这里的“任意关系”是参数性的关键，不能缩减为只考虑相等关系。</p>
+</blockquote>
+<h1 data-number="3" id="sec:basic"><span
+class="header-section-number">3</span> 逻辑关系基本定理</h1>
+<h2 data-number="3.1" id="为什么需要基本定理"><span
+class="header-section-number">3.1</span> 为什么需要基本定理</h2>
+<p>前一节只是给每种类型定义了关系解释。我们还没有证明：按照语言规则构造出的程序确实保持这些关系。这个事实由逻辑关系基本定理保证。</p>
+<h4 class="unnumbered" id="定理-3.1逻辑关系基本定理示意形式.">定理
+3.1（逻辑关系基本定理，示意形式）.</h4>
+<p>设 <span
+class="math inline">\(\Gamma=(x_1:A_1,\ldots,x_n:A_n)\)</span>，且 <span
+class="math display">\[
+\Gamma\vdash t:A.
+\]</span> 取左右两个类型实例化环境，并取左右两个项环境 <span
+class="math inline">\(\gamma_0,\gamma_1\)</span>。若对每个上下文变量
+<span class="math inline">\(x_i\)</span> 都有 <span
+class="math display">\[
+\gamma_0(x_i)\;[\!\left[A_i\right]\!]_\rho\;\gamma_1(x_i),
+\]</span> 则 <span class="math display">\[
+t[\gamma_0]\;[\!\left[A\right]\!]_\rho\;t[\gamma_1].
+\]</span></p>
+<p>这里采用如下语义口径：左右类型实例化把类型变量送到选定的集合，<span
+class="math inline">\(\gamma_0,\gamma_1\)</span>
+是相应的集合元素环境，<span
+class="math inline">\(t[\gamma_0]\)</span>、<span
+class="math inline">\(t[\gamma_1]\)</span> 表示项 <span
+class="math inline">\(t\)</span>
+在这两个环境下的集合语义解释，而不是句法代入后得到的闭项；关系解释的左右端点正是这两个语义值。全称规则中对所有集合与所有关系的量化也按这一元理论呈现理解，其大小问题需要由所选语义框架另行处理（见阅读路线处的说明）。这个定理的含义是：每个由语言类型规则合法构造的项，都保持其类型所对应的关系。对标准纯
+System
+F，这可以通过对类型推导或项构造进行结构归纳来证明。若语言加入新的常量或原语，则还必须证明这些新构造满足相应的关系条件。</p>
+<h2 data-number="3.2" id="证明的基本步骤"><span
+class="header-section-number">3.2</span> 证明的基本步骤</h2>
+<p>证明按项构造的规则归纳。</p>
+<dl>
+<dt>变量</dt>
+<dd>
+<p>由关系环境的假设直接得到。</p>
+</dd>
+<dt>函数抽象</dt>
+<dd>
+<p>要证明两个 lambda
+项相关，只需任取相关输入；把输入关系加入扩展上下文，再使用归纳假设。</p>
+</dd>
+<dt>函数应用</dt>
+<dd>
+<p>相关函数把相关输入送到相关输出，因此应用保持关系。</p>
+</dd>
+<dt>类型抽象</dt>
+<dd>
+<p>任取左右类型及其间任意关系，把这条关系加入类型环境，再使用归纳假设。</p>
+</dd>
+<dt>类型应用</dt>
+<dd>
+<p>将所选类型及相应关系见证代入多态项的关系保持性。</p>
+</dd>
+</dl>
+<p>最重要的是类型抽象情形：全称类型的关系规则恰好为左右实例化和任意关系提供了归纳假设所需的数据。</p>
+<h2 data-number="3.3" id="多态恒等函数唯一性"><span
+class="header-section-number">3.3</span> 多态恒等函数唯一性</h2>
+<h4 class="unnumbered" id="定理-3.2多态恒等函数唯一性.">定理
+3.2（多态恒等函数唯一性）.</h4>
+<p>在满足标准关系参数性定理的纯多态类型系统中，任意闭项 <span
+class="math display">\[
+f:\forall X.\,X\to X
+\]</span> 都满足 <span class="math display">\[
+\forall A,\ \forall a:A,\quad f[A](a)=a.
+\]</span></p>
+<h4 class="unnumbered" id="证明.">证明.</h4>
+<p>任取类型 <span class="math inline">\(A\)</span> 和元素 <span
+class="math inline">\(a:A\)</span>。在全称类型关系规则中，取左右类型均为
+<span class="math inline">\(A\)</span>，并选择单元素关系 <span
+class="math display">\[
+R=\{(a,a)\}\subseteq A\times A.
+\]</span> 显然 <span
+class="math inline">\(a\,R\,a\)</span>。由参数性，<span
+class="math inline">\(f[A]\)</span> 必须保持关系 <span
+class="math inline">\(R\)</span>，因此 <span class="math display">\[
+f[A](a)\;R\;f[A](a).
+\]</span> 但 <span class="math inline">\(R\)</span> 只有一个元素对 <span
+class="math inline">\((a,a)\)</span>，所以 <span
+class="math inline">\(f[A](a)=a\)</span>。由于 <span
+class="math inline">\(A\)</span> 与 <span
+class="math inline">\(a\)</span> 任意，结论成立。</p>
+<h4 class="unnumbered" id="说明-3.3.">说明 3.3.</h4>
+<p>这个证明不读取 <span class="math inline">\(f\)</span>
+的源代码，只使用它的类型和关系保持性。等号的具体含义取决于所用语义：可以是集合外延相等、上下文等价，或类型论中的相应等式。不能在没有说明的情况下把这些等号混为一谈。</p>
+<h2 data-number="3.4" id="为什么任意关系如此重要"><span
+class="header-section-number">3.4</span> 为什么任意关系如此重要</h2>
+<p>如果只允许选择恒等关系 <span class="math display">\[
+R_{\mathrm{id}}=\{(x,x)\mid x\in A\},
+\]</span> 那么任意函数 <span class="math inline">\(f:A\to A\)</span>
+都保持它，因为 <span class="math inline">\(x=x\)</span> 总能推出 <span
+class="math inline">\(f(x)=f(x)\)</span>。这样的条件不能推出 <span
+class="math inline">\(f\)</span> 是恒等函数。</p>
+<p>真正有力量的是能够选择特殊关系，例如 <span
+class="math inline">\(R=\{(a,a)\}\)</span>。关系参数性不是“相等输入给出相等输出”，而是“任意相关输入给出相应的相关输出”。</p>
+<h1 data-number="4" id="sec:free"><span
+class="header-section-number">4</span> 自由定理与自然性</h1>
+<h2 data-number="4.1" id="列表关系"><span
+class="header-section-number">4.1</span> 列表关系</h2>
+<p>本节把前面的类型语言进一步扩展为带归纳列表类型 <span
+class="math inline">\(\operatorname{List}(A)\)</span>
+的语言。它有空列表与添加首元素的构造子，并配有相应的消去／折叠规则。要把逻辑关系基本定理扩展到这个数据类型，必须验证这些构造子与消去规则也保持相应关系。</p>
+<p>给定关系 <span class="math inline">\(R\subseteq A\times
+B\)</span>，定义其列表提升（list relator）： <span
+class="math display">\[
+\widehat{\operatorname{List}}(R)\subseteq
+\operatorname{List}(A)\times\operatorname{List}(B)
+\]</span> 如下： <span class="math display">\[
+[a_1,\ldots,a_n]\;\widehat{\operatorname{List}}(R)\;[b_1,\ldots,b_m]
+\]</span> 当且仅当 <span class="math inline">\(n=m\)</span>，并且 <span
+class="math display">\[
+\forall i&lt;n,\qquad a_{i+1}\,R\,b_{i+1}.
+\]</span> 也就是说，两个列表相关，当且仅当它们长度相同且逐位置相关。</p>
+<h2 data-number="4.2" id="列表多态函数的自由定理"><span
+class="header-section-number">4.2</span> 列表多态函数的自由定理</h2>
+<p>考虑： <span class="math display">\[
+r:\forall X.\,\operatorname{List}(X)\to\operatorname{List}(X).
+\]</span> 任取函数 <span class="math inline">\(h:A\to
+B\)</span>，考虑其图关系： <span class="math display">\[
+\operatorname{Graph}(h)=\{(a,h(a))\mid a\in A\}.
+\]</span> 对任意列表 <span
+class="math inline">\(xs:\operatorname{List}(A)\)</span>，有 <span
+class="math display">\[
+xs\;\widehat{\operatorname{List}}(\operatorname{Graph}(h))\;\operatorname{map}(h,xs).
+\]</span> 由于 <span class="math inline">\(r\)</span>
+保持任意列表关系，得到 <span class="math display">\[
+r_A(xs)\;\widehat{\operatorname{List}}(\operatorname{Graph}(h))\;r_B(\operatorname{map}(h,xs)).
+\]</span> 按列表图关系的定义，这等价于： <span class="math display">\[
+\boxed{
+  \operatorname{map}(h,r_A(xs))
+  =r_B(\operatorname{map}(h,xs)).
+  }
+\]</span> 即 <span class="math display">\[
+\operatorname{map}(h)\circ r_A
+  =r_B\circ\operatorname{map}(h).
+\]</span> 这就是 Wadler
+所说的自由定理：从多态类型本身可以推出程序必须满足的定理，而不必知道程序的具体实现。</p>
+<h2 data-number="4.3" id="从参数性到自然变换"><span
+class="header-section-number">4.3</span> 从参数性到自然变换</h2>
+<p>设 <span
+class="math inline">\(F,G:\mathbf{Set}\to\mathbf{Set}\)</span>
+是具有适当关系提升的可定义函子，并考虑多态项： <span
+class="math display">\[
+t:\forall X.\,F(X)\to G(X).
+\]</span> 它给出一族函数 <span class="math inline">\(t_A:F(A)\to
+G(A)\)</span>。对于任意 <span class="math inline">\(h:A\to
+B\)</span>，取图关系 <span
+class="math inline">\(\operatorname{Graph}(h)\)</span>。如果 <span
+class="math inline">\(F,G\)</span> 的关系提升满足图关系兼容性： <span
+class="math display">\[
+\widehat F(\operatorname{Graph}(h))=\operatorname{Graph}(F(h)),
+  \qquad
+  \widehat G(\operatorname{Graph}(h))=\operatorname{Graph}(G(h)),
+\]</span> 那么参数性推出： <span class="math display">\[
+\boxed{G(h)\circ t_A=t_B\circ F(h).}
+\]</span> 这正是自然变换 <span class="math inline">\(t:F\Rightarrow
+G\)</span> 的自然性条件。</p>
+<blockquote>
+<h4 id="需要特别注意.-2" class="unnumbered">需要特别注意.</h4>
+<p>关系保持性比自然性更强。自然性通常只考察函数图关系；参数性要求保持任意适当关系。并且
+<span class="math inline">\(\widehat
+F(\operatorname{Graph}(h))=\operatorname{Graph}(F(h))\)</span>
+不是对任意抽象函子自动成立的公式，它依赖于所选关系提升的性质。对于适当的多项式函子及标准关系提升，可以验证这一条件。</p>
+</blockquote>
+<h1 data-number="5" id="sec:apps"><span
+class="header-section-number">5</span> 参数性的应用</h1>
+<h2 data-number="5.1" id="抽象数据类型与表示无关性"><span
+class="header-section-number">5.1</span> 抽象数据类型与表示无关性</h2>
+<p>设一个栈有两种实现：一种用链表，一种用数组。记两个实现的状态空间为
+<span class="math inline">\(S_0,S_1\)</span>，并定义关系 <span
+class="math display">\[
+R\subseteq S_0\times S_1
+\]</span> 表示两个状态编码同一个抽象栈（例如具有相同的元素序列）。</p>
+<p>若两种实现的公开操作都保持 <span
+class="math inline">\(R\)</span>，例如：</p>
+<ol>
+<li><p>两种实现的空栈状态相关；</p></li>
+<li><p>对相关状态执行相同的 push，结果仍相关；</p></li>
+<li><p>对相关状态执行 pop，结果仍相关；</p></li>
+</ol>
+<p>那么只通过公开接口编写的客户端程序，就不能利用内部表示的不同来区分两种实现。严格的程序等价结论还需要指定语言的观察方式、求值策略与上下文等价定义；关系保持性提供的是其中的核心证明方法。</p>
+<h2 data-number="5.2" id="church-自然数与归纳原理"><span
+class="header-section-number">5.2</span> Church 自然数与归纳原理</h2>
+<p>Church 自然数类型通常写成： <span class="math display">\[
+\operatorname{CNat}
+  =\forall X.\,(X\to X)\to X\to X.
+\]</span> 其数码为： <span class="math display">\[
+\begin{aligned}
+  0&amp;=\Lambda X.\lambda s.\lambda z.z,\\
+  1&amp;=\Lambda X.\lambda s.\lambda z.s(z),\\
+  2&amp;=\Lambda X.\lambda s.\lambda z.s(s(z)).
+\end{aligned}
+\]</span> 参数性允许我们用类型之间的关系研究 Church
+编码的行为。在具有适当内部参数性结构的依赖类型论中，可以证明朴素 Church
+自然数具有自然数的依赖归纳原理。这里需要区分：仅有 System F
+的非依赖类型表达能力，与具有内部参数性构造的依赖类型论，后者能够表达更强的归纳结论。</p>
+<h2 data-number="5.3" id="程序变换与优化"><span
+class="header-section-number">5.3</span> 程序变换与优化</h2>
+<p>自由定理所给出的交换律可用于程序变换的正确性论证。例如，若某个多态列表变换
+<span class="math inline">\(r\)</span> 满足 <span
+class="math display">\[
+\operatorname{map}(h)\circ r_A
+  =r_B\circ\operatorname{map}(h),
+\]</span>
+那么编译器在变换程序时，可以利用这个等式移动映射和列表变换的执行次序。不过，参数性并不自动证明任意编译优化正确；它提供的是可纳入正确性证明的结构性等式。</p>
+<h1 data-number="6" id="sec:history"><span
+class="header-section-number">6</span> 简要历史：从逻辑关系到参数性</h1>
+<p>逻辑关系与参数性有交集，但不是同一件事。逻辑关系早期的重要用途之一是研究可计算性、归约与正规化；参数性则把关系解释进一步用于刻画多态程序的抽象行为。</p>
+<dl>
+<dt>1960 年代：逻辑关系的前史。</dt>
+<dd>
+<p>Tait 等人发展了按类型递归定义可计算性谓词的方法。<span class="citation">[<a href="#ref-Tait1967">1</a>]</span>函数类型上的典型形式为：
+<span class="math display">\[
+f\in\mathcal R_{A\to B}
+    \Longleftrightarrow
+    \forall a\in\mathcal R_A,\ f(a)\in\mathcal R_B.
+\]</span> 这与后来关系解释的递归形式相似，但可计算性谓词主要是 unary
+的，目标与二元关系参数性并不相同。</p>
+</dd>
+<dt>1960 年代末：Strachey。</dt>
+<dd>
+<p>区分 ad hoc polymorphism 与 parametric
+polymorphism，明确提出参数多态性的语言学动机。<span class="citation">[<a href="#ref-Strachey2000">2</a>]</span></p>
+</dd>
+<dt>1970–1972：System F 的形成。</dt>
+<dd>
+<p>Girard 在 1972 年提交的巴黎第七大学国家博士论文《Interprétation
+fonctionnelle et élimination des coupures de l’arithmétique d’ordre
+supérieur》中发展了后来称为 System F 的二阶多态计算系统；他在 1986
+年的回顾性论文中重新讨论了这一系统。<span class="citation">[<a href="#ref-Girard1972">3</a>, <a href="#ref-Girard1986">4</a>]</span></p>
+</dd>
+<dt>1974：Reynolds 的类型结构理论。</dt>
+<dd>
+<p>《Towards a Theory of Type
+Structure》研究用户定义类型、表示独立性与多态函数，构成 1983
+年抽象定理的重要前史。<span class="citation">[<a href="#ref-Reynolds1974">5</a>]</span></p>
+</dd>
+<dt>1983：Reynolds 的抽象定理。</dt>
+<dd>
+<p>《Types, Abstraction and Parametric
+Polymorphism》把高阶抽象的代数保持性推广到关系，建立关系保持的抽象定理。<span class="citation">[<a href="#ref-Reynolds1983">6</a>]</span></p>
+</dd>
+<dt>1984：多态性与集合论模型的限制。</dt>
+<dd>
+<p>《Polymorphism is not
+set-theoretic》证明标准集合论模型不能直接扩展为多态 lambda
+演算的模型，提醒我们不能把对所有集合与关系的元理论量化误读为一个朴素的集合宇宙模型。<span class="citation">[<a href="#ref-Reynolds1984">7</a>]</span></p>
+</dd>
+<dt>1989：Wadler 的自由定理。</dt>
+<dd>
+<p>《Theorems for
+Free!》把抽象定理发展为从类型直接推导程序定理的实用方法。<span class="citation">[<a href="#ref-Wadler1989">8</a>]</span></p>
+</dd>
+<dt>1993：参数性逻辑与形式系统。</dt>
+<dd>
+<p>Plotkin 与 Abadi 建立专门的参数性逻辑；Abadi、Cardelli 与 Curien
+则提出 System R，将关系纳入形式系统。<span class="citation">[<a href="#ref-PlotkinAbadi1993">9</a>, <a href="#ref-AbadiCardelliCurien1993">10</a>]</span></p>
+</dd>
+<dt>2012–2015：内部参数性。</dt>
+<dd>
+<p>Bernardy、Moulin、Coquand
+等人研究参数性的计算解释与依赖类型论的预层模型。<span class="citation">[<a href="#ref-BernardyMoulin2012">11</a>, <a href="#ref-BernardyCoquandMoulin2015">14</a>]</span></p>
+</dd>
+<dt>2013 及以后：范畴论组织方式。</dt>
+<dd>
+<p>Shulman 通过 Scone
+解释逻辑关系与参数性；后续工作进一步研究关系的范畴化和 Reynolds
+Programme。<span class="citation">[<a href="#ref-Shulman2013">12</a>, <a href="#ref-HermidaReddyRobinson2014">13</a>]</span></p>
+</dd>
+<dt>现代：高维参数性。</dt>
+<dd>
+<p>Narya 将参数性与高阶观测类型论结合，以 Bridge Type
+和多方向结构表达关系及其高维变化。<span class="citation">[<a href="#ref-NaryaParametricity">15</a>]</span></p>
+</dd>
+</dl>
+<h1 data-number="7" id="sec:scone"><span
+class="header-section-number">7</span> Shulman 的
+Scone：逻辑关系的范畴论组织</h1>
+<p>Shulman
+的文章并不是一开始就只讨论参数性。他先提出一个更一般的问题：怎样用语法范畴的初始性证明形式系统的元理论性质，例如一致性、存在性质、析取性质和自然数典范性？他的范畴论策略是构造一个位于语法范畴之上的、带有见证数据的范畴，再利用初始性得到保结构解释。等到分析指数对象和
+Universe 时，参数性便作为这一框架所能推出的性质出现。<span class="citation">[<a href="#ref-Shulman2013">12</a>]</span></p>
+<h2 data-number="7.1" id="语法范畴"><span
+class="header-section-number">7.1</span> 语法范畴</h2>
+<p>固定一个类型论 <span class="math inline">\(T\)</span>，令 <span
+class="math display">\[
+\mathcal C=\operatorname{Syn}_T.
+\]</span> 粗略地说，<span class="math inline">\(\mathcal C\)</span>
+的对象是类型，态射是项（更精确地说，带一个自由变量的项，模去相应的判断等价）。例如，函数项
+<span class="math inline">\(f:A\to B\)</span> 对应态射 <span
+class="math inline">\(f:A\longrightarrow B\)</span>。</p>
+<p>如果类型论具有积类型和函数类型，语法范畴就具有相应的积结构和笛卡尔闭结构。语法范畴还具有一个初始性性质：对于任何具有相应结构的目标范畴，存在本质唯一的保结构函子从
+<span class="math inline">\(\operatorname{Syn}_T\)</span>
+指向该范畴。这里的“唯一”通常需要按相应的范畴层次理解，具体严格性、相干性条件依赖于所研究的类型论。</p>
+<h2 data-number="7.2" id="全局截面函子"><span
+class="header-section-number">7.2</span> 全局截面函子</h2>
+<p>定义： <span class="math display">\[
+\Gamma_{\mathrm{sec}}:\mathcal C\to\mathbf{Set},
+  \qquad
+  \Gamma_{\mathrm{sec}}(A)=\operatorname{Hom}_{\mathcal C}(1,A).
+\]</span> 这里 <span class="math inline">\(1\)</span> 是终对象，<span
+class="math inline">\(\Gamma_{\mathrm{sec}}(A)\)</span> 是类型 <span
+class="math inline">\(A\)</span> 的闭项（模去语法等价）。对态射 <span
+class="math inline">\(f:A\to B\)</span>，定义： <span
+class="math display">\[
+\Gamma_{\mathrm{sec}}(f)(a)=f\circ a.
+\]</span></p>
+<h2 data-number="7.3" id="原始-sconeunary-见证结构"><span
+class="header-section-number">7.3</span> 原始 Scone：unary 见证结构</h2>
+<p>定义： <span class="math display">\[
+\boxed{
+  \operatorname{Scone}(\mathcal C)
+  = (\operatorname{id}_{\mathbf{Set}}\downarrow\Gamma_{\mathrm{sec}}).
+  }
+\]</span> 一个对象是三元组： <span class="math display">\[
+(A,A&#39;,\alpha),
+  \qquad
+  A\in\mathcal C,\quad A&#39;\in\mathbf{Set},\quad
+  \alpha:A&#39;\to\Gamma_{\mathrm{sec}}(A).
+\]</span> <span class="math inline">\(A&#39;\)</span>
+中的元素是附加见证，<span class="math inline">\(\alpha\)</span>
+指明每个见证对应哪个闭项。注意，<span
+class="math inline">\(\alpha\)</span> 不要求是单射。因此，<span
+class="math inline">\(A&#39;\)</span>
+不一定只是闭项集合的子集：同一个闭项可以具有多个不同的见证。</p>
+<p>一个态射 <span class="math display">\[
+(A,A&#39;,\alpha)\to(B,B&#39;,\beta)
+\]</span> 由 <span class="math inline">\(f:A\to B\)</span> 与 <span
+class="math inline">\(f&#39;:A&#39;\to B&#39;\)</span>
+构成，满足交换条件： <span class="math display">\[
+\boxed{\Gamma_{\mathrm{sec}}(f)\circ\alpha=\beta\circ f&#39;.}
+\]</span> 这表示原类型中的映射 <span class="math inline">\(f\)</span>
+与见证之间的映射 <span class="math inline">\(f&#39;\)</span>
+必须相容。</p>
+<blockquote>
+<h4 id="直觉.-2" class="unnumbered">直觉.</h4>
+<p>Scone 对象可以看成“一个类型，加上一套附加见证”；Scone
+态射则是“一个类型论中的映射，以及一个把输入见证送到输出见证的提升”。因此，Scone
+的态射天然表达见证保持性。</p>
+</blockquote>
+<h2 data-number="7.4" id="当见证是子集时普通-unary-谓词"><span
+class="header-section-number">7.4</span> 当见证是子集时：普通 unary
+谓词</h2>
+<p>若 <span
+class="math inline">\(\alpha:A&#39;\hookrightarrow\Gamma_{\mathrm{sec}}(A)\)</span>
+是单射，就可以把 <span class="math inline">\(A&#39;\)</span>
+看作闭项上的一个谓词。此时 Scone 态射条件化为： <span
+class="math display">\[
+a\in A&#39;\Longrightarrow \Gamma_{\mathrm{sec}}(f)(a)\in B&#39;.
+\]</span> 这正是谓词保持性。但一般 Scone
+对象比普通子集更丰富，因为它不要求见证投影单射。</p>
+<h2 data-number="7.5" id="指数对象为什么给出函数关系"><span
+class="header-section-number">7.5</span> 指数对象为什么给出函数关系</h2>
+<p>假设 <span class="math inline">\(\operatorname{Scone}(\mathcal
+C)\)</span> 具有相应指数对象结构，且遗忘到 <span
+class="math inline">\(\mathcal C\)</span> 的投影保留该结构。对两个 Scone
+对象 <span class="math inline">\((A,A&#39;,\alpha)\)</span> 和 <span
+class="math inline">\((B,B&#39;,\beta)\)</span>，指数对象的底层类型必须是
+<span class="math inline">\(B^A\)</span>。</p>
+<p>那么，位于函数 <span class="math inline">\(f:A\to B\)</span>
+上方的见证，恰好应当是一个函数 <span class="math display">\[
+f&#39;:A&#39;\to B&#39;
+\]</span> 满足： <span class="math display">\[
+\Gamma_{\mathrm{sec}}(f)\circ\alpha=\beta\circ f&#39;.
+\]</span> 也就是说，<span class="math inline">\(f&#39;\)</span> 是 <span
+class="math inline">\(f\)</span> 在见证结构上的提升。若 <span
+class="math inline">\(A&#39;\)</span>、<span
+class="math inline">\(B&#39;\)</span> 是子集，这就表示 <span
+class="math inline">\(f\)</span> 把输入谓词保持为输出谓词。</p>
+<p>因此，函数类型上的逻辑关系不是额外随意发明的规则，而是 Scone
+中指数对象所具有的结构。这里首先得到的是“若指数对象存在，它在底层函数
+<span class="math inline">\(f\)</span>
+上方的见证必须是什么”的刻画；还需要进一步验证这个构造满足指数对象的泛性质，才能断言指数对象确实存在。</p>
+<h2 data-number="7.6" id="universe-为什么需要任意提升"><span
+class="header-section-number">7.6</span> Universe
+为什么需要任意提升</h2>
+<p>这是 Shulman 文章中最深刻的观察之一。假设 <span
+class="math inline">\(T\)</span> 有一个类型宇宙 <span
+class="math inline">\(\mathsf{Type}\)</span>，其通用族为： <span
+class="math display">\[
+\widetilde{\mathsf{Type}}:=\sum_{X:\mathsf{Type}}X,
+  \qquad
+  \pi_1:\widetilde{\mathsf{Type}}\longrightarrow\mathsf{Type}.
+\]</span> 这里 <span
+class="math inline">\(\widetilde{\mathsf{Type}}\)</span> 是总空间，<span
+class="math inline">\(\pi_1\)</span>
+是第一投影；二者合起来才是分类依赖类型的 universal fibration。 一个闭项
+<span class="math inline">\(A:\mathsf{Type}\)</span>
+表示一个闭类型。</p>
+<p>若 <span
+class="math inline">\((\mathsf{Type},\mathsf{Type}&#39;,\alpha)\)</span>
+是 Scone 中的宇宙对象，那么位于 <span class="math inline">\(A\)</span>
+上方的一个见证，必须对应于把类型 <span class="math inline">\(A\)</span>
+提升成 Scone
+对象的方式。也就是说，它不是预先指定的某个单一谓词，而是任意一个对象：
+<span class="math display">\[
+A&#39;\xrightarrow{\alpha}\Gamma_{\mathrm{sec}}(A).
+\]</span> 因此，宇宙中的一个类型可以携带任意的见证结构。</p>
+<blockquote>
+<h4 id="需要特别注意.-3" class="unnumbered">需要特别注意.</h4>
+<p>这里“收集任意见证结构”默认采用适当的大小分层：例如，类型 <span
+class="math inline">\(A\)</span>
+与其见证数据可以分别属于不同大小的元宇宙。不能未经说明就断言所有集合
+<span class="math inline">\(A&#39;\)</span> 及所有映射 <span
+class="math inline">\(A&#39;\to\Gamma_{\mathrm{sec}}(A)\)</span>
+仍属于同一个固定的小集合宇宙。</p>
+</blockquote>
+<p>进一步地，通用族的 Scone 解释必须保证：若 <span
+class="math inline">\(A\)</span> 携带见证结构 <span
+class="math inline">\(A&#39;\to\Gamma_{\mathrm{sec}}(A)\)</span>，那么元素
+<span class="math inline">\(a:A\)</span> 的见证恰好是 <span
+class="math inline">\(A&#39;\)</span> 中投影到 <span
+class="math inline">\(a\)</span> 的那些元素。这样，Universe
+与其通用族的结构才相容。</p>
+<h2 data-number="7.7" id="scone-如何给出参数性"><span
+class="header-section-number">7.7</span> Scone 如何给出参数性</h2>
+<p>考虑： <span class="math display">\[
+g:\prod_{X:\mathsf{Type}}(X\to X).
+\]</span> 由于语法范畴到 Scone 的保结构解释必须尊重
+Universe、依赖积和函数类型，<span class="math inline">\(g\)</span>
+的每个分量 <span class="math inline">\(g_A:A\to A\)</span>
+必须保持任意赋予 <span class="math inline">\(A\)</span> 的见证结构。</p>
+<p>特别地，取闭项 <span
+class="math inline">\(a:A\)</span>，令见证结构是单元素子集 <span
+class="math inline">\(\{a\}\hookrightarrow\Gamma_{\mathrm{sec}}(A)\)</span>。那么
+<span class="math inline">\(g_A\)</span> 必须把 <span
+class="math inline">\(\{a\}\)</span> 映入自身，所以： <span
+class="math display">\[
+g_A(a)=a.
+\]</span> 这就得到多态恒等函数唯一性。</p>
+<p>从范畴论角度说，语法范畴的初始性给出一个保结构函子 <span
+class="math display">\[
+R:\operatorname{Syn}_T\to\operatorname{Scone}(\operatorname{Syn}_T),
+\]</span>
+其与遗忘函子复合后（在适当意义下）恢复原来的语法解释。把这个保结构函子逐项展开，就重新得到逻辑关系的归纳定义。Scone
+的价值在于把大量按类型构造进行的归纳步骤打包成一个结构保持论证。</p>
+<h2 data-number="7.8" id="unary-与-binary-scone-的区别"><span
+class="header-section-number">7.8</span> unary 与 binary Scone
+的区别</h2>
+<p>Shulman 原文首先使用 unary Scone： <span class="math display">\[
+A&#39;\to\Gamma_{\mathrm{sec}}(A).
+\]</span> 它主要表达一个类型中闭项的谓词或见证结构。</p>
+<p>若要表达二元关系，可以改用函子 <span class="math display">\[
+\Gamma_2(A)=\Gamma_{\mathrm{sec}}(A)\times\Gamma_{\mathrm{sec}}(A)
+\]</span> 并构造相应的逗号范畴。一个对象的附加数据为： <span
+class="math display">\[
+A&#39;\to\Gamma_{\mathrm{sec}}(A)\times\Gamma_{\mathrm{sec}}(A).
+\]</span> 更一般地，也可以考虑两个不同端点类型： <span
+class="math display">\[
+\Gamma_2(A_0,A_1)
+  =\Gamma_{\mathrm{sec}}(A_0)\times\Gamma_{\mathrm{sec}}(A_1).
+\]</span> 于是对象的数据为 <span
+class="math inline">\(A&#39;\to\Gamma_2(A_0,A_1)\)</span>。若投影单射，它可理解为一个异质二元关系；若不单射，则保留多个关系见证。</p>
+<blockquote>
+<h4 id="需要特别注意.-4" class="unnumbered">需要特别注意.</h4>
+<p>原始 Scone 的定义是 unary 的。binary Scone
+是为处理二元关系而作的推广，不能把这个推广误称为 Shulman
+原文最初的对象定义。Shulman 原文处理的是同一类型的 <span
+class="math inline">\(n\)</span> 元关系 <span
+class="math inline">\(\Gamma_{\mathrm{sec}}(A)^n\)</span>；上面左右端点类型不同的异质版本
+<span
+class="math inline">\(\Gamma_{\mathrm{sec}}(A_0)\times\Gamma_{\mathrm{sec}}(A_1)\)</span>
+是本文为对照二元关系而作的推广，不是原文的说法。</p>
+</blockquote>
+<h2 data-number="7.9" id="scone-的适用条件与边界"><span
+class="header-section-number">7.9</span> Scone 的适用条件与边界</h2>
+<p>Scone
+并不会无条件地把任意语法范畴变成一个拥有全部所需结构的范畴。要用它证明参数性，必须验证：</p>
+<ul>
+<li><p>语法范畴具有相应的初始性；</p></li>
+<li><p>Scone 继承了所需的积、指数、局部指数或依赖积等结构；</p></li>
+<li><p>遗忘函子保留这些结构；</p></li>
+<li><p>宇宙及通用族的解释与 Scone 的提升数据相容；</p></li>
+<li><p>所需的相干性与弱结构条件得到处理。</p></li>
+</ul>
+<p>Shulman 的文章还讨论了把 scone/gluing
+思路推广到群胚及更高同伦语义时的相干性问题。<span class="citation">[<a href="#ref-Shulman2013">12</a>]</span></p>
+<h1 data-number="8" id="sec:dependent"><span
+class="header-section-number">8</span> 依赖类型论中的参数性</h1>
+<h2 data-number="8.1" id="为什么简单类型的关系规则不够"><span
+class="header-section-number">8.1</span>
+为什么简单类型的关系规则不够</h2>
+<p>在简单类型论中，<span class="math inline">\(A\)</span> 与 <span
+class="math inline">\(B\)</span> 是固定类型。但依赖类型论允许： <span
+class="math display">\[
+x:A\vdash B(x):\mathsf{Type}.
+\]</span> 例如向量类型 <span
+class="math inline">\(\operatorname{Vec}(A,n)\)</span> 依赖自然数 <span
+class="math inline">\(n\)</span>。如果左右上下文中的 <span
+class="math inline">\(n_0,n_1\)</span> 由关系见证 <span
+class="math inline">\(r_n\)</span>
+连接，那么两个向量类型之间的关系也必须依赖 <span
+class="math inline">\(r_n\)</span>。</p>
+<p>因此，关系解释本身需要依赖上下文关系。</p>
+<h2 data-number="8.2" id="上下文关系"><span
+class="header-section-number">8.2</span> 上下文关系</h2>
+<p>上下文 <span class="math inline">\(\Gamma\)</span>
+本身不是一个类型；它的左右实例化是两个环境 <span
+class="math inline">\(\gamma_0,\gamma_1\)</span>，即按上下文中各变量的左右类型逐个选定的元素（依赖情形下后一个变量的左右类型由前面的选择决定）。记两个环境之间的关系见证为：
+<span class="math display">\[
+r_\Gamma:\mathsf{Rel}_\Gamma(\gamma_0,\gamma_1).
+\]</span> 对判断 <span class="math inline">\(\Gamma\vdash
+A:\mathsf{Type}\)</span>，记 <span
+class="math inline">\(A[\gamma_0]\)</span>、<span
+class="math inline">\(A[\gamma_1]\)</span> 为类型 <span
+class="math inline">\(A\)</span>
+在左右环境下的实例化类型（代入记号）。若在上下文中增加变量 <span
+class="math inline">\(x:A\)</span>，则扩展后的两个环境还需要一项： <span
+class="math display">\[
+r_A:\mathsf{Rel}_A(r_\Gamma)(a_0,a_1),
+\]</span> 其中 <span
+class="math inline">\(a_0:A[\gamma_0]\)</span>、<span
+class="math inline">\(a_1:A[\gamma_1]\)</span>；扩展上下文的关系见证即二元组
+<span class="math inline">\((r_\Gamma,r_A)\)</span>。下文 <span
+class="math inline">\(\mathsf{Rel}_A\)</span>、<span
+class="math inline">\(\mathsf{Rel}_B\)</span>
+始终按这一签名使用：第一个参数是所在上下文的关系见证，随后才是左右元素。</p>
+<h2 data-number="8.3" id="依赖类型的关系解释"><span
+class="header-section-number">8.3</span> 依赖类型的关系解释</h2>
+<p>对判断 <span class="math inline">\(\Gamma\vdash
+A:\mathsf{Type}\)</span>，其关系解释是依赖类型族： <span
+class="math display">\[
+\begin{aligned}
+  \mathsf{Rel}_A:
+  &amp;\prod_{\gamma_0,\gamma_1}
+   \prod_{r_\Gamma:\mathsf{Rel}_\Gamma(\gamma_0,\gamma_1)}\\[-2pt]
+  &amp; A[\gamma_0]\to A[\gamma_1]\to\mathsf{Type},
+\end{aligned}
+\]</span> 其中 <span class="math inline">\(\gamma_0,\gamma_1\)</span>
+跑遍上下文 <span class="math inline">\(\Gamma\)</span>
+的左右环境（不是对上下文本身作依赖积）。它明确依赖于左右上下文实例及其关系见证。</p>
+<h2 data-number="8.4" id="依赖积的关系规则"><span
+class="header-section-number">8.4</span> 依赖积的关系规则</h2>
+<p>考虑依赖积 <span class="math inline">\(\prod_{x:A}B(x)\)</span>，其中
+<span class="math inline">\(\Gamma,x:A\vdash
+B:\mathsf{Type}\)</span>。记 <span
+class="math inline">\(A_0:=A[\gamma_0]\)</span>、<span
+class="math inline">\(A_1:=A[\gamma_1]\)</span>。若左右端点为 <span
+class="math display">\[
+f_0:\prod_{a_0:A_0}B[\gamma_0,a_0],
+  \qquad
+  f_1:\prod_{a_1:A_1}B[\gamma_1,a_1],
+\]</span> 则其关系解释要求：对任意左右输入 <span
+class="math inline">\(a_0,a_1\)</span> 及任意输入关系见证 <span
+class="math inline">\(r_A\)</span>，函数值必须在扩展上下文关系 <span
+class="math inline">\((r_\Gamma,r_A)\)</span> 下相关： <span
+class="math display">\[
+\begin{aligned}
+  \prod_{a_0:A_0}\prod_{a_1:A_1}
+  \prod_{r_A:\mathsf{Rel}_A(r_\Gamma)(a_0,a_1)}
+  \mathsf{Rel}_B\bigl((r_\Gamma,r_A)\bigr)\bigl(f_0(a_0),f_1(a_1)\bigr).
+\end{aligned}
+\]</span> 当 <span class="math inline">\(B(x)\)</span> 不依赖 <span
+class="math inline">\(x\)</span>
+时，这退化为普通函数类型的关系规则。</p>
+<h2 data-number="8.5" id="依赖和的关系规则"><span
+class="header-section-number">8.5</span> 依赖和的关系规则</h2>
+<p>对于 <span class="math inline">\(\sum_{x:A}B(x)\)</span>（<span
+class="math inline">\(\Gamma,x:A\vdash
+B:\mathsf{Type}\)</span>），在上下文关系见证 <span
+class="math inline">\(r_\Gamma\)</span> 下，两个依赖对 <span
+class="math inline">\((a_0,b_0)\)</span> 与 <span
+class="math inline">\((a_1,b_1)\)</span>
+相关，当且仅当存在第一分量的关系见证，并且第二分量在扩展上下文关系 <span
+class="math inline">\((r_\Gamma,r_A)\)</span> 下相关： <span
+class="math display">\[
+\begin{aligned}
+&amp;\mathsf{Rel}_{\sum_{x:A}B}(r_\Gamma)\bigl((a_0,b_0),(a_1,b_1)\bigr)\\
+&amp;\quad\simeq
+\sum_{r_A:\mathsf{Rel}_A(r_\Gamma)(a_0,a_1)}
+\mathsf{Rel}_B\bigl((r_\Gamma,r_A)\bigr)(b_0,b_1).
+\end{aligned}
+\]</span></p>
+<h2 data-number="8.6" id="依赖类型论的基本定理"><span
+class="header-section-number">8.6</span> 依赖类型论的基本定理</h2>
+<p>对于判断 <span class="math inline">\(\Gamma\vdash
+t:A\)</span>，依赖类型论中的参数性基本定理具有如下形状： <span
+class="math display">\[
+\boxed{
+  \mathsf{rel}(t)(r_\Gamma):
+  \mathsf{Rel}_A(r_\Gamma)
+  \bigl(t[\gamma_0],t[\gamma_1]\bigr).
+  }
+\]</span> 此处的 <span class="math inline">\(\mathsf{rel}(t)\)</span>
+首先是关系翻译所诱导的保持见证这一元理论示意记号；只有当对象类型论具有内部参数性构造时，它才是该类型论内部的实际项。其完整证明还必须处理宇宙层级、恒等类型、归纳类型、替换稳定性及相干性。Bernardy、Coquand
+与 Moulin 的预层模型是内部参数性语义研究的重要工作。<span class="citation">[<a href="#ref-BernardyCoquandMoulin2015">14</a>]</span></p>
+<h1 data-number="9" id="sec:internal-external"><span
+class="header-section-number">9</span> 内部参数性与外部参数性</h1>
+<h2 data-number="9.1" id="外部参数性"><span
+class="header-section-number">9.1</span> 外部参数性</h2>
+<p>传统关系翻译通常在元理论中进行：把类型 <span
+class="math inline">\(A\)</span> 翻译成关系对象 <span
+class="math inline">\(A^*\)</span>，把项 <span
+class="math inline">\(t\)</span> 翻译成关系保持见证 <span
+class="math inline">\(t^*\)</span>。这些操作本身未必是原类型论中的普通项。</p>
+<h2 data-number="9.2" id="内部参数性"><span
+class="header-section-number">9.2</span> 内部参数性</h2>
+<p>内部参数性希望让关系操作本身成为类型论内部的构造。例如，对项 <span
+class="math inline">\(t\)</span> 可以在语言内部使用参数性操作 <span
+class="math inline">\(\mathsf{rel}(t)\)</span>；关系类型和关系见证也可以在类型论内部传递、组合，并作为后续证明的输入。</p>
+<p>它的优势是能够在局部上下文中直接应用参数性。例如，对局部假设 <span
+class="math display">\[
+f:(X:\mathsf{Type})\to X\to X
+\]</span> 直接构造其关系保持见证，再推出 <span
+class="math inline">\(f\)</span> 是恒等函数。</p>
+<h2 data-number="9.3" id="为什么内部参数性限制额外公理"><span
+class="header-section-number">9.3</span>
+为什么内部参数性限制额外公理</h2>
+<p>内部参数性把一致性约束施加给整个类型论。Narya 文档明确指出，internal
+parametricity 与排中律（Law of Excluded
+Middle）等经典公理不相容：排中律可以被用来区分某类型是否与 Bool
+同构，从而定义非参数的多态行为；文档还给出了把 LEM
+直接翻译成参数性关系并导出空类型的代码。因此，这不是单纯的直觉冲突，而是该系统中有具体推导见证的逻辑不一致。<span class="citation">[<a href="#ref-NaryaExternal">16</a>]</span></p>
+<h2 data-number="9.4" id="narya-的-external-模式与-modal-locker"><span
+class="header-section-number">9.4</span> Narya 的 external 模式与 modal
+locker</h2>
+<p>Narya 的 external parametricity
+把参数性操作限制为元理论式的翻译：在最简单的理解下，它只能直接作用于闭类型和闭项。若一个项依赖局部变量，需要先把上下文抽象掉；参数性翻译将相应地改变上下文。</p>
+<p>Narya 的 external 设置还要求指定合适的模态理论，并允许对满足相应
+locker
+条件的对象应用参数性。因此，它不仅是一个简单的“闭项限制”，还可以通过模态结构在受控范围内把元理论性质引入类型论。<span class="citation">[<a href="#ref-NaryaExternal">16</a>]</span></p>
+<blockquote>
+<h4 id="需要特别注意.-5" class="unnumbered">需要特别注意.</h4>
+<p>Scone 与 Narya 的 external parametricity 不能等同。Scone 是范畴论中的
+gluing/逗号范畴构造；external parametricity 是 Narya
+对关系翻译作用范围的类型论限制。两者都涉及“外部”组织关系的思想，但数学定义与证明机制不同。</p>
+</blockquote>
+<h1 data-number="10" id="sec:narya"><span
+class="header-section-number">10</span> Narya 的 Bridge、Gel
+与高维参数性</h1>
+<h2 data-number="10.1" id="identity-type-表达什么"><span
+class="header-section-number">10.1</span> Identity Type 表达什么</h2>
+<p>在同伦类型论中，恒等类型 <span class="math display">\[
+\operatorname{Id}_A(a,b)
+\]</span> 表达 <span class="math inline">\(a,b:A\)</span>
+之间的路径。路径具有反身性、对称性、传递性及更高阶路径结构。</p>
+<p>但参数性关系通常不必是等价关系。给定： <span class="math display">\[
+R:A\to B\to\mathsf{Type},
+\]</span>
+它可以是不对称的、非传递的，也不一定来自某个函数。因此，Identity Type
+不能代替所有一般关系。</p>
+<h2 data-number="10.2" id="bridge-type"><span
+class="header-section-number">10.2</span> Bridge Type</h2>
+<p>Narya 在 Higher Observational Type Theory
+的等同性方向之外，引入独立的参数性方向。一个典型选项为：</p>
+<pre><code>option parametric p (rel, Br) := 2</code></pre>
+<p>这里 <span class="math inline">\(p\)</span> 是参数性方向的标记，‘rel‘
+是相关性操作名，‘Br‘ 是 bridge 类型名，‘2‘ 表示每个 bridge
+有两个端点。</p>
+<p>于是出现： <span class="math display">\[
+\operatorname{Br}\ A\ a_0\ a_1.
+\]</span> 它表达 <span class="math inline">\(A\)</span>
+中两个端点之间的参数性关系，而不是普通路径： <span
+class="math display">\[
+\operatorname{Br}\ A\ a_0\
+a_1\quad\text{不等同于}\quad\operatorname{Id}_A(a_0,a_1).
+\]</span></p>
+<h2 data-number="10.3" id="宇宙上的-bridge"><span
+class="header-section-number">10.3</span> 宇宙上的 Bridge</h2>
+<p>Narya 文档的核心原则是：一个宇宙 bridge <span class="math display">\[
+A_2:\operatorname{Br}\ \mathsf{Type}\ A_0\ A_1
+\]</span> 由它对端点的实例化 <span class="math inline">\(A_2\ a_0\
+a_1\)</span> 所刻画。因此： <span class="math display">\[
+\boxed{
+  \operatorname{Br}\ \mathsf{Type}\ A_0\ A_1
+  \simeq
+  (A_0\to A_1\to\mathsf{Type}).
+  }
+\]</span> 也就是说，在语义刻画层面，两个类型之间的宇宙 bridge
+与它们之间的对应关系族同构。这里的同构不应读成定义相等，也不表示每个
+bridge 都有唯一的 Gel 记录表示；后面会区分宇宙 bridge 的整体刻画与 Gel
+对给定关系的编码。</p>
+<h2 data-number="10.4" id="gel把给定关系编码为宇宙-bridge"><span
+class="header-section-number">10.4</span> Gel：把给定关系编码为宇宙
+Bridge</h2>
+<p>给定： <span class="math display">\[
+R:A\to B\to\mathsf{Type},
+\]</span> Narya 定义：</p>
+<pre><code>def Gel (A B : Type) (R : A -&gt; B -&gt; Type)
+  : Br Type A B := sig ( a .ungel : R a.0 a.1 )</code></pre>
+<p>一个 <span class="math inline">\(g:\operatorname{Gel}(A,B,R)\)</span>
+包含左右端点 <span class="math inline">\(g.0:A\)</span>、<span
+class="math inline">\(g.1:B\)</span>，以及关系见证： <span
+class="math display">\[
+g.\mathsf{ungel}:R(g.0,g.1).
+\]</span> 对给定端点 <span class="math inline">\(a:A\)</span>、<span
+class="math inline">\(b:B\)</span>，记录的 eta 转换给出： <span
+class="math display">\[
+\operatorname{Gel}(A,B,R)\ a\ b\cong R(a,b).
+\]</span> 因此，‘Gel‘ 是把普通关系族放进宇宙 bridge
+位置的通用记录构造。逐点的记录 eta 同构与宇宙 bridge
+的整体结构是两个不同层次：‘Gel‘ 给出关系族到宇宙 bridge
+的编码，并使逐点实例化可恢复原关系；这不意味着所有宇宙 bridge
+都必须由某个 Gel 唯一表示。</p>
+<blockquote>
+<h4 id="需要特别注意.-6" class="unnumbered">需要特别注意.</h4>
+<p>必须区分两个层次：逐点实例化的 <span
+class="math inline">\(\operatorname{Gel}(A,B,R)\ a\ b\)</span> 与 <span
+class="math inline">\(R(a,b)\)</span> 通过记录的 eta
+转换具有定义同构；但 <span class="math inline">\(\operatorname{Br}\
+\mathsf{Type}\ A\ B\)</span> 本身没有任意 bridge 的 eta 规则。Narya
+文档把 <span class="math inline">\(A\to B\to\mathsf{Type}\)</span>
+说明为宇宙 bridge 中一个“up to definitional isomorphism”的
+retract，而不是说所有 bridge 都有唯一的 Gel 表示。<span class="citation">[<a href="#ref-NaryaParametricity">15</a>]</span></p>
+</blockquote>
+<h2 data-number="10.5" id="高维-canonical-types-的构造限制"><span
+class="header-section-number">10.5</span> 高维 canonical types
+的构造限制</h2>
+<p>上面的宇宙 bridge 原理看起来允许直接通过抽象 <span
+class="math display">\[
+x_0,x_1\mapsto \cdots
+\]</span> 构造任意 <span class="math inline">\(A_0,A_1\)</span> 之间的
+bridge。但 Narya 0.1 当前的类型检查器对这种高维宇宙抽象施加了
+canonicality 限制：抽象主体必须是一个新声明的 canonical
+type，而不能只是任意已有类型表达式。当前实现允许主体是 record type 或
+codatatype，不允许 datatype，也不允许在其中插入其他 case-tree 操作，例如
+pattern matching。</p>
+<p>这些高维 record/codata 声明还需要使用 self-variable 语法；即使是
+record type 也如此。self variable
+同时表示边界上的元素与顶面上的“实际”自身元素。这些限制是 Narya
+当前类型检查器识别高维类型语法的实现约束，不是关系参数性在数学上对所有模型施加的普遍限制。</p>
+<p>因此，‘Gel‘ 特别重要：它是一个预先声明的通用高维 record
+type，通常只需定义一次，之后便可用来编码大量普通关系，而不必为每个关系族重新声明一个任意高维类型。Narya
+文档也说明，较灵活的构造方式未来可能扩展。<span class="citation">[<a href="#ref-NaryaParametricity">15</a>]</span></p>
+<h2 data-number="10.6" id="函数类型上的-bridge"><span
+class="header-section-number">10.6</span> 函数类型上的 Bridge</h2>
+<p>先固定宇宙 bridge <span class="math display">\[
+A_2:\operatorname{Br}\ \mathsf{Type}\ A_0\ A_1,
+  \qquad
+  B_2:\operatorname{Br}\ \mathsf{Type}\ B_0\ B_1,
+\]</span> 它们分别给出左右类型之间的关系：对 <span
+class="math inline">\(a_0:A_0\)</span>、<span
+class="math inline">\(a_1:A_1\)</span>，实例化 <span
+class="math inline">\(A_2\ a_0\ a_1\)</span> 是 <span
+class="math inline">\(a_0\)</span> 与 <span
+class="math inline">\(a_1\)</span> 之间的 bridge 类型（下文把 <span
+class="math inline">\(A_2\ a_0\ a_1\)</span> 简记为 <span
+class="math inline">\(\operatorname{Br}_{A_2}\ a_0\ a_1\)</span>，<span
+class="math inline">\(B_2\)</span> 同理；这与固定类型 <span
+class="math inline">\(A\)</span> 内部的 <span
+class="math inline">\(\operatorname{Br}\ A\ a_0\ a_1\)</span>
+是两种不同的记号，不要混淆）。再设： <span class="math display">\[
+f_0:A_0\to B_0,
+  \qquad f_1:A_1\to B_1.
+\]</span> 二元参数性下，函数 bridge 的含义是：对任意 <span
+class="math inline">\(a_0:A_0\)</span>、<span
+class="math inline">\(a_1:A_1\)</span> 及输入 bridge <span
+class="math inline">\(r:A_2\ a_0\ a_1\)</span>，输出必须有 bridge：
+<span class="math display">\[
+B_2\ \bigl(f_0(a_0)\bigr)\ \bigl(f_1(a_1)\bigr).
+\]</span> 其关系形状为： <span class="math display">\[
+\begin{aligned}
+  \prod_{a_0:A_0}\prod_{a_1:A_1}
+  \prod_{r:A_2\ a_0\ a_1}
+  B_2\ \bigl(f_0(a_0)\bigr)\ \bigl(f_1(a_1)\bigr),
+\end{aligned}
+\]</span> 这正是函数类型 <span class="math inline">\(A_0\to B_0\)</span>
+与 <span class="math inline">\(A_1\to B_1\)</span> 之间由 <span
+class="math inline">\(A_2,B_2\)</span> 诱导的 bridge 类型的实例化。
+这就是 Reynolds 函数类型关系定义在 Narya 内部的高维表达。</p>
+<h2 data-number="10.7" id="arity一元二元与多元参数性"><span
+class="header-section-number">10.7</span>
+Arity：一元、二元与多元参数性</h2>
+<p>Narya 的 arity 表示一个 bridge
+的端点个数，而不是高维立方体的维数。</p>
+<p>二元参数性：</p>
+<pre><code>option parametric p (rel, Br) := 2</code></pre>
+<p>对应 <span class="math inline">\(\operatorname{Br}\ A\ a_0\
+a_1\)</span>。</p>
+<p>一元参数性：</p>
+<pre><code>option parametric p (rel, Br) := 1</code></pre>
+<p>对应 <span class="math inline">\(\operatorname{Br}\ A\
+a\)</span>，可用于表达一元谓词。此时 Gel 相应变为：</p>
+<pre><code>def Gel (A : Type) (R : A -&gt; Type)
+  : Br Type A := sig ( a .ungel : R a.0 )</code></pre>
+<p>三元参数性则对应 <span class="math inline">\(\operatorname{Br}\ A\
+a_0\ a_1\ a_2\)</span>。Narya 文档说明，arity 为 <span
+class="math inline">\(n\)</span> 的语义模型基于 <span
+class="math inline">\(n\)</span>-ary semicartesian cubical
+sets（或相应的 spaces/其他 topos 中对象）。这种半笛卡尔立方体结构有
+faces、degeneracies、symmetries，而没有普通 cubical sets 中的 diagonals
+和 connections。每条一维 cube 有 <span class="math inline">\(n\)</span>
+个端点。当前语法实现还把 arity 限制在 <span
+class="math inline">\(0\)</span> 到 <span
+class="math inline">\(9\)</span>
+之间，主要是为了避免立方体面编号的十进制记号产生歧义；这同样是语法实现限制，而不是语义定义只能有九种
+arity。<span class="citation">[<a href="#ref-NaryaParametricity">15</a>]</span></p>
+<h2 data-number="10.8" id="用-narya-内部参数性证明恒等函数唯一"><span
+class="header-section-number">10.8</span> 用 Narya
+内部参数性证明恒等函数唯一</h2>
+<p>考虑： <span class="math display">\[
+f:(X:\mathsf{Type})\to X\to X.
+\]</span> 选择一元参数性：</p>
+<pre><code>option parametric p (rel, Br) := 1</code></pre>
+<p>任取 <span class="math inline">\(A:\mathsf{Type}\)</span> 与 <span
+class="math inline">\(a:A\)</span>，定义一元谓词： <span
+class="math display">\[
+P(x)\mathrel{\vcentcolon\equiv}\operatorname{Id}_A(a,x).
+\]</span> 反身性给出： <span class="math display">\[
+\mathsf{refl}_a:P(a).
+\]</span> 通过 <span
+class="math inline">\(\operatorname{Gel}(A,P)\)</span> 把 <span
+class="math inline">\(P\)</span> 编码成宇宙 bridge。对 <span
+class="math inline">\(f\)</span> 使用内部参数性，将 <span
+class="math inline">\(a\)</span> 处的关系见证送到 <span
+class="math inline">\(f(A,a)\)</span> 处，得到： <span
+class="math display">\[
+P(f(A,a)),
+\]</span> 也就是： <span class="math display">\[
+\boxed{\operatorname{Id}_A(a,f(A,a)).}
+\]</span></p>
+<p>Narya 文档给出如下代码（具体语法以对应版本文档为准）：</p>
+<pre><code>def pid (f : (X : Type) -&gt; X -&gt; X)
+  (A : Type) (a : A)
+  : eq A a (f A a) :=
+  rel f (Gel A (eq A a)) {a} (rfl.,) .ungel</code></pre>
+<p>这个例子说明，参数性不必停留在元理论；关系构造和关系保持见证可以直接在类型论内部参与证明。<span class="citation">[<a href="#ref-NaryaExternal">16</a>]</span></p>
+<h2 data-number="10.9" id="identity-方向与-parametricity-方向"><span
+class="header-section-number">10.9</span> Identity 方向与 Parametricity
+方向</h2>
+<p>Narya 总是保留 Higher Observational Type Theory
+的等同性方向，通常记为 <span
+class="math inline">\(e\)</span>。每个参数性方向使用另一个小写字母，例如
+<span class="math inline">\(p\)</span>。</p>
+<p>因此，两个方向可以混合。设 <span
+class="math inline">\(a:A\)</span>，并令 <span
+class="math inline">\(p\)</span> 表示参数性方向、<span
+class="math inline">\(e\)</span> 表示 HOTT 的等同性方向。Narya
+文档给出以下带完整边界端点的例子： <span class="math display">\[
+\begin{aligned}
+\mathsf{refl}(\mathsf{rel}(a))
+&amp;: A^{pe}\,
+    (\mathsf{refl}(a))\,(\mathsf{refl}(a))\,
+    (\mathsf{rel}(a))\,(\mathsf{rel}(a)),\\
+\mathsf{rel}(\mathsf{refl}(a))
+&amp;: A^{ep}\,
+    (\mathsf{rel}(a))\,(\mathsf{rel}(a))\,
+    (\mathsf{refl}(a))\,(\mathsf{refl}(a)).
+\end{aligned}
+\]</span>
+上标记录维度方向的顺序，括号中的四项则给出该二维对象的边界数据。它们是不同的类型，因为维度位置不同；相应的
+symmetry 可以交换维度位置，例如 <span class="math display">\[
+\mathsf{sym}(\mathsf{refl}(\mathsf{rel}(a)))
+: A^{ep}\,
+   (\mathsf{rel}(a))\,(\mathsf{rel}(a))\,
+   (\mathsf{refl}(a))\,(\mathsf{refl}(a)).
+\]</span> 这不是说 <span class="math inline">\(pe\)</span> 与 <span
+class="math inline">\(ep\)</span>
+可直接识别，而是说它们由维度置换对称联系起来。<span class="citation">[<a href="#ref-NaryaParametricity">15</a>]</span></p>
+<p>这意味着 Narya
+不仅研究元素之间的关系，还允许研究关系方向与路径方向的相互作用，以及关系本身的高维结构。<span class="citation">[<a href="#ref-NaryaParametricity">15</a>]</span></p>
+<h2 data-number="10.10" id="narya-当前的项目状态"><span
+class="header-section-number">10.10</span> Narya 当前的项目状态</h2>
+<p>这里讨论的是 Narya 0.1 文档所描述的功能与设计。其项目说明指出：Narya
+目前实现了带有 Identity/Bridge 类型、可变 arity 与 internality
+参数性以及若干模态特征的观测式类型论的归一化求值算法和类型检查器；但一个同时完整结合多模态、多方向、高阶、参数性及展示类型论的最终形式系统尚未被完整规定。项目仍在发展，语法和基础机制都可能变化。因此，应区分已经实现的功能、文档给出的语义解释，以及未来希望达到的统一理论。<span class="citation">[<a href="#ref-NaryaOverview">17</a>]</span></p>
+<h1 data-number="11" id="sec:unify"><span
+class="header-section-number">11</span> 三种理论的统一与边界</h1>
+<h2 data-number="11.1" id="统一符号"><span
+class="header-section-number">11.1</span> 统一符号</h2>
+<p>在依赖类型论语境中，可以用一个统一记号表示关系解释： <span
+class="math display">\[
+\mathsf{Rel}_A(r_\Gamma)(a_0,a_1).
+\]</span> 它表示：在上下文关系见证 <span
+class="math inline">\(r_\Gamma\)</span> 下，左右两个实例化类型中的元素
+<span class="math inline">\(a_0,a_1\)</span> 之间的关系见证类型。</p>
+<p>三种理论的对应可概括为：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">理论层次</th>
+<th style="text-align: left;">关系结构</th>
+<th style="text-align: left;">关系保持性如何表达</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Reynolds</td>
+<td style="text-align: left;">类型变量解释为 <span
+class="math inline">\((U_0,U_1,R_X)\)</span>，其中 <span
+class="math inline">\(R_X\subseteq U_0\times U_1\)</span>。</td>
+<td
+style="text-align: left;">函数把相关输入映到相关输出；证明在元理论中进行。</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shulman</td>
+<td style="text-align: left;">unary: <span
+class="math inline">\(A&#39;\to\Gamma_{\mathrm{sec}}(A)\)</span>；binary
+推广: <span
+class="math inline">\(A&#39;\to\Gamma_{\mathrm{sec}}(A_0)\times\Gamma_{\mathrm{sec}}(A_1)\)</span>。</td>
+<td style="text-align: left;">函数是 Scone
+态射，要求其作用可以提升到见证结构。</td>
+</tr>
+<tr>
+<td style="text-align: left;">Narya</td>
+<td style="text-align: left;"><span
+class="math inline">\(\operatorname{Br}\ \mathsf{Type}\ A_0\ A_1\simeq
+A_0\to A_1\to\mathsf{Type}\)</span>。</td>
+<td style="text-align: left;">函数 Bridge
+是类型论内部的项，可参与高维证明。</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="11.2" id="关系见证的证明相关性与表达层次"><span
+class="header-section-number">11.2</span>
+关系见证的证明相关性与表达层次</h2>
+<p>Reynolds 的经典集合关系 <span class="math inline">\(R\subseteq
+A\times B\)</span>
+是命题值的：它记录某一对元素是否相关，不记录“相关性”有多少种不同证明。Scone
+中的 <span
+class="math inline">\(A&#39;\to\Gamma_{\mathrm{sec}}(A)\)</span>
+则允许同一个闭项有多个不同的见证，因为该映射不要求单射；但 <span
+class="math inline">\(A&#39;\)</span>
+仍是集合值数据，因此它本身不自动带有路径或更高同伦结构。Narya 的 <span
+class="math inline">\(R:A\to B\to\mathsf{Type}\)</span>
+是类型值关系，关系见证可以有不同的项，而且还能与 Identity 方向及更高维
+Bridge 发生交互。</p>
+<p>因此，“proof-relevant”一词不能抹平层次差异：Scone
+可以保留多个集合层面的见证，Narya
+则把关系见证置于类型论内部，并允许更高维结构。</p>
+<h2 data-number="11.3" id="共同点"><span
+class="header-section-number">11.3</span> 共同点</h2>
+<p>三者共同关注：类型构造与项构造必须尊重关系结构。它们都试图把“程序对类型参数的统一行为”从直觉变成可证明的数学结构。</p>
+<h2 data-number="11.4" id="不能混淆的边界"><span
+class="header-section-number">11.4</span> 不能混淆的边界</h2>
+<ol>
+<li><p><strong>参数多态性不等于任意多态语言的性质。</strong>
+类型反射、额外原语和效应可能破坏经典定理。</p></li>
+<li><p><strong>逻辑关系不等于参数性。</strong>
+逻辑关系是技术框架；参数性是某种关系保持性质及其定理。</p></li>
+<li><p><strong>参数性不等于自然性。</strong>
+参数性通常强于只检查图关系的自然性条件。</p></li>
+<li><p><strong>参数性不等于 Univalence。</strong> Identity
+表达路径；一般 Bridge 可以表达非等价关系。</p></li>
+<li><p><strong>原始 Scone 是 unary 的。</strong> binary Scone
+是相应推广。</p></li>
+<li><p><strong>Scone 不等于 Narya 的 Bridge。</strong> 前者是范畴论的
+gluing/逗号范畴构造；后者是类型论内部的高维类型。</p></li>
+<li><p><strong>Gel 不等于所有 Bridge。</strong> Gel 将给定关系编码进宇宙
+Bridge；逐点 eta 同构不意味着宇宙 Bridge 整体具有 eta 规则。</p></li>
+<li><p><strong>Internal 与 External 不等于“有关系/无关系”。</strong>
+两者的区别在于参数性操作所在层次及允许应用的上下文范围。</p></li>
+<li><p><strong>Scone 的 proof-relevance 不等于高维同伦结构。</strong>
+<span class="math inline">\(A&#39;\to\Gamma_{\mathrm{sec}}(A)\)</span>
+可以为同一闭项保留多个不同的集合值见证；但这不会自动赋予见证之间的路径或高阶路径。Narya
+的 Type-valued Bridge 则允许关系见证本身进入高维类型结构。</p></li>
+</ol>
+<h1 data-number="12" id="sec:check"><span
+class="header-section-number">12</span> 学习检查</h1>
+<p>建议在读完后，尝试独立回答：</p>
+<ol>
+<li><p>为什么只保持恒等关系无法证明多态恒等函数唯一？</p></li>
+<li><p>为什么函数类型的关系解释要对所有相关输入量化？</p></li>
+<li><p>全称类型的关系解释为什么需要对两个类型和它们之间的任意关系量化？</p></li>
+<li><p>逻辑关系基本定理为什么能通过对项构造的归纳证明？</p></li>
+<li><p>为什么从多态项可以推出自然性，但自然性通常不足以推出完整参数性？</p></li>
+<li><p>Scone 的对象 <span
+class="math inline">\(A&#39;\to\Gamma_{\mathrm{sec}}(A)\)</span>
+为什么比普通子集谓词更一般？</p></li>
+<li><p>为什么 Shulman 需要让 Universe 的一个见证对应任意的 Scone
+提升？</p></li>
+<li><p>为什么 Narya 的 <span
+class="math inline">\(\operatorname{Gel}(A,B,R)\)</span> 具有逐点 eta
+同构，却不能推出 <span class="math inline">\(\operatorname{Br}\
+\mathsf{Type}\ A\ B\)</span> 有整体 eta 规则？</p></li>
+<li><p>为什么内部参数性与不受限制的排中律会冲突？</p></li>
+<li><p>Narya 的 arity 与高维立方体维数有什么区别？</p></li>
+</ol>
+<h1 data-number="13" id="sec:conclusion"><span
+class="header-section-number">13</span> 结语：怎样真正理解参数性</h1>
+<p>参数性最初来自一个编程语言中的观察：一个程序若以多态方式接受类型参数，就不能任意依赖该类型的具体表示。为了严格表达这种一致性，我们在类型之间引入任意关系，并递归定义关系在复合类型上的解释。参数性基本定理说明，所有良类型的多态程序都保持这些关系。</p>
+<p>由此可以仅凭类型推导程序性质：多态恒等函数唯一、自由定理、自然性和表示无关性。Shulman
+的 Scone
+表明，关系及其保持性可以被组织成范畴结构；依赖类型论中的内部参数性则尝试让关系操作成为类型论自身的一部分；Narya
+进一步用 Bridge、Gel 和多个高维方向表达关系及其与等同性的交互。</p>
+<blockquote>
+<h4 id="本节要点.-1" class="unnumbered">本节要点.</h4>
+<p>学习参数性时，最值得记住的不是某一条孤立定义，而是这条主线： <span
+class="math display">\[
+\boxed{
+\text{关系是测试程序是否真正不依赖类型表示的数学工具。}
+}
+\]</span> Reynolds 说明如何用关系证明抽象性；Shulman
+说明如何用范畴结构组织关系；Narya
+则让关系成为类型论内部可以继续操作的高维对象。</p>
+</blockquote>
+<h1 class="unnumbered" id="参考文献与在线资料">参考文献与在线资料</h1>
+<ol class="bibliography">
+<li id="ref-Tait1967"><p> W. W.
+Tait. Intensional interpretations of functionals of finite type I.
+<em>The Journal of Symbolic Logic</em>, 32(2): 198–212, 1967.</p></li>
+<li id="ref-Strachey2000"><p>
+C. Strachey. Fundamental concepts in programming languages.
+<em>Higher-Order and Symbolic Computation</em>, 13: 11–49, 2000. Based
+on lectures delivered at the International Summer School in Computer
+Programming, Copenhagen, August 1967. DOI: <a href="https://doi.org/10.1023/A:1010000313106" target="_blank" rel="noopener">10.1023/A:1010000313106</a>.</p></li>
+<li id="ref-Girard1972"><p>
+J.-Y. Girard. <em>Interprétation fonctionnelle et élimination des
+coupures de l’arithmétique d’ordre supérieur</em>. Thèse de Doctorat
+d’État, Université Paris VII, 1972. <a href="https://girard.perso.math.cnrs.fr/These.pdf" target="_blank" rel="noopener"
+class="uri">https://girard.perso.math.cnrs.fr/These.pdf</a></p></li>
+<li id="ref-Girard1986"><p>
+J.-Y. Girard. The system F of variable types, fifteen years later.
+<em>Theoretical Computer Science</em>, 45: 159–192, 1986. DOI: <a href="https://doi.org/10.1016/0304-3975(86)90044-7" target="_blank" rel="noopener">10.1016/0304-3975(86)90044-7</a>.</p></li>
+<li id="ref-Reynolds1974"><p>
+J. C. Reynolds. Towards a theory of type structure. In B. Robinet,
+editor, <em>Programming Symposium</em>, Lecture Notes in Computer
+Science 19, pages 408–425. Springer, 1974. DOI: <a href="https://doi.org/10.1007/3-540-06859-7_148" target="_blank" rel="noopener">10.1007/3-540-06859-7_148</a>.</p></li>
+<li id="ref-Reynolds1983"><p>
+J. C. Reynolds. Types, abstraction and parametric polymorphism. In R. E.
+A. Mason, editor, <em>Information Processing 83</em>, pages 513–523.
+Elsevier, 1983. <a href="https://people.mpi-sws.org/~dreyer/ats/papers/reynolds.pdf" target="_blank" rel="noopener"
+class="uri">https://people.mpi-sws.org/~dreyer/ats/papers/reynolds.pdf</a></p></li>
+<li id="ref-Reynolds1984"><p>
+J. C. Reynolds. Polymorphism is not set-theoretic. In G. Kahn, D. B.
+MacQueen, and G. D. Plotkin, editors, <em>Semantics of Data Types</em>,
+Lecture Notes in Computer Science 173, pages 145–156. Springer, 1984.
+DOI: <a href="https://doi.org/10.1007/3-540-13346-1_7" target="_blank" rel="noopener">10.1007/3-540-13346-1_7</a>.</p></li>
+<li id="ref-Wadler1989"><p> P.
+Wadler. Theorems for free! In <em>Proceedings of the Fourth
+International Conference on Functional Programming Languages and
+Computer Architecture (FPCA ’89)</em>, pages 347–359, 1989. DOI: <a href="https://doi.org/10.1145/99370.99404" target="_blank" rel="noopener">10.1145/99370.99404</a>.</p></li>
+<li id="ref-PlotkinAbadi1993"><p> G. D. Plotkin and M. Abadi. A
+logic for parametric polymorphism. In <em>Typed Lambda Calculi and
+Applications (TLCA ’93)</em>, pages 361–375, 1993. <a href="https://homepages.inf.ed.ac.uk/gdp/publications/Par_Poly.pdf" target="_blank" rel="noopener"
+class="uri">https://homepages.inf.ed.ac.uk/gdp/publications/Par_Poly.pdf</a></p></li>
+<li id="ref-AbadiCardelliCurien1993"><p> M. Abadi, L. Cardelli,
+and P.-L. Curien. Formal parametric polymorphism. In <em>Proceedings of
+the 20th ACM SIGPLAN-SIGACT Symposium on Principles of Programming
+Languages (POPL ’93)</em>, pages 157–170, 1993.</p></li>
+<li id="ref-BernardyMoulin2012"><p> J.-P. Bernardy and G.
+Moulin. A computational interpretation of parametricity. In
+<em>Proceedings of the 27th Annual IEEE Symposium on Logic in Computer
+Science (LICS 2012)</em>, pages 135–144, 2012. DOI: <a href="https://doi.org/10.1109/LICS.2012.25" target="_blank" rel="noopener">10.1109/LICS.2012.25</a>.</p></li>
+<li id="ref-Shulman2013"><p>
+M. Shulman. Scones, logical relations, and parametricity. <em>The
+n-Category Café</em>, 17 April 2013. <a href="https://golem.ph.utexas.edu/category/2013/04/scones_logical_relations_and_p.html" target="_blank" rel="noopener"
+class="uri">https://golem.ph.utexas.edu/category/2013/04/scones_logical_relations_and_p.html</a></p></li>
+<li id="ref-HermidaReddyRobinson2014"><p> C. Hermida, U. Reddy,
+and E. Robinson. Logical relations and parametricity: A Reynolds
+programme for category theory and programming languages. <em>Electronic
+Notes in Theoretical Computer Science</em>, 303:149–180, 2014. DOI: <a href="https://doi.org/10.1016/j.entcs.2014.02.008" target="_blank" rel="noopener">10.1016/j.entcs.2014.02.008</a>.</p></li>
+<li id="ref-BernardyCoquandMoulin2015"><p> J.-P. Bernardy, T.
+Coquand, and G. Moulin. A presheaf model of parametric type theory.
+<em>Electronic Notes in Theoretical Computer Science</em>, 319:67–82,
+2015. DOI: <a href="https://doi.org/10.1016/j.entcs.2015.12.006" target="_blank" rel="noopener">10.1016/j.entcs.2015.12.006</a>.</p></li>
+<li id="ref-NaryaParametricity"><p> Narya documentation.
+Parametricity (Narya 0.1 documentation). <a href="https://narya.readthedocs.io/en/latest/parametricity.html" target="_blank" rel="noopener"
+class="uri">https://narya.readthedocs.io/en/latest/parametricity.html</a></p></li>
+<li id="ref-NaryaExternal"><p> Narya documentation. External
+parametricity (Narya 0.1 documentation). <a href="https://narya.readthedocs.io/en/latest/external.html" target="_blank" rel="noopener"
+class="uri">https://narya.readthedocs.io/en/latest/external.html</a></p></li>
+<li id="ref-NaryaOverview"><p> Narya documentation. Narya 0.1
+documentation: project overview and implementation status. <a href="https://narya.readthedocs.io/en/latest/index.html" target="_blank" rel="noopener"
+class="uri">https://narya.readthedocs.io/en/latest/index.html</a></p></li>
+</ol>
+
+</body>
+</html>
