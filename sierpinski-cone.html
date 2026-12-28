@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sierpiński cone：概念、精确定义、历史与应用 | AI Driven</title>
+<style>body{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif;max-width:44em;margin:3em auto;padding:0 1.2em;line-height:1.8;color:#222}h1{font-size:1.55em;line-height:1.4;color:rgb(25,68,122);margin-top:1.8em}h1.title{font-size:1.8em;margin-top:0}h2{font-size:1.25em;margin-top:1.6em;border-bottom:1px solid #ddd;padding-bottom:.2em}h3{margin-top:1.3em}a{color:rgb(25,68,122);word-break:break-all}table{border-collapse:collapse;margin:1em 0;font-size:.92em;display:block;overflow-x:auto}th,td{border:1px solid #bbb;padding:5px 8px;text-align:left;vertical-align:top}th{background:#f2f2f2}caption{caption-side:top;text-align:left;font-size:.92em;color:#444;margin-bottom:.4em}nav{margin-bottom:2em}pre{background:#f7fafc;border:1px solid #ddd;padding:.8em;overflow-x:auto;line-height:1.5}code{font-family:"Noto Sans Mono CJK SC",monospace}blockquote{border-left:3px solid rgb(25,68,122);margin:1em 0;padding:.2em 1em;color:#444}figure{margin:1.5em 0;text-align:center}figure.diagram{overflow-x:auto}.subtitle{color:#444}.author{margin-bottom:2em}.toc{border:1px solid #ddd;background:#f7fafc;padding:.5em 1.2em 1em}.toc ul{list-style:none;padding-left:0}.toc-l2{padding-left:1.6em;font-size:.95em}.toc-title{border:none;margin-top:.6em}.bibliography li{margin:.5em 0}.footnotes{font-size:.92em}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{Set:'\\mathbf{Set}',Top:'\\mathbf{Top}',Scn:'\\operatorname{Scn}',scn:'\\operatorname{scn}',id:'\\operatorname{id}',ConeS:'\\operatorname{Cone}_{\\mathbb S}',Open:'\\mathcal O',I:'\\mathbb I'}}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<nav><a href="/">AI Driven</a></nav>
+<h1 class="title">Sierpiński cone：概念、精确定义、历史与应用</h1>
+<p class="author">资料核查截至 2026 年 12 月 28 日</p>
+<nav class="toc"><h2 class="toc-title">目录</h2><ul>
+<li class="toc-l1"><a href="#摘要">摘要</a></li>
+<li class="toc-l1"><a href="#sec:terms">1 先澄清术语：三种主要构造与一个代数实例</a></li>
+<li class="toc-l1"><a href="#sec:sierpinski-space">2 起点：Sierpiński space</a></li>
+<li class="toc-l1"><a href="#sec:topological">3 拓扑空间中的几何 Sierpiński cone</a></li>
+<li class="toc-l2"><a href="#精确定义一个推送">3.1 精确定义：一个推送</a></li>
+<li class="toc-l2"><a href="#新点的拓扑性质">3.2 新点的拓扑性质</a></li>
+<li class="toc-l2"><a href="#为什么它分类开定义域上的偏映射">3.3 为什么它分类开定义域上的偏映射？</a></li>
+<li class="toc-l1"><a href="#sec:categorical">4 范畴论定义：Scone 与 Freyd cover</a></li>
+<li class="toc-l2"><a href="#全局截面函子">4.1 全局截面函子</a></li>
+<li class="toc-l2"><a href="#scone-的精确定义">4.2 Scone 的精确定义</a></li>
+<li class="toc-l2"><a href="#交换图与直观解释">4.3 交换图与直观解释</a></li>
+<li class="toc-l2"><a href="#最简单的例子operatornamescnmathbfset">4.4 最简单的例子：Scn(Set)</a></li>
+<li class="toc-l2"><a href="#sec:artin-gluing">4.5 与 Artin gluing 的关系</a></li>
+<li class="toc-l1"><a href="#sec:logic">5 Scone 在类型论与逻辑中的用途</a></li>
+<li class="toc-l2"><a href="#sec:syntax">5.1 语法范畴与闭项</a></li>
+<li class="toc-l2"><a href="#logical-relations-与-parametricity">5.2 Logical Relations 与 Parametricity</a></li>
+<li class="toc-l2"><a href="#sec:canonicity">5.3 Canonicity：一个范畴论粘合证明</a></li>
+<li class="toc-l2"><a href="#sec:existence-disjunction">5.4 直觉主义逻辑中的存在性质与析取性质</a></li>
+<li class="toc-l1"><a href="#sec:domain">6 Domain Theory、偏计算与未定义值</a></li>
+<li class="toc-l1"><a href="#sec:synthetic">7 合成类型论中的 Sierpiński cone</a></li>
+<li class="toc-l2"><a href="#两种区间框架pughsterling-与-bakke-等人">7.1 两种区间框架：Pugh–Sterling 与 Bakke 等人</a></li>
+<li class="toc-l2"><a href="#闭模态p-连通与依赖和定义">7.2 闭模态、P-连通与依赖和定义</a></li>
+<li class="toc-l2"><a href="#sec:comparison">7.3 与偏映射分类器的比较</a></li>
+<li class="toc-l1"><a href="#sec:heyting">8 Heyting 代数中的序论实例</a></li>
+<li class="toc-l1"><a href="#sec:history">9 历史脉络：Artin、Freyd 与术语 scone</a></li>
+<li class="toc-l2"><a href="#sec:artin-history">9.1 一般范畴粘合：Artin 的角色</a></li>
+<li class="toc-l2"><a href="#逻辑中的特殊构造freyd-的角色">9.2 逻辑中的特殊构造：Freyd 的角色</a></li>
+<li class="toc-l2"><a href="#历史结论应如何表述">9.3 历史结论应如何表述</a></li>
+<li class="toc-l1"><a href="#sec:recent">10 截至 2026 年 12 月 28 日的研究进展</a></li>
+<li class="toc-l2"><a href="#偏映射分类器何时是-sierpiński-cone">10.1 2025：偏映射分类器何时是 Sierpiński cone？</a></li>
+<li class="toc-l2"><a href="#年-5-月the-synthetic-sierpiński-cone">10.2 2026 年 5 月：The Synthetic Sierpiński Cone</a></li>
+<li class="toc-l2"><a href="#年-11-月heyting-代数中的-sierpiński-cone">10.3 2026 年 11 月：Heyting 代数中的 Sierpiński cone</a></li>
+<li class="toc-l1"><a href="#sec:summary">11 总结：记住哪几个定义与区别？</a></li>
+<li class="toc-l1"><a href="#阅读建议">阅读建议</a></li>
+<li class="toc-l1"><a href="#参考文献">参考文献</a></li>
+</ul></nav>
+
+<h1 class="unnumbered" id="摘要">摘要</h1>
+<p>Sierpiński cone（谢尔宾斯基锥，常缩写为
+<em>scone</em>）不是一个只有单一含义的术语。本文区分三种主要构造：拓扑空间中添加一个普遍闭点的几何锥；沿全局截面函子进行
+Artin 粘合所得到的范畴，即 Freyd
+cover；以及同伦类型论、合成拓扑和合成高阶范畴论中的类型论版本。此外，本文还介绍
+Heyting
+代数中添加新最大元的序论构造，说明它与拓扑几何构造在开集格上的联系。全文给出精确定义，梳理
+Artin 与 Freyd
+的历史角色，并讨论偏映射分类、逻辑关系、参数性、规范性证明及截至 2026 年
+12 月 28 日的研究进展。</p>
+<h1 data-number="1" id="sec:terms"><span
+class="header-section-number">1</span>
+先澄清术语：三种主要构造与一个代数实例</h1>
+<p>“Sierpiński
+cone”这个名称容易造成误解。文献中有三种主要构造；此外，还有一个与拓扑构造相联系的序代数实例：</p>
+<ol>
+<li><p><strong>拓扑空间中的几何锥</strong>：把一个空间 <span
+class="math inline">\(X\)</span>
+的一份拷贝压缩为一个点，得到带有一个普遍闭点的新空间，记为 <span
+class="math inline">\(X_{\bot}\)</span> 或 <span
+class="math inline">\(\operatorname{Cone}_{\mathbb
+S}(X)\)</span>。</p></li>
+<li><p><strong>范畴论中的 <em>scone</em>／Freyd cover</strong>：若范畴
+<span class="math inline">\(\mathcal C\)</span>
+有终对象，则沿全局截面函子 <span class="math inline">\(\Gamma_{\mathcal
+C}=\mathcal C(1_{\mathcal C},-)\)</span> 作粘合，得到逗号范畴 <span
+class="math inline">\(\mathbf{Set}\downarrow\Gamma_{\mathcal
+C}\)</span>。</p></li>
+<li><p><strong>合成类型论中的 Sierpiński
+cone</strong>：在带有抽象区间对象的类型论中，以依赖和与闭模态定义相应的类型
+<span class="math inline">\(X_{\bot}\)</span>。</p></li>
+</ol>
+<p>此外，第 <a href="#sec:heyting" data-reference-type="ref"
+data-reference="sec:heyting">8</a> 节介绍 Heyting 代数中的 <span
+class="math inline">\(\operatorname{scn}(H)\)</span>：它是在序集 <span
+class="math inline">\(H\)</span>
+上添加一个新最大元。这不是上述三种构造的第四种同层定义，而是与拓扑构造的开集格相呼应的代数实例。拓扑空间与合成类型论中的几何构造，确实通过粘合引入一个普遍闭点或“未定义”状态；范畴论中的
+Scone
+则不是给原对象直接添加底点，而是沿全局截面函子把集合范畴与原范畴粘合起来。三者共享的是
+Sierpiński
+型方向结构所体现的粘合思想，并与偏映射及其分类性质发生联系；但它们的输入、输出和泛性质不同，不能把三个公式当作同一个定义。记号
+<span class="math inline">\(\bot,\top\)</span>
+在不同章节按所在结构解释：在 <span class="math inline">\(\mathbb
+S\)</span> 中是两个点，在 <span class="math inline">\(X_{\bot}\)</span>
+中 <span class="math inline">\(\bot_X\)</span> 是新点，在 Heyting 代数中
+<span class="math inline">\(\bot_H,\top_H,\top_*\)</span>
+分别表示旧底元、旧顶元和新顶元。本文先介绍拓扑模型，再给出范畴论中最常见的
+Freyd cover 定义，最后说明合成类型论的现代版本，并讨论序代数实例。</p>
+<h1 data-number="2" id="sec:sierpinski-space"><span
+class="header-section-number">2</span> 起点：Sierpiński space</h1>
+<h4 class="unnumbered" id="定义-2.1sierpiński-space.">定义
+2.1（Sierpiński space）.</h4>
+<p>令 <span class="math display">\[
+\mathbb S=\{\bot,\top\},
+\]</span> 并赋予拓扑 <span class="math display">\[
+\mathcal O(\mathbb S)
+  =\{\varnothing,\{\top\},\mathbb S\}.
+\]</span> 也就是说，<span class="math inline">\(\{\top\}\)</span>
+是开集，而 <span class="math inline">\(\{\bot\}\)</span> 不是开集。</p>
+<p>这个二点空间的重要性在于，它分类拓扑空间的开子集。</p>
+<h4 class="unnumbered" id="命题-2.2开集分类性质.">命题
+2.2（开集分类性质）.</h4>
+<p>对任意拓扑空间 <span class="math inline">\(X\)</span>，存在自然双射
+<span class="math display">\[
+\mathbf{Top}(X,\mathbb S)\cong\mathcal O(X).
+\]</span></p>
+<h4 class="unnumbered" id="证明.">证明.</h4>
+<p>若 <span class="math inline">\(f:X\to\mathbb S\)</span> 连续，则
+<span class="math display">\[
+U_f=f^{-1}(\{\top\})
+\]</span> 是 <span class="math inline">\(X\)</span>
+的开子集。反过来，给定开集 <span class="math inline">\(U\subseteq
+X\)</span>，定义特征函数 <span class="math display">\[
+\chi_U(x)=
+  \begin{cases}
+    \top,&amp;x\in U,\\
+    \bot,&amp;x\notin U.
+  \end{cases}
+\]</span> 由于 <span class="math inline">\(\mathbb S\)</span>
+的唯一非空真开集是 <span class="math inline">\(\{\top\}\)</span>，<span
+class="math inline">\(\chi_U\)</span> 连续当且仅当 <span
+class="math inline">\(U\)</span> 开。两种构造互逆。</p>
+<p>因此，映射到 <span class="math inline">\(\mathbb S\)</span>
+就等价于指定一个开子集。这个分类性质是理解几何 Sierpiński cone
+以及偏映射分类的关键。</p>
+<h1 data-number="3" id="sec:topological"><span
+class="header-section-number">3</span> 拓扑空间中的几何 Sierpiński
+cone</h1>
+<h2 data-number="3.1" id="精确定义一个推送"><span
+class="header-section-number">3.1</span> 精确定义：一个推送</h2>
+<p>令 <span class="math inline">\(X\)</span> 为拓扑空间。记 <span
+class="math inline">\(|X|\)</span> 为 <span
+class="math inline">\(X\)</span> 的底层集合。本文用 <span
+class="math inline">\(\sqcup\)</span>
+表示不交并；当参与对象是拓扑空间时，它表示 <span
+class="math inline">\(\mathbf{Top}\)</span>
+中的余积，即先在底层集合的不交并上赋予余积拓扑。用 <span
+class="math inline">\(+\)</span> 表示集合或类型范畴中的余积；在 <span
+class="math inline">\(\mathbf{Set}\)</span>
+中，不交并与余积有典范同构，但这里的记号强调的是所采用的结构。考虑包含映射
+<span class="math display">\[
+j:X\longrightarrow\mathbb S\times X,
+  \qquad x\longmapsto(\bot,x),
+\]</span> 以及唯一映射 <span class="math inline">\(!:X\to
+1_{\mathbf{Top}}\)</span>，其中 <span
+class="math inline">\(1_{\mathbf{Top}}\)</span> 是单点拓扑空间。定义
+<span class="math display">\[
+\boxed{
+  X_{\bot}:=(\mathbb S\times X)\amalg_X 1_{\mathbf{Top}}.
+  }
+\]</span> 这里的 <span class="math inline">\(\amalg_X\)</span>
+表示在拓扑空间范畴 <span class="math inline">\(\mathbf{Top}\)</span>
+中沿上述两条映射作推送（pushout）。等价地，<span
+class="math inline">\(X_{\bot}\)</span> 是商空间 <span
+class="math display">\[
+((\mathbb S\times X)\sqcup 1_{\mathbf{Top}})/\sim,
+\]</span> 其中 <span class="math inline">\(1_{\mathbf{Top}}\)</span>
+表示额外加入的单点拓扑空间，其底层集合记为 <span
+class="math inline">\(\{*\}\)</span>。等价关系由 <span
+class="math display">\[
+(\bot,x)\sim *\qquad(x\in X)
+\]</span> 生成，除此之外不作其他识别。在这个不交并上先赋予 <span
+class="math inline">\(\mathbf{Top}\)</span>
+中的余积拓扑，再赋予由上述等价关系诱导的商拓扑。记相应的商映射为 <span
+class="math display">\[
+q:(\mathbb S\times X)\sqcup 1_{\mathbf{Top}}\longrightarrow X_{\bot}.
+\]</span> 这个表述也覆盖 <span
+class="math inline">\(X=\varnothing\)</span>
+的情形：此时没有需要识别的点，商空间就是 <span
+class="math inline">\(1_{\mathbf{Top}}\)</span>。</p>
+<p>记压缩后得到的点为 <span class="math inline">\(\bot_X\)</span>，并把
+<span class="math inline">\((\top,x)\)</span> 的像仍记为 <span
+class="math inline">\(x\)</span>。于是作为集合， <span
+class="math display">\[
+|X_{\bot}|\cong |X|\sqcup\{\bot_X\}.
+\]</span> 但这里重要的不只是多了一个点，而是商拓扑。</p>
+<h2 data-number="3.2" id="新点的拓扑性质"><span
+class="header-section-number">3.2</span> 新点的拓扑性质</h2>
+<h4 class="unnumbered" id="命题-3.1.">命题 3.1.</h4>
+<p>在 <span class="math inline">\(X_{\bot}\)</span> 中，<span
+class="math inline">\(\{\bot_X\}\)</span> 是闭集；而任何包含 <span
+class="math inline">\(\bot_X\)</span> 的开集都等于整个 <span
+class="math inline">\(X_{\bot}\)</span>。此外，原来的 <span
+class="math inline">\(X\)</span> 以开子空间的方式嵌入 <span
+class="math inline">\(X_{\bot}\)</span>。</p>
+<h4 class="unnumbered" id="解释.">解释.</h4>
+<p>令 <span class="math display">\[
+A:=\{\top\}\times X
+  \subseteq(\mathbb S\times X)\sqcup 1_{\mathbf{Top}}.
+\]</span> 因为 <span class="math inline">\(\{\top\}\)</span> 在 <span
+class="math inline">\(\mathbb S\)</span>
+中是开集，且余积中的每个分量都是开子空间，所以 <span
+class="math inline">\(A\)</span>
+在整个余积空间中是开集。另一方面，定义商空间的等价关系只识别 <span
+class="math inline">\((\bot,x)\)</span> 与额外单点的唯一元素 <span
+class="math inline">\(*\)</span>，不涉及 <span
+class="math inline">\(A\)</span> 中的任何点。因此，<span
+class="math inline">\(A\)</span> 中每个点的等价类都是单点，特别地，<span
+class="math inline">\(A\)</span> 是饱和子集，即 <span
+class="math display">\[
+q^{-1}(q(A))=A.
+\]</span> 由商拓扑的定义，<span class="math inline">\(q(A)\)</span> 是
+<span class="math inline">\(X_{\bot}\)</span> 中的开集。</p>
+<p>进一步验证限制映射 <span class="math display">\[
+q|_A:A\longrightarrow q(A)
+\]</span> 是同胚。它显然是连续双射。若 <span
+class="math inline">\(B\subseteq A\)</span> 在 <span
+class="math inline">\(A\)</span> 中开，由于 <span
+class="math inline">\(A\)</span> 在余积空间中开，<span
+class="math inline">\(B\)</span> 也在整个余积空间中开；又因为与 <span
+class="math inline">\(A\)</span> 相交的每个等价类都是单点，<span
+class="math inline">\(B\)</span> 也是饱和的，即 <span
+class="math display">\[
+q^{-1}(q(B))=B.
+\]</span> 因此，由商拓扑的定义，<span
+class="math inline">\(q(B)\)</span> 在 <span
+class="math inline">\(X_{\bot}\)</span> 中开。这说明 <span
+class="math inline">\(q|_A\)</span> 是开映射，故为同胚。由于 <span
+class="math inline">\(A\cong X\)</span>，这证明了原来的 <span
+class="math inline">\(X\)</span> 以开子空间的方式嵌入 <span
+class="math inline">\(X_{\bot}\)</span>。其补集恰为新增点 <span
+class="math inline">\(\{\bot_X\}\)</span>，所以该单点是闭集。</p>
+<p>若 <span class="math inline">\(X=\varnothing\)</span>，则由定义 <span
+class="math inline">\(X_{\bot}\cong 1_{\mathbf{Top}}\)</span>，所以包含
+<span class="math inline">\(\bot_X\)</span>
+的开集显然只有整个空间。以下设 <span
+class="math inline">\(X\ne\varnothing\)</span>。</p>
+<p>设 <span class="math inline">\(U\subseteq X_{\bot}\)</span> 是包含
+<span class="math inline">\(\bot_X\)</span>
+的开集。根据商拓扑的定义，<span class="math inline">\(q^{-1}(U)\)</span>
+是 <span class="math inline">\((\mathbb S\times X)\sqcup
+1_{\mathbf{Top}}\)</span> 中的开集。由于 <span
+class="math inline">\(U\)</span> 包含 <span
+class="math inline">\(\bot_X\)</span>，其原像包含整个纤维 <span
+class="math display">\[
+q^{-1}(\{\bot_X\})=(\{\bot\}\times X)\sqcup\{*\}.
+\]</span> 令 <span class="math display">\[
+W:=q^{-1}(U)\cap(\mathbb S\times X).
+\]</span> 由不交并上的余积拓扑定义，<span
+class="math inline">\(W\)</span> 是 <span class="math inline">\(\mathbb
+S\times X\)</span> 中的开集；并且它包含整个子空间 <span
+class="math inline">\(\{\bot\}\times X\)</span>。</p>
+<p>对任意 <span class="math inline">\(x\in
+X\)</span>，由乘积拓扑的基，存在 <span class="math inline">\(\mathbb
+S\)</span> 中包含 <span class="math inline">\(\bot\)</span> 的开邻域
+<span class="math inline">\(O_x\)</span>，以及 <span
+class="math inline">\(X\)</span> 中包含 <span
+class="math inline">\(x\)</span> 的开邻域 <span
+class="math inline">\(V_x\)</span>，使得 <span class="math display">\[
+(\bot,x)\in O_x\times V_x\subseteq W.
+\]</span> 但 <span class="math inline">\(\mathbb S\)</span> 中任何包含
+<span class="math inline">\(\bot\)</span> 的开集都是整个 <span
+class="math inline">\(\mathbb S\)</span>，故 <span
+class="math inline">\(O_x=\mathbb S\)</span>。于是 <span
+class="math display">\[
+\mathbb S\times V_x\subseteq W.
+\]</span> 因为这些 <span class="math inline">\(V_x\)</span> 覆盖 <span
+class="math inline">\(X\)</span>，所以 <span
+class="math inline">\(W=\mathbb S\times X\)</span>。又因为 <span
+class="math inline">\(q^{-1}(U)\)</span> 还包含额外单点 <span
+class="math inline">\(*\)</span>，故 <span class="math display">\[
+q^{-1}(U)=(\mathbb S\times X)\sqcup 1_{\mathbf{Top}}.
+\]</span> 商映射 <span class="math inline">\(q\)</span> 是满射，因此
+<span class="math inline">\(U=X_{\bot}\)</span>。</p>
+<p>所以 <span class="math inline">\(\bot_X\)</span>
+是一个特殊的闭点：它的每个开邻域都是整个空间。用 specialization
+preorder（特化预序）的约定 <span class="math display">\[
+p\leq q\quad\Longleftrightarrow\quad p\in\overline{\{q\}},
+\]</span> 这个新点位于所有点之下，即 <span
+class="math inline">\(\bot_X\leq x\)</span> 对所有 <span
+class="math inline">\(x\in X_{\bot}\)</span> 成立。这正是文献中所谓的
+universal closed point（普遍闭点）。</p>
+<h2 data-number="3.3" id="为什么它分类开定义域上的偏映射"><span
+class="header-section-number">3.3</span>
+为什么它分类开定义域上的偏映射？</h2>
+<p>一个从 <span class="math inline">\(Z\)</span> 到 <span
+class="math inline">\(Y\)</span> 的偏连续映射，可以用一对数据表示：
+<span class="math display">\[
+U\hookrightarrow Z,\qquad f:U\to Y,
+\]</span> 其中 <span class="math inline">\(U\)</span> 是 <span
+class="math inline">\(Z\)</span> 的开子空间，且 <span
+class="math inline">\(f\)</span> 连续。它只要求在 <span
+class="math inline">\(U\)</span> 上有定义。</p>
+<p>把 <span class="math inline">\(Y_{\bot}\)</span>
+中新增的点解释为“未定义”，便得到自然对应 <span class="math display">\[
+\boxed{
+  \mathbf{Top}(Z,Y_{\bot})\cong
+  \left\{(U,f)\,\middle|\,
+  U\in\mathcal O(Z),\ f:U\to Y\text{ 连续}\right\}.
+  }
+\]</span></p>
+<p>具体地，给定连续映射 <span class="math inline">\(g:Z\to
+Y_{\bot}\)</span>，令 <span class="math display">\[
+U=g^{-1}(Y),\qquad f=g|_U.
+\]</span> 因为 <span class="math inline">\(Y\subseteq Y_{\bot}\)</span>
+是开子空间，所以 <span class="math inline">\(U\)</span> 是开集；限制映射
+<span class="math inline">\(f:U\to Y\)</span> 连续。</p>
+<p>反过来，给定开集 <span class="math inline">\(U\subseteq Z\)</span>
+和连续映射 <span class="math inline">\(f:U\to Y\)</span>，定义 <span
+class="math display">\[
+g(z)=
+  \begin{cases}
+    f(z),&amp;z\in U,\\
+    \bot_Y,&amp;z\notin U.
+  \end{cases}
+\]</span> 验证 <span class="math inline">\(g\)</span> 连续时，利用 <span
+class="math inline">\(Y_{\bot}\)</span> 的开集恰有两类：整个 <span
+class="math inline">\(Y_{\bot}\)</span>，以及不含新点、因而可视为 <span
+class="math inline">\(Y\)</span> 中开集的集合 <span
+class="math inline">\(V\)</span>。前者的原像是 <span
+class="math inline">\(Z\)</span>；对后一类， <span
+class="math display">\[
+g^{-1}(V)=f^{-1}(V),
+\]</span> 右侧在 <span class="math inline">\(U\)</span> 中开。由于 <span
+class="math inline">\(U\)</span> 本身在 <span
+class="math inline">\(Z\)</span> 中开，故 <span
+class="math inline">\(f^{-1}(V)\)</span> 也在 <span
+class="math inline">\(Z\)</span> 中开。因此 <span
+class="math inline">\(g\)</span> 连续。两种构造互逆：从 <span
+class="math inline">\(g\)</span> 得到的定义域正是 <span
+class="math inline">\(g^{-1}(Y)\)</span>，而分段定义的 <span
+class="math inline">\(g\)</span> 在 <span
+class="math inline">\(U\)</span> 上恢复为 <span
+class="math inline">\(f\)</span>，在补集上取值为新点 <span
+class="math inline">\(\bot_Y\)</span>。所以这确实给出关于 <span
+class="math inline">\(Z\)</span> 和 <span
+class="math inline">\(Y\)</span> 自然的双射。</p>
+<p>这说明几何 Sierpiński cone
+是开偏映射的分类对象。它把“定义域是哪个开子空间”与“在定义域上取什么值”合并成一个普通的总映射。这一性质是拓扑学、Domain
+Theory 和计算语义中最直观的应用之一。</p>
+<h1 data-number="4" id="sec:categorical"><span
+class="header-section-number">4</span> 范畴论定义：Scone 与 Freyd
+cover</h1>
+<p>下面给出类型论与逻辑文献中常见的定义。这里的 scone
+不是把一个拓扑空间直接作推送，而是把一个抽象范畴中的对象与其全局元素集合粘合起来。</p>
+<h2 data-number="4.1" id="全局截面函子"><span
+class="header-section-number">4.1</span> 全局截面函子</h2>
+<p>设 <span class="math inline">\(\mathcal C\)</span>
+是一个局部小范畴，并指定一个终对象 <span
+class="math inline">\(1_{\mathcal C}\)</span>。记 <span
+class="math inline">\(\mathbf 1=\{*\}\)</span> 为 <span
+class="math inline">\(\mathbf{Set}\)</span> 中的单点集合；因此后文的
+<span class="math inline">\(\mathbf1+\mathbf1\)</span>
+是两个单点集合的余积，而 <span class="math inline">\(1_{\mathcal
+C}\)</span> 始终表示 <span class="math inline">\(\mathcal C\)</span>
+的终对象。对任意对象 <span class="math inline">\(A\in\mathcal
+C\)</span>，定义其全局元素集合 <span class="math display">\[
+\Gamma_{\mathcal C}(A):=
+  \mathcal C(1_{\mathcal C},A).
+\]</span> 这里 <span class="math inline">\(\mathcal C(1_{\mathcal
+C},A)\)</span> 是从终对象到 <span class="math inline">\(A\)</span>
+的所有态射组成的集合；这些态射称为 <span
+class="math inline">\(A\)</span> 的全局元素或全局截面。</p>
+<p>对态射 <span class="math inline">\(f:A\to B\)</span>，定义 <span
+class="math display">\[
+\Gamma_{\mathcal C}(f):
+  \Gamma_{\mathcal C}(A)\to\Gamma_{\mathcal C}(B),
+  \qquad a\longmapsto f\circ a.
+\]</span> 于是得到函子 <span class="math display">\[
+\boxed{\Gamma_{\mathcal C}=\mathcal C(1_{\mathcal C},-):
+  \mathcal C\longrightarrow\mathbf{Set}.}
+\]</span> 直观上，<span class="math inline">\(\Gamma_{\mathcal
+C}\)</span> 把抽象范畴中的对象变成其全局元素组成的普通集合。</p>
+<h2 data-number="4.2" id="scone-的精确定义"><span
+class="header-section-number">4.2</span> Scone 的精确定义</h2>
+<h4 class="unnumbered" id="定义-4.1范畴论-sierpiński-cone.">定义
+4.1（范畴论 Sierpiński cone）.</h4>
+<p>设 <span class="math inline">\(\mathcal C\)</span> 是带有指定终对象
+<span class="math inline">\(1_{\mathcal C}\)</span> 的局部小范畴，并令
+<span class="math display">\[
+\Gamma_{\mathcal C}=\mathcal C(1_{\mathcal C},-):\mathcal
+C\to\mathbf{Set}.
+\]</span> 定义 <span class="math display">\[
+\boxed{\operatorname{Scn}(\mathcal
+C):=\mathbf{Set}\downarrow\Gamma_{\mathcal C}.}
+\]</span> 右侧是逗号范畴（comma category）。</p>
+<p>把这个定义展开如下。</p>
+<h4 class="unnumbered" id="对象">对象。</h4>
+<p>一个对象是三元组 <span class="math display">\[
+(X,A,\rho),
+\]</span> 其中 <span
+class="math inline">\(X\in\mathbf{Set}\)</span>，<span
+class="math inline">\(A\in\mathcal C\)</span>，且 <span
+class="math display">\[
+\rho:X\longrightarrow\Gamma_{\mathcal C}(A)
+  =\mathcal C(1_{\mathcal C},A)
+\]</span> 是一个集合映射。也就是说，<span
+class="math inline">\(X\)</span> 中每个元素都被指定为 <span
+class="math inline">\(A\)</span> 的一个全局元素。</p>
+<h4 class="unnumbered" id="态射">态射。</h4>
+<p>从 <span class="math inline">\((X,A,\rho)\)</span> 到 <span
+class="math inline">\((Y,B,\sigma)\)</span> 的态射是一个二元组 <span
+class="math display">\[
+(u,f),\qquad u:X\to Y,\quad f:A\to B,
+\]</span> 其中 <span class="math inline">\(u\)</span> 是集合映射，<span
+class="math inline">\(f\)</span> 是 <span class="math inline">\(\mathcal
+C\)</span> 中的态射，并且满足交换条件 <span class="math display">\[
+\boxed{
+  \Gamma_{\mathcal C}(f)\circ\rho=\sigma\circ u.
+  }
+\]</span> 逐点展开就是 <span class="math display">\[
+f\circ\rho(x)=\sigma(u(x)),\qquad x\in X.
+\]</span></p>
+<h4 class="unnumbered" id="恒等态射与复合">恒等态射与复合。</h4>
+<p>恒等态射为 <span class="math display">\[
+(\operatorname{id}_X,\operatorname{id}_A).
+\]</span> 若 <span class="math display">\[
+(u,f):(X,A,\rho)\to(Y,B,\sigma),
+  \qquad
+  (v,g):(Y,B,\sigma)\to(Z,D,\tau),
+\]</span> 则复合定义为 <span class="math display">\[
+(v,g)\circ(u,f)=(v\circ u,g\circ f).
+\]</span> 交换条件在复合下保持，因此这确实定义了一个范畴。</p>
+<h2 data-number="4.3" id="交换图与直观解释"><span
+class="header-section-number">4.3</span> 交换图与直观解释</h2>
+<p>态射条件可画成交换方块： <span class="math display">\[
+\begin{array}{ccc}
+X &amp; \xrightarrow{\ u\ } &amp; Y\\[2mm]
+\big\downarrow{\rho} &amp;&amp; \big\downarrow{\sigma}\\[2mm]
+\mathcal C(1_{\mathcal C},A) &amp; \xrightarrow{\ \Gamma_{\mathcal
+C}(f)\ } &amp; \mathcal C(1_{\mathcal C},B).
+\end{array}
+\]</span></p>
+<p>三元组 <span class="math inline">\((X,A,\rho)\)</span>
+同时记录两种信息：</p>
+<ul>
+<li><p><span class="math inline">\(A\)</span>
+是原范畴中的抽象对象；</p></li>
+<li><p><span class="math inline">\(X\)</span> 是一个普通集合，而 <span
+class="math inline">\(\rho\)</span> 告诉我们 <span
+class="math inline">\(X\)</span> 的元素对应于 <span
+class="math inline">\(A\)</span> 的哪些全局元素。</p></li>
+</ul>
+<p><span class="math inline">\(\rho\)</span>
+不要求单射，也不要求满射。因此，多个 <span
+class="math inline">\(X\)</span>-元素可以对应同一个全局元素；也可以有一些全局元素不在
+<span class="math inline">\(\rho\)</span>
+的像中。这种宽松性是构造的一部分，而不是缺陷。</p>
+<h4 class="unnumbered" id="说明-4.2命名.">说明 4.2（命名）.</h4>
+<p>文献常把 <span class="math inline">\(\operatorname{Scn}(\mathcal
+C)\)</span> 称为 Sierpiński cone、<em>scone</em> 或 Freyd
+cover。更精确地说，Freyd cover
+有时指连同投影函子一起考虑的覆盖结构；不同作者的记号略有差异。nLab
+的词条也将它描述为沿全局截面函子把抽象范畴与 <span
+class="math inline">\(\mathbf{Set}\)</span> 粘合的构造，并明确指出它是
+Artin gluing 的特例<span class="citation">[<a href="#ref-nlab">8</a>]</span>。1Lab 的形式化讲义则把 <em>scone</em>
+定义成沿全局截面函子对集合范畴基本纤维化作换基，并证明其为一个纤维化范畴<span class="citation">[<a href="#ref-oneLab">7</a>]</span>。</p>
+<h2 data-number="4.4" id="最简单的例子operatornamescnmathbfset"><span
+class="header-section-number">4.4</span> 最简单的例子：<span
+class="math inline">\(\operatorname{Scn}(\mathbf{Set})\)</span></h2>
+<p>令 <span class="math inline">\(\mathcal
+C=\mathbf{Set}\)</span>。终对象是单点集合 <span
+class="math inline">\(\mathbf1\)</span>，且 <span
+class="math display">\[
+\Gamma_{\mathbf{Set}}(A)=\mathbf{Set}(\mathbf1,A)\cong A.
+\]</span> 因此，<span
+class="math inline">\(\operatorname{Scn}(\mathbf{Set})\)</span>
+的对象就是集合映射 <span class="math display">\[
+\rho:X\longrightarrow A,
+\]</span> 态射就是使相应方块交换的集合映射对。故有范畴同构 <span
+class="math display">\[
+\boxed{\operatorname{Scn}(\mathbf{Set})\cong\mathbf{Set}^{\to},}
+\]</span> 其中 <span class="math inline">\(\mathbf{Set}^{\to}\)</span>
+是集合范畴的箭头范畴。</p>
+<p>这个例子表明，Scone
+的对象不是神秘的几何体，而是“一个集合到一个抽象对象的全局元素集合的映射”。当
+<span class="math inline">\(\mathcal C=\mathbf{Set}\)</span>
+时，它恰好退化为普通集合映射。</p>
+<h2 data-number="4.5" id="sec:artin-gluing"><span
+class="header-section-number">4.5</span> 与 Artin gluing 的关系</h2>
+<p>一般的 Artin 粘合可以从一个函子 <span class="math display">\[
+F:\mathcal A\to\mathcal B
+\]</span> 出发，构造逗号范畴 <span class="math inline">\(\mathcal
+B\downarrow F\)</span>：其对象形如 <span class="math display">\[
+(b,a,u:b\to F(a)),\qquad b\in\mathcal B,\ a\in\mathcal A,
+\]</span> 即 <span class="math inline">\(\mathcal B\)</span> 中的对象
+<span class="math inline">\(b\)</span> 连同一个到 <span
+class="math inline">\(F(a)\)</span> 的态射 <span
+class="math inline">\(u\)</span>。这里特意不用字母 <span
+class="math inline">\(X,Y\)</span>，以免与本节前面 <span
+class="math inline">\((X,A,\rho)\)</span> 中 <span
+class="math inline">\(X\)</span> 表示集合分量的用法交叉。范畴论
+<em>scone</em> 是其中的特殊情形： <span class="math display">\[
+\mathcal A=\mathcal C,\qquad
+  \mathcal B=\mathbf{Set},\qquad
+  F=\Gamma_{\mathcal C},
+\]</span> 此时 <span class="math inline">\(b\)</span> 就是集合分量 <span
+class="math inline">\(X\)</span>，<span class="math inline">\(a\)</span>
+就是 <span class="math inline">\(\mathcal C\)</span> 中的对象 <span
+class="math inline">\(A\)</span>，<span class="math inline">\(u\)</span>
+就是 <span class="math inline">\(\rho:X\to\Gamma_{\mathcal
+C}(A)\)</span>。 所以 <span class="math display">\[
+\operatorname{Scn}(\mathcal C)=\mathbf{Set}\downarrow\Gamma_{\mathcal C}
+\]</span> 就是沿全局截面函子作的 Artin 型粘合。</p>
+<p>这里要区分“逗号范畴可以定义”与“逗号范畴继承某种强结构”。只要 <span
+class="math inline">\(\mathcal C\)</span> 局部小且有终对象，函子 <span
+class="math inline">\(\Gamma_{\mathcal C}\)</span> 及其逗号范畴 <span
+class="math inline">\(\mathbf{Set}\downarrow\Gamma_{\mathcal C}\)</span>
+就已经有定义。若 <span class="math inline">\(\mathcal C\)</span>
+具有某个形状的极限，则表示函子 <span class="math inline">\(\mathcal
+C(1_{\mathcal C},-)\)</span>
+保持该极限；这是因为表示函子保持所有存在的极限，而不只是有限极限。特别地，若
+<span class="math inline">\(\mathcal C\)</span> 有限完备，则 <span
+class="math inline">\(\Gamma_{\mathcal C}\)</span> 左正合。</p>
+<p>不过，左正合性本身并不允许我们在任意范畴上直接套用“粘合后仍是
+topos”的结论。要使用 Artin–Wraith
+粘合定理，还需满足所采用版本的结构假设，例如输入范畴本身是适当的
+topos，并满足相应的大小／可达性条件。本文只在这些额外假设明确给出时才作
+topos 层面的推断。对 Freyd cover 的基本定义以及第 <a
+href="#sec:canonicity" data-reference-type="ref"
+data-reference="sec:canonicity">5.3</a>
+节的笛卡尔闭结构证明，并不需要声称 <span
+class="math inline">\(\operatorname{Scn}(\mathcal C)\)</span> 自动是
+Grothendieck topos。</p>
+<h1 data-number="5" id="sec:logic"><span
+class="header-section-number">5</span> Scone 在类型论与逻辑中的用途</h1>
+<h2 data-number="5.1" id="sec:syntax"><span
+class="header-section-number">5.1</span> 语法范畴与闭项</h2>
+<p>为了使表达式 <span class="math inline">\(\Gamma_{\mathcal
+C}(A)=\mathcal C(1_{\mathcal C},A)\)</span> 确实表示类型 <span
+class="math inline">\(A\)</span>
+的闭项集合，本节及下一节的规范性证明统一采用简单类型论的笛卡尔闭语法范畴约定：对象是类型，态射
+<span class="math inline">\(A\to B\)</span> 是在单变量上下文 <span
+class="math inline">\(x:A\)</span> 中类型为 <span
+class="math inline">\(B\)</span> 的项（模定义等式），终对象 <span
+class="math inline">\(1_{\mathcal C}\)</span> 是单位类型。于是 <span
+class="math inline">\(\mathcal C(1_{\mathcal C},A)\)</span> 正是类型
+<span class="math inline">\(A\)</span> 的闭项模定义等式后的集合。</p>
+<p>若改用上下文范畴，则对象是上下文、态射是代换，终对象是空上下文。为避免与前一段笛卡尔闭语法范畴中的单位类型记号混淆，这里用
+<span class="math inline">\(\langle\rangle\)</span> 表示空上下文，用
+<span class="math inline">\(\langle\rangle.A\)</span>
+表示在空上下文中加入类型 <span class="math inline">\(A\)</span>
+后得到的扩张上下文。此时类型 <span class="math inline">\(A\)</span>
+是上下文上的类型族，而不是上下文范畴的对象；显示映射为 <span
+class="math display">\[
+p_A:\langle\rangle.A\longrightarrow\langle\rangle.
+\]</span> 闭项对应它的截面，即满足 <span class="math inline">\(p_A\circ
+s=\operatorname{id}_{\langle\rangle}\)</span> 的态射 <span
+class="math display">\[
+s:\langle\rangle\longrightarrow\langle\rangle.A.
+\]</span> 因此闭项集合可识别为 <span class="math inline">\(\mathcal
+C_{\mathrm{ctx}}(\langle\rangle,\langle\rangle.A)\)</span>。在上下文范畴的约定下，不能把类型族
+<span class="math inline">\(A\)</span> 直接写进 <span
+class="math inline">\(\mathcal
+C_{\mathrm{ctx}}(\langle\rangle,A)\)</span>；必须先将它转成扩张上下文
+<span
+class="math inline">\(\langle\rangle.A\)</span>。为避免后文记号混乱，本文以下涉及
+<span class="math inline">\(\Gamma_{\mathcal C}(A)\)</span>
+的语法解释均采用前述笛卡尔闭语法范畴约定。</p>
+<p>于是一个 Scone 对象 <span class="math display">\[
+(X,A,\rho:X\to\mathcal C(1_{\mathcal C},A))
+\]</span> 可以理解为：在语法对象 <span class="math inline">\(A\)</span>
+旁边附加一个集合 <span
+class="math inline">\(X\)</span>，并把集合元素映射到 <span
+class="math inline">\(A\)</span> 的闭项。</p>
+<p>对每个闭项 <span class="math inline">\(t\in\mathcal C(1_{\mathcal
+C},A)\)</span>，考虑纤维 <span class="math display">\[
+P(t):=\{x\in X\mid \rho(x)=t\}.
+\]</span> 这就得到一个以闭项为索引的集合族。可以把 <span
+class="math inline">\(P(t)\)</span> 看作“闭项 <span
+class="math inline">\(t\)</span>
+满足某种性质的证据集合”。如果这个集合为空，表示没有证据；若有多个元素，则可以区分不同证据。因此，这种数据自然表达
+proof-relevant（证据可区分）的谓词。</p>
+<h2 data-number="5.2" id="logical-relations-与-parametricity"><span
+class="header-section-number">5.2</span> Logical Relations 与
+Parametricity</h2>
+<p>逻辑关系（logical
+relations）通常为类型或项附加一个关系、谓词或证据结构。Scone
+的价值在于，它把语法对象与集合值语义数据放进同一个范畴，并且态射的交换条件保证语法变换与证据映射相容。</p>
+<p>因此，在给定类型构造所需的提升结构之后，可以尝试在 Scone
+中统一处理逻辑关系的相容性证明。对参数性（parametricity）而言，这种方法尤其有吸引力：原本需要逐个验证的语法构造与关系解释之间的相容性，可以转化为一个保结构函子或模型构造问题。</p>
+<p>但必须强调：<strong>Scone
+的定义本身并不会自动给出参数性定理。</strong>要得到具体的 parametricity
+结果，还需要证明相关类型构造、项构造和语义操作都能正确提升到 Scone
+中，并建立相应的 fundamental theorem。</p>
+<h2 data-number="5.3" id="sec:canonicity"><span
+class="header-section-number">5.3</span>
+Canonicity：一个范畴论粘合证明</h2>
+<p>Scone 最经典的应用之一是证明规范性（canonicity）。以简单类型 <span
+class="math inline">\(\lambda\)</span>-演算为例，设其语法范畴 <span
+class="math inline">\(\mathcal C\)</span>
+是由一个带两个指定全局元素（对应两个生成闭项）的对象 <span
+class="math inline">\(B\)</span>
+自由生成的笛卡尔闭范畴。记这两个生成全局元素为 <span
+class="math display">\[
+b_0,b_1:1_{\mathcal C}\longrightarrow B.
+\]</span> Angiuli 的讲义<span class="citation">[<a href="#ref-angiuli">4</a>]</span> 给出 Freyd 式粘合证明，其结论为 <span
+class="math display">\[
+\boxed{\Gamma_{\mathcal C}(B)
+  =\mathcal C(1_{\mathcal C},B)\cong\mathbf1+\mathbf1.}
+\]</span> 也就是说，<span class="math inline">\(B\)</span>
+的闭项在语法范畴中（即模定义等式之后）只有两个：每个闭项都与两个生成闭项之一定义等价。这里的
+<span class="math inline">\(\Gamma_{\mathcal C}(B)=\mathcal
+C(1_{\mathcal C},B)\)</span>
+是态射集合，而不是语法项本身组成的集合；作为语法表达式，闭项当然有无穷多个（例如反复套用恒等函数），结论说的是它们模定义等式后只剩两类。</p>
+<p>证明的关键并不是对任意闭项直接做语法归纳，而是先在 Scone
+中构造一个提升。令 <span class="math display">\[
+\Gamma_{\mathcal C}=\mathcal C(1_{\mathcal C},-),\qquad
+  \mathcal G=\mathbf{Set}\downarrow\Gamma_{\mathcal C},
+\]</span> 并记投影函子为 <span class="math inline">\(\pi:\mathcal
+G\to\mathcal C\)</span>。由于 <span
+class="math inline">\(\Gamma_{\mathcal C}\)</span>
+保持终对象和二元积，Angiuli 的讲义（依据 Taylor 的结果）显式构造了 <span
+class="math inline">\(\mathcal G\)</span>
+的终对象、二元积和指数对象，并证明 <span
+class="math inline">\(\pi\)</span>
+保持笛卡尔闭结构。于是可以使用自由笛卡尔闭范畴的泛性质。</p>
+<p>具体地，<span class="math inline">\(B\)</span> 在 <span
+class="math inline">\(\mathcal G\)</span> 中的解释是对象 <span
+class="math display">\[
+F(B)=\bigl(\mathbf1+\mathbf1,\ B,\ \rho\bigr),
+  \qquad
+  \rho=[\Gamma_{\mathcal C}(b_0)\circ e,
+        \Gamma_{\mathcal C}(b_1)\circ e]:
+  \mathbf1+\mathbf1\longrightarrow\Gamma_{\mathcal C}(B),
+\]</span> 其中 <span
+class="math inline">\(e:\mathbf1\xrightarrow{\cong}\Gamma_{\mathcal
+C}(1_{\mathcal C})\)</span>
+是由终对象性质得到的典范同构；方括号表示由两个分支映射诱导的余积映射。两个生成态射
+<span class="math inline">\(b_0,b_1\)</span> 在 <span
+class="math inline">\(\mathcal G\)</span> 中分别由以下交换方块给出：
+<span class="math display">\[
+\begin{array}{ccc}
+\mathbf1 &amp; \xrightarrow{\ \iota_i\ } &amp; \mathbf1+\mathbf1\\
+\big\downarrow e &amp;&amp; \big\downarrow\rho\\
+\Gamma_{\mathcal C}(1_{\mathcal C}) &amp;
+  \xrightarrow{\ \Gamma_{\mathcal C}(b_i)\ } &amp;
+  \Gamma_{\mathcal C}(B)
+\end{array}
+\qquad (i=0,1).
+\]</span> 这里 <span class="math inline">\(\iota_0,\iota_1\)</span>
+是两个余积注入。交换条件由 <span class="math inline">\(\rho\)</span>
+的定义保证。换言之，<span class="math inline">\(F(B)\)</span>
+连同这两个态射构成 <span class="math inline">\(\mathcal G\)</span>
+中的一个带两个指定全局元素的对象。</p>
+<p>由 <span class="math inline">\(\mathcal C\)</span>
+的自由性，存在保持笛卡尔闭结构的函子 <span class="math display">\[
+F:\mathcal C\longrightarrow\mathcal G
+\]</span> 实现上述生成数据。并且 <span class="math inline">\(\pi\circ
+F=\operatorname{id}_{\mathcal
+C}\)</span>：两边都是保持笛卡尔闭结构的函子，且在生成对象 <span
+class="math inline">\(B\)</span> 及其两个指定全局元素 <span
+class="math inline">\(b_0,b_1\)</span>
+上给出相同解释，所以由自由对象的泛性质（唯一性）得出二者相等。因此，<span
+class="math inline">\(F\)</span> 是投影 <span
+class="math inline">\(\pi\)</span> 的截面。</p>
+<p>现在任取闭项 <span class="math inline">\(b:1_{\mathcal C}\to
+B\)</span>。由于 <span class="math inline">\(F\)</span> 是截面，<span
+class="math inline">\(F(b)\)</span> 在 <span
+class="math inline">\(\mathcal C\)</span>-分量上仍是 <span
+class="math inline">\(b\)</span>；把 <span
+class="math inline">\(\Gamma_{\mathcal C}(1_{\mathcal C})\)</span> 用
+<span class="math inline">\(e\)</span> 识别为 <span
+class="math inline">\(\mathbf1\)</span> 后，它在集合分量上给出一个映射
+<span class="math display">\[
+u:\mathbf1\longrightarrow\mathbf1+\mathbf1.
+\]</span> 单点集合到二元余积的任何映射都恰好落在两个余积注入之一，即
+<span class="math inline">\(u=\iota_0\)</span> 或 <span
+class="math inline">\(u=\iota_1\)</span>。交换条件给出 <span
+class="math display">\[
+\rho\circ u=\Gamma_{\mathcal C}(b)\circ e.
+\]</span> 若 <span class="math inline">\(u=\iota_i\)</span>，由 <span
+class="math inline">\(\rho\circ\iota_i=\Gamma_{\mathcal C}(b_i)\circ
+e\)</span> 得 <span class="math inline">\(\Gamma_{\mathcal C}(b)\circ
+e=\Gamma_{\mathcal C}(b_i)\circ e\)</span>。因 <span
+class="math inline">\(e\)</span> 是同构，便有 <span
+class="math inline">\(\Gamma_{\mathcal C}(b)=\Gamma_{\mathcal
+C}(b_i)\)</span>，即 <span class="math inline">\(b=b_i\)</span>（将等式
+<span class="math inline">\(\Gamma_{\mathcal C}(b)=\Gamma_{\mathcal
+C}(b_i)\)</span> 在 <span
+class="math inline">\(\operatorname{id}_{1_{\mathcal C}}\in\mathcal
+C(1_{\mathcal C},1_{\mathcal C})\)</span>
+处求值即可）。故每个闭项在语法范畴中都等于两个生成闭项之一，即与其中之一定义等价，定理得证。</p>
+<p>这个论证将“对所有闭项进行语法分析”的问题，转化为 Scone
+中一个集合映射的结构限制。它证明的是一个规范性结论；不能因此把 Scone
+等同于一个规范化算法。算法性 normalization 还需要额外的构造性信息。</p>
+<h2 data-number="5.4" id="sec:existence-disjunction"><span
+class="header-section-number">5.4</span>
+直觉主义逻辑中的存在性质与析取性质</h2>
+<p>Freyd 将这类构造用于直觉主义逻辑的范畴语义，尤其与存在性质（existence
+property）和析取性质（disjunction property）的证明有关<span class="citation">[<a href="#ref-nlab">8</a>, <a href="#ref-angiuli">4</a>]</span>。直观上，存在性质要求：若理论证明“存在一个满足性质的对象”，那么在适当条件下可以抽取一个具体见证；析取性质要求：若理论证明
+<span class="math inline">\(P\lor Q\)</span>，则它能证明 <span
+class="math inline">\(P\)</span> 或证明 <span
+class="math inline">\(Q\)</span>。</p>
+<p>Scone／粘合方法的策略，是把语法层的抽象证明放进一个同时带有集合层信息的范畴，再利用集合层的具体性约束可能的证明对象。需要注意，这些结论依赖所研究的逻辑系统及其范畴结构：例如上一节的证明用的是自由笛卡尔闭范畴的泛性质，存在／析取性质的相应论证则要求所研究的理论能表示为某个自由（或初始）范畴结构，并要求粘合范畴继承该结构；条件不满足时不能不加条件地推广到任意理论。具体系统的处理见
+<span class="citation">[<a href="#ref-angiuli">4</a>, <a href="#ref-nlab">8</a>]</span>。</p>
+<h1 data-number="6" id="sec:domain"><span
+class="header-section-number">6</span> Domain
+Theory、偏计算与未定义值</h1>
+<p>在计算语义中，偏函数允许某些输入没有输出。一个典型例子是部分计算：程序可能返回一个值，也可能不终止，因而语义中需要一个“未定义”状态。</p>
+<p>Sierpiński cone 的新点 <span class="math inline">\(\bot\)</span>
+可以表达这个状态。对于拓扑空间或适当的 domain，Sierpiński cone
+与开偏映射分类器相联系： <span class="math display">\[
+\text{从 }Z\text{ 到 }Y_{\bot}\text{ 的总映射}
+  \quad\leftrightarrow\quad
+  \text{定义在 }Z\text{ 的开子空间上的偏映射 }Z\rightharpoonup Y.
+\]</span></p>
+<p>这使得“是否有定义”成为映射本身可以表达的结构，而不必始终额外携带一个定义域子对象。它对部分计算、惰性求值、定义域分析以及连续偏函数的语义都有帮助；合成语境中的系统处理见
+<span class="citation">[<a href="#ref-pughSterling2025">9</a>, <a href="#ref-synthetic2026">10</a>]</span>。</p>
+<p>不过，具体 Domain Theory 中常用的 <span
+class="math inline">\(\bot\)</span>-提升、Sierpiński cone
+和偏映射分类器之间的同构，需要依赖相应类别中的拓扑、序或局部连续性假设；在合成语境中，所需条件被精确表述为下文第
+<a href="#sec:comparison" data-reference-type="ref"
+data-reference="sec:comparison">7.3</a> 节的完备性条件<span class="citation">[<a href="#ref-pughSterling2025">9</a>, <a href="#ref-synthetic2026">10</a>]</span>。不能仅凭集合层面“增加一个底元素”就断言所有这些结构完全相同。</p>
+<h1 data-number="7" id="sec:synthetic"><span
+class="header-section-number">7</span> 合成类型论中的 Sierpiński
+cone</h1>
+<h2 data-number="7.1" id="两种区间框架pughsterling-与-bakke-等人"><span
+class="header-section-number">7.1</span> 两种区间框架：Pugh–Sterling 与
+Bakke 等人</h2>
+<p>合成类型论中的 Sierpiński cone
+以一个抽象区间为参数。这里必须区分两种相关但不完全相同的框架：Pugh–Sterling
+2025 年从一般的区间半格出发；Bakke、Sterling、Williams 与 Ye 2026
+年则把论证放进一个有界分配格参数化的框架。两篇论文使用的端点命题可以互相对应，但后者并不在所有结果中预设区间具有
+strict 性质。</p>
+<h4 class="unnumbered" id="pughsterling-2025一致区间">Pugh–Sterling
+2025：一致区间。</h4>
+<p>Pugh–Sterling 将区间定义为一个带指定底、顶元的有界 meet-半格 <span
+class="math display">\[
+\mathbb I_{\mathrm{PS}}=(I,0,1,\wedge),
+\]</span> 其中 <span class="math inline">\(I\)</span> 是一个 set（即
+<span
+class="math inline">\(0\)</span>-截断类型）。他们用两个特征命题记录元素是否等于端点：
+<span class="math display">\[
+\lbrack\!\lbrack i\rbrack\!\rbrack_{\mathrm{PS}}:\!\equiv(i=1),
+  \qquad
+  \langle\!\langle i\rangle\!\rangle_{\mathrm{PS}}:\!\equiv(i=0).
+\]</span> 第一个特征映射 <span
+class="math inline">\(i\mapsto\lbrack\!\lbrack
+i\rbrack\!\rbrack_{\mathrm{PS}}\)</span> 自动保持有限
+meet。若它还保持空并（即把区间的底元 <span
+class="math inline">\(0\)</span> 送到假命题），Pugh–Sterling 就称区间为
+<em>consistent</em>。这等价于 <span class="math display">\[
+\lbrack\!\lbrack0\rbrack\!\rbrack_{\mathrm{PS}}
+  \equiv(0=1)\simeq\bot,
+  \qquad\text{也就是}\qquad 0\ne1.
+\]</span> 在这一假设下， <span class="math display">\[
+\langle\!\langle0\rangle\!\rangle_{\mathrm{PS}}\simeq\mathbf1,
+  \qquad
+  \langle\!\langle1\rangle\!\rangle_{\mathrm{PS}}\simeq\varnothing.
+\]</span> 因此，Pugh–Sterling
+的锥公式在左端点给出锥顶，在右端点保留原类型的纤维。更重要的是，consistent
+条件使 <span
+class="math inline">\(\lbrack\!\lbrack0\rbrack\!\rbrack_{\mathrm{PS}}\)</span>
+为空命题，所以对任意类型 <span
+class="math inline">\(X\)</span>，函数类型 <span
+class="math inline">\(X^{\lbrack\!\lbrack0\rbrack\!\rbrack_{\mathrm{PS}}}\)</span>
+可缩；按下文的定义，每个 <span class="math inline">\(X\)</span> 都是
+<span
+class="math inline">\(\lbrack\!\lbrack0\rbrack\!\rbrack_{\mathrm{PS}}\)</span>-连通的。</p>
+<h4 class="unnumbered" id="bakke-等人-2026一般有界分配格参数">Bakke 等人
+2026：一般有界分配格参数。</h4>
+<p>Bakke 等人从一个有界分配格 <span
+class="math inline">\(\Sigma\)</span> 出发，并令 <span
+class="math display">\[
+I:=\mathsf U\Sigma
+\]</span> 为其底层集合。对 <span
+class="math inline">\(i:I\)</span>，他们用 <span class="math display">\[
+[i]^\circ_\Sigma:\!\equiv(i=1),
+  \qquad
+  [i]^\bullet_\Sigma:\!\equiv(i=0)
+\]</span> 表示单点子集 <span class="math inline">\(\{1\}\)</span> 与
+<span class="math inline">\(\{0\}\)</span> 的特征命题。换言之，<span
+class="math inline">\([i]^\circ_\Sigma\)</span> 仍然是等式命题 <span
+class="math inline">\(i=1\)</span>，而不是另一种非等式构造。</p>
+<p>Bakke 等人称 <span class="math inline">\(\Sigma\)</span> 为
+<em>strict</em>，当且仅当特征映射 <span class="math display">\[
+[-]^\circ_\Sigma:\Sigma\longrightarrow\mathbf{Prop}
+\]</span> 保持空并；等价地， <span class="math display">\[
+[0]^\circ_\Sigma=(0=1)\simeq\bot.
+\]</span> 因此，Pugh–Sterling 的 <em>consistent</em> 与 Bakke 等人的
+<em>strict</em>，在把同一个区间看作相应格时，表达的是同一个形式条件：端点
+<span class="math inline">\(0,1\)</span>
+不相等，亦即端点特征命题把底元送到假命题。区别在于框架与术语：Pugh–Sterling
+在构造一般比较映射时明确假设 consistent；Bakke
+等人的一般有界分配格框架则不预设 <span
+class="math inline">\(\Sigma\)</span>
+strict，而是在需要时单独加入这一条件。</p>
+<p>若 <span class="math inline">\(\Sigma\)</span> strict，则 <span
+class="math inline">\([0]^\circ_\Sigma\)</span> 为空命题，故每个类型
+<span class="math inline">\(X\)</span> 都是 <span
+class="math inline">\([0]^\circ_\Sigma\)</span>-连通的。若不假设
+strict，则 <span class="math inline">\([0]^\circ_\Sigma\)</span>
+不一定为空；此时不能据此断言任意类型 <span
+class="math inline">\(X\)</span> 都是 <span
+class="math inline">\([0]^\circ_\Sigma\)</span>-连通的。这个区别将在偏映射分类比较中发挥作用。</p>
+<h4 class="unnumbered" id="conservative-条件">conservative 条件。</h4>
+<p>另一项独立的条件是 <em>conservative</em>：特征函数 <span
+class="math display">\[
+[-]^\circ_\Sigma:\Sigma\longrightarrow\mathbf{Prop}
+\]</span> 是嵌入，等价地是序嵌入，即 <span class="math display">\[
+[i]^\circ_\Sigma\to[j]^\circ_\Sigma
+  \quad\Longleftrightarrow\quad
+  i\sqsubseteq j,
+  \qquad i\sqsubseteq j:\!\Longleftrightarrow i\wedge j=i.
+\]</span> 这里左侧是命题类型中的蕴涵序，右侧是格 <span
+class="math inline">\(\Sigma\)</span>
+的偏序。其等价性来自特征映射自动保持有限 meet。conservative 与 strict
+是不同条件：前者控制特征映射是否为嵌入，后者控制它是否保持底元。它们不能互相替代。<span class="citation">[<a href="#ref-pughSterling2025">9</a>, <a href="#ref-synthetic2026">10</a>]</span></p>
+<h2 data-number="7.2" id="闭模态p-连通与依赖和定义"><span
+class="header-section-number">7.2</span> 闭模态、<span
+class="math inline">\(P\)</span>-连通与依赖和定义</h2>
+<p>对命题 <span class="math inline">\(P\)</span> 和类型 <span
+class="math inline">\(X\)</span>，定义闭模态（closed modality） <span
+class="math display">\[
+P*X:=P\amalg_{P\times X}X,
+\]</span> 其中两条粘合映射分别是投影 <span class="math inline">\(P\times
+X\to P\)</span> 和 <span class="math inline">\(P\times X\to
+X\)</span>。这也称为 <span class="math inline">\(P\)</span> 与 <span
+class="math inline">\(X\)</span> 的 join。</p>
+<h4 class="unnumbered" id="定义-7.1p-连通.">定义 7.1（<span
+class="math inline">\(P\)</span>-连通）.</h4>
+<p>设 <span class="math inline">\(P\)</span> 是命题，<span
+class="math inline">\(X\)</span> 是类型。若下列等价条件成立，就称 <span
+class="math inline">\(X\)</span> 是 <span
+class="math inline">\(P\)</span>-连通的（<span
+class="math inline">\(P\)</span>-connected）： <span
+class="math display">\[
+\boxed{\;X^P\text{ 是可缩类型}\;}
+  \qquad\Longleftrightarrow\qquad
+  \boxed{\;\kappa_{P,X}:X\longrightarrow P*X\text{ 是等价}\;}.
+\]</span> 这里 <span class="math inline">\(X^P\)</span> 表示函数类型
+<span class="math inline">\(P\to X\)</span>，而 <span
+class="math inline">\(\kappa_{P,X}\)</span> 是推出图中 <span
+class="math inline">\(X\to P*X\)</span>
+那条规范余锥映射。两个条件的等价反映开模态 <span
+class="math inline">\(X\mapsto X^P\)</span> 与闭模态 <span
+class="math inline">\(X\mapsto P*X\)</span> 的互补关系<span class="citation">[<a href="#ref-synthetic2026">10</a>]</span>。</p>
+<p>在一般的 <span class="math inline">\(\Sigma\)</span>
+框架中，即使不假设 strict，仍有一个对后文特别重要的事实：对每个 <span
+class="math inline">\(i:I\)</span>，两个命题类型 <span
+class="math display">\[
+[i]^\circ_\Sigma,\qquad [i]^\bullet_\Sigma
+\]</span> 都是 <span
+class="math inline">\([0]^\circ_\Sigma\)</span>-连通的。理由是：若有
+<span class="math inline">\(0=1\)</span>，则由于 <span
+class="math inline">\(0\)</span> 是最小元、<span
+class="math inline">\(1\)</span> 是最大元，格中每个 <span
+class="math inline">\(i\)</span> 都同时等于 <span
+class="math inline">\(0\)</span> 与 <span
+class="math inline">\(1\)</span>；因此存在从 <span
+class="math inline">\([0]^\circ_\Sigma\)</span>
+到上述任一端点命题的映射。其值域是命题，故相应函数类型可缩。这也是 Bakke
+等人在比较映射部分使用的事实<span class="citation">[<a href="#ref-synthetic2026">10</a>]</span>。注意这只说明这些特定的端点命题类型连通，并不说明在非
+strict 的一般格中任意类型都连通。</p>
+<p>合成 Sierpiński cone 定义为 <span class="math display">\[
+\boxed{
+  X_{\bot}:=\sum_{i:I}[i]^{\bullet}_\Sigma*X.
+  }
+\]</span> 这里 <span class="math inline">\(\sum\)</span> 是依赖和；<span
+class="math inline">\(I=\mathsf U\Sigma\)</span> 是格 <span
+class="math inline">\(\Sigma\)</span> 的底层集合。在左端点，<span
+class="math inline">\([0]^\bullet_\Sigma=(0=0)\simeq\mathbf1\)</span>，所以纤维收缩成一点；在右端点，<span
+class="math inline">\([1]^\bullet_\Sigma=(1=0)\)</span>，所以纤维是否恢复为
+<span class="math inline">\(X\)</span> 取决于 <span
+class="math inline">\(\Sigma\)</span> 是否 strict。若 <span
+class="math inline">\(\Sigma\)</span> strict，则 <span
+class="math inline">\((1=0)\simeq\varnothing\)</span>，右端点纤维等价于
+<span class="math inline">\(X\)</span>。这里明确保留 strict
+假设，避免把一般格参数下的结论误说成无条件成立。</p>
+<h2 data-number="7.3" id="sec:comparison"><span
+class="header-section-number">7.3</span> 与偏映射分类器的比较</h2>
+<p>开偏映射分类器定义为 <span class="math display">\[
+\mathsf L^{\circ}_\Sigma(X):=
+  \sum_{i:I}X^{[i]^{\circ}_\Sigma},
+\]</span> 其中 <span class="math inline">\(X^P\)</span> 表示从命题 <span
+class="math inline">\(P\)</span> 到类型 <span
+class="math inline">\(X\)</span>
+的函数类型。它从逻辑角度记录“在哪个开条件下有一个 <span
+class="math inline">\(X\)</span>-值”。</p>
+<p>Sierpiński cone 与开偏映射分类器之间有一个自然比较映射 <span
+class="math display">\[
+\sigma_X:X_{\bot}\longrightarrow\mathsf L^{\circ}_\Sigma(X).
+\]</span> 按内层区间参数 <span class="math inline">\(j:I\)</span>
+取纤维时，它的分量写作 <span class="math display">\[
+\sigma_{X,j}:
+  [j]^\bullet_\Sigma*X
+  \longrightarrow
+  X^{[j]^\circ_\Sigma}.
+\]</span> 不能对任意 <span class="math inline">\(j\)</span>
+都把这个分量简单描述成“锥顶送到未定义元素”：锥顶只在端点 <span
+class="math inline">\(j=0\)</span> 的纤维中具体出现。按 Bakke 等人 §3.7
+的构造，先利用 <span
+class="math inline">\([0]^\circ_\Sigma\)</span>-连通性得到偏映射分类器中的未定义元素
+<span
+class="math inline">\(\operatorname{undef}_X\)</span>，再构造从区间与
+<span class="math inline">\(X\)</span> 的乘积到偏映射分类器的插值映射
+<span
+class="math inline">\(\operatorname{glue}_X\)</span>，连接未定义元素与全定义元素，最后由锥的推出泛性质得到
+<span class="math inline">\(\sigma_X\)</span>。因此，一般的 <span
+class="math inline">\(\sigma_{X,j}\)</span> 应理解为这一比较构造在参数
+<span class="math inline">\(j\)</span>
+处的分量，而不应无条件把它说成“锥顶对应未定义元素”。在 <span
+class="math inline">\(\Sigma\)</span> strict 时，<span
+class="math inline">\(j=0\)</span> 处有 <span
+class="math inline">\([0]^\bullet_\Sigma\simeq\mathbf1\)</span>、<span
+class="math inline">\([0]^\circ_\Sigma\simeq\varnothing\)</span>，故该纤维中的锥顶确实映到唯一的空定义域偏元素；<span
+class="math inline">\(j=1\)</span> 处有 <span
+class="math inline">\([1]^\bullet_\Sigma\simeq\varnothing\)</span>、<span
+class="math inline">\([1]^\circ_\Sigma\simeq\mathbf1\)</span>，分量则识别为
+<span class="math inline">\(X\to X\)</span>，此时来自 <span
+class="math inline">\(X\)</span> 的元素才是全定义元素。一般 <span
+class="math inline">\(j\)</span> 处来自 <span
+class="math inline">\(X\)</span> 的规范映射送到常值函数 <span
+class="math inline">\([j]^\circ_\Sigma\to X\)</span>，它只有在端点 <span
+class="math inline">\(j=1\)</span> 时才直接表达全定义取值<span class="citation">[<a href="#ref-synthetic2026">10</a>]</span>。</p>
+<p>但它的存在条件需要按框架区分。Pugh–Sterling 的 Lemma 3.1 说明：若区间
+consistent，则对任意 <span class="math inline">\(X\)</span> 都能构造
+<span class="math inline">\(\sigma_X\)</span>。他们的 Remark 3.2
+还指出，即使不假设整个区间 consistent，当 <span
+class="math inline">\(X=[j]^\circ_{\mathrm{PS}}\)</span>（他们记作 <span
+class="math inline">\(JjK\)</span>，即固定元素 <span
+class="math inline">\(j\)</span> 等于区间顶元 <span
+class="math inline">\(1\)</span> 的特征命题 <span
+class="math inline">\((j=1)\)</span>）时，相应的小比较映射仍然存在；其关键是最小元关系
+<span class="math inline">\(0\sqsubseteq
+j\)</span>。这条结果只针对这族由任意固定 <span
+class="math inline">\(j:I\)</span>
+参数化的特征命题，不应误读成只讨论区间元素 <span
+class="math inline">\(j=1\)</span>，也不应扩写成对两类端点命题的统一断言<span class="citation">[<a href="#ref-pughSterling2025">9</a>]</span>。另一方面，Bakke
+等人在一般 <span class="math inline">\(\Sigma\)</span> 框架的 §3.7
+明确指出：<span class="math inline">\(\sigma_X\)</span> 的构造要求 <span
+class="math inline">\(X\)</span> 是 <span
+class="math inline">\([0]^\circ_\Sigma\)</span>-连通的；若 <span
+class="math inline">\(\Sigma\)</span>
+strict，则每个类型自动满足该条件；并且对每个 <span
+class="math inline">\(i:I\)</span>，两类端点命题 <span
+class="math inline">\([i]^\circ_\Sigma\)</span> 与 <span
+class="math inline">\([i]^\bullet_\Sigma\)</span> 都是 <span
+class="math inline">\([0]^\circ_\Sigma\)</span>-连通的。因此，下文所用的小比较映射
+<span class="math display">\[
+\sigma_{[i]^\circ_\Sigma}:
+  ([i]^\circ_\Sigma)_{\bot}
+  \longrightarrow
+  \mathsf L^{\circ}_\Sigma([i]^\circ_\Sigma)
+\]</span> 在一般 <span class="math inline">\(\Sigma\)</span>
+框架中确实有定义，不需要额外假设 <span
+class="math inline">\(\Sigma\)</span>
+strict；这里“两类端点命题均连通”的依据是 Bakke 等人 §3.7，而不是把
+Pugh–Sterling 的 Remark 3.2 作了超出原文范围的推广<span class="citation">[<a href="#ref-synthetic2026">10</a>]</span>。</p>
+<p>现在考察一个关键限制：不能把所有这些小比较映射都无条件断言为等价。对每个外层参数
+<span class="math inline">\(i:I\)</span>，取类型 <span
+class="math display">\[
+P_i:=[i]^\circ_\Sigma.
+\]</span> 每个比较映射 <span class="math inline">\(\sigma_{P_i}\)</span>
+本身又以另一个内层参数 <span class="math inline">\(j:I\)</span>
+为指标。把它们合成一族，可写为总映射 <span class="math display">\[
+\bar\sigma:
+  \sum_{i:I}\sum_{j:I}[j]^\bullet_\Sigma*[i]^\circ_\Sigma
+  \longrightarrow
+  \sum_{i:I}\sum_{j:I}([i]^\circ_\Sigma)^{[j]^\circ_\Sigma}.
+\]</span> 这里源与目标都带有到 <span class="math inline">\(I\times
+I\)</span> 的规范投影 <span class="math display">\[
+\pi_{\mathrm{cone}}(i,j,z)=(i,j),
+  \qquad
+  \pi_{\mathrm{pmc}}(i,j,f)=(i,j),
+\]</span> 而 <span class="math inline">\(\bar\sigma\)</span> 满足 <span
+class="math display">\[
+\pi_{\mathrm{pmc}}\circ\bar\sigma=\pi_{\mathrm{cone}}.
+\]</span> 因此，<span class="math inline">\(\bar\sigma\)</span>
+不是仅仅两个总空间之间的一个无指标映射，而是一个以 <span
+class="math inline">\(I\times I\)</span> 为底的映射。若每个小比较映射
+<span class="math inline">\(\sigma_{P_i}\)</span> 都是等价，则 <span
+class="math inline">\(\bar\sigma\)</span> 也是等价；沿对角线 <span
+class="math inline">\(\Delta:I\to I\times I\)</span>、<span
+class="math inline">\(\Delta(i)=(i,i)\)</span>，拉回这个以 <span
+class="math inline">\(I\times I\)</span> 为底的映射，得到一个以 <span
+class="math inline">\(I\)</span> 为底的等价映射 <span
+class="math inline">\(\Delta^*\bar\sigma\)</span>。这里用到的是：以
+<span class="math inline">\(I\times I\)</span> 为底的纤维wise 等价在沿
+<span class="math inline">\(\Delta\)</span> 作底变换（拉回）后，仍是以
+<span class="math inline">\(I\)</span> 为底的纤维wise
+等价。再取该拉回映射在 <span class="math inline">\(i:I\)</span>
+处的纤维，定义域一侧的纤维为 <span class="math display">\[
+[i]^\bullet_\Sigma*[i]^\circ_\Sigma
+  \;\simeq\;[i]^\bullet_\Sigma\vee[i]^\circ_\Sigma
+  \;\equiv\;(i=0)\vee(i=1),
+\]</span> 这里用到两个命题的 join 等价于析取。偏映射分类器一侧的纤维为
+<span class="math display">\[
+(P_i)^{[i]^\circ_\Sigma}
+  =(P_i)^{P_i}
+  \simeq\mathbf1,
+\]</span> 因为命题到自身的函数类型可缩。因此，比较映射为等价会迫使 <span
+class="math display">\[
+(i=0)\vee(i=1)
+\]</span> 对每个 <span class="math inline">\(i:I\)</span>
+成立；也就是说，每个区间元素都等于某个端点。</p>
+<p>这一步首先只给出边界映射 <span class="math display">\[
+\partial:\{0\}+\{1\}\longrightarrow I,
+\]</span> 其中 <span class="math inline">\(\partial\)</span>
+把两个单点分别送到 <span class="math inline">\(0\)</span> 与 <span
+class="math inline">\(1\)</span>。前一步对每个 <span
+class="math inline">\(i:I\)</span> 得到的 <span
+class="math inline">\((i=0)\vee(i=1)\)</span>，按命题逻辑的通常约定，只说明相应纤维仅仅可居；它还没有直接给出未截断纤维中的实际元素。为严格推出边界映射是等价，我们先写出其纤维：
+<span class="math display">\[
+\operatorname{fib}_{\partial}(i)
+  \simeq (0=i)\amalg(1=i).
+\]</span> 这里先说明 <span class="math inline">\(\vee\)</span>
+的含义：按通常的类型论命题逻辑约定，<span class="math inline">\(P\vee
+Q\)</span> 表示命题截断 <span class="math inline">\(\|P\amalg
+Q\|\)</span>，其中 <span class="math inline">\(\|-\|\)</span>
+是命题截断。因此，对每个 <span
+class="math inline">\(i:I\)</span>，前一步给出的结论首先是 <span
+class="math display">\[
+\left\|(0=i)\amalg(1=i)\right\|.
+\]</span>
+要从这个截断得到边界映射纤维中的实际元素，必须先证明未截断的余积本身是命题。因为
+<span class="math inline">\(I\)</span> 是集合，两个等式类型 <span
+class="math inline">\(0=i\)</span> 与 <span
+class="math inline">\(1=i\)</span> 都是命题；又因为 strict／consistent
+给出 <span
+class="math inline">\(0\ne1\)</span>，两个分支不可能同时有元素：若同时有
+<span class="math inline">\(0=i\)</span> 和 <span
+class="math inline">\(1=i\)</span>，便会推出 <span
+class="math inline">\(0=1\)</span>。所以 <span class="math display">\[
+\operatorname{isProp}\big((0=i)\amalg(1=i)\big).
+\]</span> 现在可以把命题截断消去到这个命题余积中，从 <span
+class="math inline">\(\|(0=i)\amalg(1=i)\|\)</span>
+得到实际的元素。因此，纤维 <span
+class="math inline">\(\operatorname{fib}_{\partial}(i)\)</span>
+不仅是命题，而且可居，故可缩。由“所有纤维可缩”判据，<span
+class="math inline">\(\partial\)</span>
+是等价。因此，在非退化的一致区间中，若所有小比较映射都为等价，区间对象本身就只能等价于端点构成的二点离散类型；因此，合成空间的区间方向退化为二点离散情形。若不假设
+strict，则不能把“每个元素等于某个端点”直接升级为二点集合的等价；特别是当
+<span class="math inline">\(0=1\)</span> 时，边界映射 <span
+class="math inline">\(\partial\)</span>
+将两个余积注入的像都送到同一元素，因而 <span
+class="math inline">\(\partial\)</span> 不是单射；此时不能将 <span
+class="math inline">\(I\)</span>
+认作二点类型。底层有界格也因此收缩为一个点。这个区分正是把 Pugh–Sterling
+的一致区间结论移入 Bakke 等人的一般格参数框架时必须保留的条件<span class="citation">[<a href="#ref-pughSterling2025">9</a>, <a href="#ref-synthetic2026">10</a>]</span>。</p>
+<p>2025 年 Pugh 与 Sterling 的论文研究了在 Phoa 原理等适当假设下，合成
+<span
+class="math inline">\(\infty\)</span>-范畴对偏映射分类器的封闭性，并构造反射子宇宙，使加强
+Segal 条件后 Sierpiński cone 可以在其中计算为偏映射分类器<span class="citation">[<a href="#ref-pughSterling2025">9</a>]</span>。</p>
+<p>2026 年的 <em>The Synthetic Sierpiński Cone</em>
+进一步刻画了最大的、使这一分类性质成立的反射子宇宙：它是对一族由区间参数化的嵌入作可达局部化得到的子宇宙，包含于
+Segal types；当区间非平凡时，这个包含是严格的。因此，并非所有 Segal
+types 都自动具有所需的 Sierpiński 完备性<span class="citation">[<a href="#ref-synthetic2026">10</a>]</span>。</p>
+<p>这项研究的重要信息是：<strong>Sierpiński cone
+与偏映射分类器具有深刻联系，但在合成、高阶、依赖的语境中，两者等价需要精确的完备性条件与区间假设。</strong></p>
+<h1 data-number="8" id="sec:heyting"><span
+class="header-section-number">8</span> Heyting 代数中的序论实例</h1>
+<p>Sierpiński cone 也出现在 Heyting 代数中。Andrew Pitts 在 2026 年 11
+月的预印本中使用了这种构造来简化自由 Heyting 代数的相关论证<span class="citation">[<a href="#ref-pitts2026">11</a>]</span>。</p>
+<p>先说明它与拓扑几何构造的方向关系。对于拓扑空间 <span
+class="math inline">\(X_{\bot}\)</span>，其开集格与“在原开集格上添加一个新最大元”所得的完备格同构。这里的
+<span class="math inline">\(+\)</span>
+首先表示底层集合的余积；我们在这个余积上另行指定序结构： <span
+class="math display">\[
+\mathcal O(X_{\bot})\cong \mathcal O(X)+1,
+  \qquad
+  \mathrm{inl}(U)\leq\mathrm{inl}(V)\Longleftrightarrow U\subseteq V
+  \quad(U,V\in\mathcal O(X)),
+\]</span> <span class="math display">\[
+\mathrm{inl}(U)\leq\mathrm{inr}(*),
+  \qquad
+  \mathrm{inr}(*)\leq\mathrm{inr}(*)
+  \quad(U\in\mathcal O(X)).
+\]</span> 除上述关系外没有其他序关系；特别地，对任意 <span
+class="math inline">\(U\in\mathcal O(X)\)</span>，不存在 <span
+class="math inline">\(\mathrm{inr}(*)\leq\mathrm{inl}(U)\)</span>。在上述序结构中，<span
+class="math inline">\(\mathrm{inr}(*)\)</span> 是新加入的最大元。同构由
+<span
+class="math inline">\(\mathrm{inl}(U)\mapsto\iota[U]\)</span>（<span
+class="math inline">\(\iota:X\hookrightarrow X_{\bot}\)</span>
+是开嵌入，<span class="math inline">\(\iota[U]\)</span> 表示 <span
+class="math inline">\(U\)</span> 在 <span
+class="math inline">\(X_{\bot}\)</span> 中的像）与 <span
+class="math inline">\(\mathrm{inr}(*)\mapsto X_{\bot}\)</span>
+给出。<span class="math inline">\(X_{\bot}\)</span> 的真开集恰好是不含
+<span class="math inline">\(\bot_X\)</span> 的开集，即恰好是这些 <span
+class="math inline">\(\iota[U]\)</span>；新加入的开集 <span
+class="math inline">\(X_{\bot}\)</span> 严格大于原来最大的开集 <span
+class="math inline">\(\iota[X]\)</span>。因此，这不只是底层集合的双射，而是完备格同构。完备格同构保持任意并与任意交，特别保持任意并和有限交；由于
+<span class="math inline">\(\mathcal O(X_{\bot})\)</span> 是
+frame，这个同构及其逆映射都是 frame 同态，故它也是 frame
+同构。拓扑空间一侧加入的是特化预序中的新最小点 <span
+class="math inline">\(\bot_X\)</span>，而开集格一侧对应的是加入一个新最大元。这是点与开集之间的反变序关系所造成的方向反转，并非两个定义相互矛盾。</p>
+<p>设 <span class="math inline">\(H\)</span> 是 Heyting
+代数。作为偏序，定义 <span
+class="math inline">\(\operatorname{scn}(H)\)</span> 为在 <span
+class="math inline">\(H\)</span> 上添加一个新的最大元素 <span
+class="math inline">\(\top_{*}\)</span>。用 <span
+class="math display">\[
+h^{-}\quad(h\in H)
+\]</span> 表示 <span class="math inline">\(h\)</span>
+在新偏序中的像（副本）。特别地，原 Heyting 代数的最大元 <span
+class="math inline">\(\top_H\)</span> 被映为非最大元 <span
+class="math inline">\(\top_H^{-}\)</span>，并且 <span
+class="math display">\[
+\bot_H^{-}\text{ 仍是新代数的最小元},
+  \qquad \top_H^{-}&lt;\top_{*}.
+\]</span></p>
+<p>Pitts 证明这个偏序具有 Heyting
+代数结构。对两个来自原代数的元素，其蕴涵运算为 <span
+class="math display">\[
+\boxed{
+  h^{-}\Rightarrow k^{-}=
+  \begin{cases}
+    \top_{*},&amp;h\leq k,\\[1mm]
+    (h\Rightarrow_H k)^{-},&amp;h\nleq k.
+  \end{cases}
+  }
+\]</span> 还需补上涉及新最大元的情形：对任意 <span
+class="math inline">\(h,k\in H\)</span>， <span class="math display">\[
+h^{-}\Rightarrow\top_{*}=\top_{*},
+  \qquad
+  \top_{*}\Rightarrow k^{-}=k^{-},
+  \qquad
+  \top_{*}\Rightarrow\top_{*}=\top_{*}.
+\]</span> 这些公式与原偏序及 Heyting
+蕴涵的伴随刻画相容，因而完整描述了新最大元参与时的剩余运算。</p>
+<p>还可以用两个规范映射描述 <span class="math inline">\(H\)</span> 与
+<span class="math inline">\(\operatorname{scn}(H)\)</span> 的关系。定义
+<span class="math display">\[
+p:\operatorname{scn}(H)\longrightarrow H,
+  \qquad
+  p(\top_*)=\top_H,\quad p(h^-)=h,
+\]</span> 以及 <span class="math display">\[
+d:H\longrightarrow\operatorname{scn}(H),
+  \qquad
+  d(\top_H)=\top_*,\quad d(h)=h^-\quad(h&lt;\top_H).
+\]</span> 于是 <span class="math inline">\(p\circ
+d=\operatorname{id}_H\)</span>。Pitts 证明 <span
+class="math inline">\(p\)</span> 是 Heyting 代数同态；<span
+class="math inline">\(d\)</span> 总是保持有限交与 Heyting
+蕴涵，但一般不必保持有限并。若旧顶元 <span
+class="math inline">\(\top_H\)</span> 在 <span
+class="math inline">\(H\)</span> 中是 coprime 的，即对每个有限子集 <span
+class="math inline">\(S\subseteq H\)</span>， <span
+class="math display">\[
+\top_H\leq\bigvee S
+  \quad\Longrightarrow\quad
+  \exists s\in S\; (\top_H\leq s),
+\]</span> 则 <span class="math inline">\(d\)</span>
+也保持有限并，因而本身也是 Heyting 代数同态。这里的 coprime
+条件并非自动成立；它正是把 <span class="math inline">\(d\)</span>
+提升为同态所需的额外条件。另一方面，新顶元 <span
+class="math inline">\(\top_*\)</span> 总是 <span
+class="math inline">\(\operatorname{scn}(H)\)</span> 中的 coprime
+元素：所有严格小于 <span class="math inline">\(\top_*\)</span>
+的元素都不超过 <span
+class="math inline">\(\top_H^-\)</span>，有限个这样的元素的并仍不可能等于
+<span class="math inline">\(\top_*\)</span><span class="citation">[<a href="#ref-pitts2026">11</a>]</span>。</p>
+<p>这里用小写 <span class="math inline">\(\operatorname{scn}(H)\)</span>
+表示 Heyting 代数的序论构造；前文的大写 <span
+class="math inline">\(\operatorname{Scn}(\mathcal C)\)</span>
+则专指范畴论中的 Freyd cover，二者记号相似但输入类别不同。</p>
+<p>这个例子说明，Sierpiński cone
+的思想不只存在于拓扑空间或语法范畴中，也能在序代数中表现为“保留原结构，再添一个新的普遍最大点”。Pitts
+将它用于自由 Heyting 代数中关于 coprime
+元素与有限并分解的论证。这里的序论构造是一个具体应用，不应与范畴论定义
+<span class="math inline">\(\mathbf{Set}\downarrow\Gamma_{\mathcal
+C}\)</span> 直接等同。</p>
+<h1 data-number="9" id="sec:history"><span
+class="header-section-number">9</span> 历史脉络：Artin、Freyd 与术语
+scone</h1>
+<p>“最早是谁提出 Sierpiński
+cone？”需要拆成两个历史问题：一般的范畴粘合构造从哪里来，以及 Freyd
+cover 这一特殊构造如何进入逻辑。</p>
+<h2 data-number="9.1" id="sec:artin-history"><span
+class="header-section-number">9.1</span> 一般范畴粘合：Artin 的角色</h2>
+<p>给定函子 <span class="math inline">\(F:\mathcal A\to\mathcal
+B\)</span>，可以构造逗号范畴 <span class="math inline">\(\mathcal
+B\downarrow F\)</span>，其对象形如 <span
+class="math inline">\((b,a,u:b\to F(a))\)</span>，其中 <span
+class="math inline">\(b\in\mathcal B\)</span>、<span
+class="math inline">\(a\in\mathcal
+A\)</span>。这种一般形式的粘合构造出现在 SGA 4 的 Exposé IV，尤其是第
+9.5.1 节；该节明确给出了对象、态射和交换方块的定义<span class="citation">[<a href="#ref-sga4">1</a>]</span>。后来的文献通常称这类构造为 Artin gluing，或
+Artin–Wraith gluing。</p>
+<p>SGA 4 的这一一般逗号范畴形式后来被 Gavin Wraith 在 1974 年的论文
+<em>Artin Glueing</em> <span class="citation">[<a href="#ref-wraith">2</a>]</span>
+中系统发展并以此名称传播。因此，历史上应区分：SGA 4 给出了 topos
+粘合定理及其逗号范畴模型；Wraith 1974 年的论文是“Artin
+glueing”名称与一般框架的重要文献；Freyd cover
+则是沿全局截面函子的特殊化。不能把这三者简化成同一个“发明时刻”。</p>
+<h2 data-number="9.2" id="逻辑中的特殊构造freyd-的角色"><span
+class="header-section-number">9.2</span> 逻辑中的特殊构造：Freyd
+的角色</h2>
+<p>将一般粘合函子特殊化为全局截面函子 <span class="math display">\[
+F=\Gamma_{\mathcal C}=\mathcal C(1_{\mathcal C},-)
+\]</span> 便得到 <span class="math display">\[
+\mathbf{Set}\downarrow\Gamma_{\mathcal C}.
+\]</span> 这就是逻辑和类型论文献中通常所说的 Freyd cover 或 Sierpiński
+cone（亦称 <em>scone</em>）。</p>
+<p>Angiuli 2022 年的讲义明确把简单类型规范性证明称为 Freyd 式
+gluing，并在参考文献中列出 Freyd 1978 年的一份未出版笔记：</p>
+<blockquote>
+<p>Peter Freyd, “On proving that 1 is an indecomposable projective in
+various free categories”, unpublished note, 1978.</p>
+</blockquote>
+<p>这为 Freyd 在 20 世纪 70
+年代末发展该逻辑方法提供了可核查的文献线索；但该笔记尚未正式出版，本文是通过
+Angiuli
+的讲义追踪这一文献线索，而不把它当作可直接检索的公开原始论文<span class="citation">[<a href="#ref-angiuli">4</a>]</span>。</p>
+<p>Freyd 的相关逻辑观察随后进入正式发表文献。Lambek 与 Scott 的
+<em>Intuitionist Type Theory and the Free Topos</em>（1980）是 Freyd
+关于自由 topos 及直觉主义逻辑相关性质的早期正式文献；nLab 将其列为 Freyd
+相关证明首次见于印刷的出处之一<span class="citation">[<a href="#ref-lambekScott1980">5</a>, <a href="#ref-nlab">8</a>]</span>。因此，历史叙述应把 Freyd
+的未刊笔记、Lambek–Scott 的正式发表以及后来的专门研究区分开来。</p>
+<p>Moerdijk 的 <em>On the Freyd Cover of a Topos</em>（1983）直接研究
+Freyd cover 与析取性质。引言说明：作者通过考察 Freyd cover
+的逻辑性质，对一类具有析取性质（DP）的高阶理论给出句法描述；这只是一个充分的句法类，并非全部
+DP 理论的刻画，作者明确指出它覆盖不了许多已知具有 DP
+的算术与分析的高阶对应理论。§1 先回顾直觉主义命题逻辑中证明析取性质的
+Kripke 模型方法：分别取两个反例模型，再添加一个共同的新底节点（Smoryński
+operator）；随后把这一构造改写为两个空间的拓扑和再添一个只有整个空间才是其邻域的闭点，并说明相应的层范畴正是沿全局截面函子作
+Artin 粘合所得的逗号范畴。 §2 开始时只假设两个 topos <span
+class="math inline">\(\mathcal C,\mathcal F\)</span>
+之间有一个左正合函子 <span class="math inline">\(d:\mathcal C\to\mathcal
+F\)</span>，并据此构造逗号范畴 <span class="math inline">\((\mathcal
+F\downarrow d)\)</span> 及其几何态射；遗忘函子 <span
+class="math inline">\(U\)</span> 是逻辑函子，余自由 coalgebra 函子 <span
+class="math inline">\(G\)</span> 保持指数对象，且 <span
+class="math inline">\(U\circ G=\operatorname{id}_{\mathcal
+C}\)</span>。这里要区分左正合性与保持始对象：原文 Lemma 2.3 指出，<span
+class="math inline">\(\Phi\)</span> 保持最小子对象（假子对象）还需要
+<span class="math inline">\(d\)</span> 保持始对象；Lemma 2.5
+的否定保持性也使用这一条件。 原文定理 2.9 则明确假设 <span
+class="math inline">\(d\)</span>
+左正合且保持始对象。定理中的句法条件是：理论 <span
+class="math inline">\(T\)</span> 有一组公理形如 <span
+class="math inline">\(\forall\vec{x}(\varphi(\vec{x})\to\psi(\vec{x}))\)</span>，其中
+<span class="math inline">\(\varphi,\psi\)</span>
+的原子部分都是“简单原子”；简单原子包括 <span
+class="math inline">\(\top,\bot\)</span>、项之间的等式 <span
+class="math inline">\(\sigma_1=\sigma_2\)</span>，以及 <span
+class="math inline">\(R(\sigma_1,\ldots,\sigma_n)\)</span>，其中 <span
+class="math inline">\(R\)</span> 是不含自由变量的关系项。这里 sort
+由三类构造规则生成：基 sort（ground sort）；若 <span
+class="math inline">\(s_1,\ldots,s_n\)</span> 是 sort，则关系 sort 为
+<span class="math inline">\([s_1,\ldots,s_n]\)</span>；若 <span
+class="math inline">\(s_1,\ldots,s_n,t\)</span> 是 sort，则函数 sort 为
+<span class="math inline">\([s_1,\ldots,s_n\to
+t]\)</span>。为精确定义“非关系 sort”，令 <span
+class="math inline">\(\mathsf{NR}\)</span> 是满足下列条件的最小 sort
+类： <span class="math display">\[
+\begin{aligned}
+  &amp;\text{每个基 sort 都属于 }\mathsf{NR};\\
+  &amp;s_1,\ldots,s_n,t\in\mathsf{NR}
+    \Longrightarrow [s_1,\ldots,s_n\to t]\in\mathsf{NR}.
+\end{aligned}
+\]</span> 这里不加入关系 sort 的生成规则 <span
+class="math inline">\([s_1,\ldots,s_n]\)</span>。因此，函数 sort
+只有在其每个输入 sort 和输出 sort 都属于 <span
+class="math inline">\(\mathsf{NR}\)</span> 时，才属于 <span
+class="math inline">\(\mathsf{NR}\)</span>。若等号两侧的项都具有 <span
+class="math inline">\(\mathsf{NR}\)</span> 中的
+sort，则该等号是基本等号；否则是非基本等号。相关符号必须满足下列极性限制：
+<span class="math display">\[
+\begin{array}{ll}
+  \exists,\ \forall,\ \text{非基本等号}
+       &amp; \varphi\text{ 中只正出现，}\quad \psi\text{
+中只负出现};\\[1mm]
+  \to
+       &amp; \varphi\text{ 中只负出现，}\quad \psi\text{ 中只正出现}.
+\end{array}
+\]</span> 满足这些条件时，定理 2.9 断言：若相应的 topos 解释构成 <span
+class="math inline">\(T\)</span> 的模型，且 <span
+class="math inline">\(d:\mathcal C\to\mathcal F\)</span>
+左正合并保持始对象，则诱导的粘合模型仍满足 <span
+class="math inline">\(T\)</span>；由此推出 <span
+class="math inline">\(T\)</span> 具有析取性质。这里“保持始对象”是定理
+2.9 的明确附加假设，不能提前并入 §2 开头对 <span
+class="math inline">\(d\)</span> 的一般设定<span class="citation">[<a href="#ref-moerdijk1983">6</a>]</span>。</p>
+<p>Paul Taylor 在 2010 年的一则 MathOverflow
+回答中指出：一般的范畴粘合可追溯到 SGA 4 并与 Artin
+有关，而逻辑中的应用归于 Peter Freyd；他还回忆说，Freyd 创造了
+<em>scone</em> 这个词，把它作为 <em>Sierpiński cone</em> 的变形缩写<span class="citation">[<a href="#ref-taylorMO">3</a>]</span>。这是对术语来源很有价值的回忆性资料，但它不是一篇关于命名史的原始研究论文。</p>
+<h2 data-number="9.3" id="历史结论应如何表述"><span
+class="header-section-number">9.3</span> 历史结论应如何表述</h2>
+<p>比较稳妥的历史表述是：</p>
+<ul>
+<li><p><strong>一般 Artin 型粘合</strong>：至少在 SGA 4 Exposé IV §9.5.1
+中已有明确的范畴构造，并与 Artin 的 topos 粘合工作相联系。</p></li>
+<li><p><strong>Freyd cover／逻辑 Scone</strong>：是 Peter Freyd
+将这类粘合思想用于逻辑和自由范畴性质证明的重要发展；可追踪到 1978
+年未出版笔记及其后续工作。</p></li>
+<li><p><strong>scone 这一名称</strong>：通常归于
+Freyd；目前可直接查到的命名来源说明主要是 Paul Taylor
+的回忆性陈述。</p></li>
+</ul>
+<p>因此，不宜简单回答“Freyd 发明了所有 Sierpiński cone”或“Artin 在 SGA 4
+中已经提出了现代类型论的
+Scone”。这两种说法都抹平了不同层次之间的区别。</p>
+<h1 data-number="10" id="sec:recent"><span
+class="header-section-number">10</span> 截至 2026 年 12 月 28
+日的研究进展</h1>
+<p>以下列出与本主题直接相关、且可查到的代表性新工作。这里的“最新”指截至本文资料核查日期（2026
+年 12 月 28
+日）可检索到的预印本和形式化资料，不代表它们都已正式同行评审发表。</p>
+<h2 data-number="10.1" id="偏映射分类器何时是-sierpiński-cone"><span
+class="header-section-number">10.1</span> 2025：偏映射分类器何时是
+Sierpiński cone？</h2>
+<p>Leoni Pugh 与 Jonathan Sterling 的论文 <em>When is the partial map
+classifier a Sierpiński cone?</em> 最初以 arXiv:2504.06789 于 2025 年 4
+月 9 日提交，2025 年 5 月 6 日有 v2 修订；后正式发表于 <em>2025 40th
+Annual ACM/IEEE Symposium on Logic in Computer Science (LICS)</em>，页
+718–731，DOI: 10.1109/LICS65433.2025.00060<span class="citation">[<a href="#ref-pughSterling2025">9</a>]</span>。</p>
+<p>其核心方向包括：在 Phoa 原理等假设下，证明合成 <span
+class="math inline">\(\infty\)</span>-范畴对偏映射分类器封闭；并找出一个反射子宇宙，在其中通过加强
+Segal 条件，能够把 Sierpiński cone
+计算为偏映射分类器。它强调的不是“二者总是相等”，而是要确定等价成立的精确条件。</p>
+<h2 data-number="10.2" id="年-5-月the-synthetic-sierpiński-cone"><span
+class="header-section-number">10.2</span> 2026 年 5 月：The Synthetic
+Sierpiński Cone</h2>
+<p>Fredrik Bakke、Jonathan Sterling、Mark Damuni Williams 与 Lingyuan Ye
+的预印本 <em>The Synthetic Sierpiński Cone</em>（arXiv:2605.00773，2026
+年 5 月 1 日提交）把合成拓扑、Domain
+Theory、同伦类型论和合成高阶范畴论放进同一框架<span class="citation">[<a href="#ref-synthetic2026">10</a>]</span>。</p>
+<p>文章强调两种看待偏性的方式：</p>
+<ul>
+<li><p>几何方式：通过粘合构造 Sierpiński cone；</p></li>
+<li><p>逻辑方式：通过开偏映射分类器记录定义域和取值。</p></li>
+</ul>
+<p>作者比较两种构造的自然比较映射，并研究在哪个反射子宇宙中它成为等价。其重要结论是：最大的适当局部化子宇宙包含于
+Segal types，但在区间非平凡时并不等于全部 Segal
+types；同时，文章把类似思想推广到 mapping cylinders（映射柱）。</p>
+<h2 data-number="10.3"
+id="年-11-月heyting-代数中的-sierpiński-cone"><span
+class="header-section-number">10.3</span> 2026 年 11 月：Heyting
+代数中的 Sierpiński cone</h2>
+<p>Andrew M. Pitts 的预印本 <em>A Note on the Topos-Inadmissibility of
+Free Heyting Algebras</em> 的 arXiv v1 于 2026 年 11 月 20 日提交<span class="citation">[<a href="#ref-pitts2026">11</a>]</span>。该文为研究自由 Heyting
+代数是否能作为某个 topos 的全局真值代数，使用了在 Heyting
+代数中添加新最大元的 Sierpiński cone 构造。</p>
+<p>Pitts 还明确记载，他在 1980 年 10 月 Peter Freyd 访问剑桥期间的一场
+Heyting 代数讲座中，接触到有关问题和构造。这为 Freyd 在 1980 年前后使用
+Sierpiński cone 的历史提供了另一条一手回忆记录。</p>
+<h1 data-number="11" id="sec:summary"><span
+class="header-section-number">11</span>
+总结：记住哪几个定义与区别？</h1>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">层次</th>
+<th style="text-align: left;">核心定义</th>
+<th style="text-align: left;">主要用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">拓扑空间</td>
+<td style="text-align: left;"><span
+class="math inline">\(X_{\bot}=(\mathbb S\times
+X)\amalg_X1_{\mathbf{Top}}\)</span></td>
+<td
+style="text-align: left;">添加普遍闭点；分类定义域为开集的偏连续映射。</td>
+</tr>
+<tr>
+<td style="text-align: left;">范畴论</td>
+<td style="text-align: left;"><span
+class="math inline">\(\operatorname{Scn}(\mathcal
+C)=\mathbf{Set}\downarrow\mathcal C(1_{\mathcal C},-)\)</span></td>
+<td
+style="text-align: left;">把抽象对象与其全局元素的集合粘合；用于逻辑关系、规范性和存在／析取性质。</td>
+</tr>
+<tr>
+<td style="text-align: left;">合成类型论</td>
+<td style="text-align: left;"><span
+class="math inline">\(X_{\bot}=\sum_{i:I}[i]^{\bullet}_\Sigma*X\)</span></td>
+<td
+style="text-align: left;">在抽象区间和闭模态中实现几何锥；研究偏映射分类与高阶完备性。</td>
+</tr>
+<tr>
+<td style="text-align: left;">Heyting 代数</td>
+<td style="text-align: left;">在 <span class="math inline">\(H\)</span>
+上添加一个新最大元</td>
+<td style="text-align: left;">形成新的 Heyting 代数，用于自由 Heyting
+代数等问题。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>表中列出三种主要构造及其相关的序代数实例。这里是四个应用场景，而不是声称存在四个彼此独立、同层次的定义。</p>
+<p>最重要的范畴论公式是 <span class="math display">\[
+\boxed{
+  \operatorname{Scn}(\mathcal C)
+  =\mathbf{Set}\downarrow\Gamma_{\mathcal C},
+  \qquad
+  \Gamma_{\mathcal C}=\mathcal C(1_{\mathcal C},-).
+  }
+\]</span>
+它表达的核心思想是：把抽象范畴中的对象与其全局元素集合放在同一个范畴里，并要求语法态射与这些元素的解释相容。</p>
+<p>而拓扑学与合成类型论中的几何 Sierpiński
+cone，则通过添加一个普遍闭点来表达“未定义”以及开偏映射。三种主要构造相互启发；Heyting
+代数中的新最大元则是拓扑开集格方向反转后的代数表现。理解这些联系时，仍必须在定义和所需假设上保持区分。</p>
+<h1 class="unnumbered" id="阅读建议">阅读建议</h1>
+<p>如果主要目的是理解范畴论 <em>scone</em>
+及其类型论用途，推荐按以下次序阅读：</p>
+<ol>
+<li><p>先读 1Lab 的 <em>Sierpiński cones</em>
+页面，熟悉对象、态射和纤维化描述<span class="citation">[<a href="#ref-oneLab">7</a>]</span>；</p></li>
+<li><p>再读 Angiuli 的 <em>Canonicity for simple types via
+gluing</em>，看 Freyd cover 如何真正用于规范性证明<span class="citation">[<a href="#ref-angiuli">4</a>]</span>；</p></li>
+<li><p>接着读 SGA 4 Exposé IV §9.5，理解更一般的 Artin 型粘合框架<span class="citation">[<a href="#ref-sga4">1</a>]</span>；</p></li>
+<li><p>最后读 2025 与 2026 年的两篇合成研究，理解偏映射分类器、Phoa
+原理、Segal 完备性和反射子宇宙之间的关系<span class="citation">[<a href="#ref-pughSterling2025">9</a>, <a href="#ref-synthetic2026">10</a>]</span>。</p></li>
+</ol>
+<h1 class="unnumbered" id="参考文献">参考文献</h1>
+<ol class="bibliography">
+<li id="ref-sga4"><p> M. Artin, A.
+Grothendieck, J.-L. Verdier (dir.). <em>Théorie des topos et cohomologie
+étale des schémas (SGA 4)</em>, Exposé IV, §9.5, “Le théorème de
+recollement”. Lecture Notes in Mathematics, vols. 269 (1972), 270
+(1972), 305 (1973), Springer. Exposé IV 属于 vol. 269。 在线文本：<a href="https://grothendiecksga.com/read/sga4/en/IV-9.html" target="_blank" rel="noopener"
+class="uri">https://grothendiecksga.com/read/sga4/en/IV-9.html</a>。</p></li>
+<li id="ref-wraith"><p> G. C.
+Wraith. “Artin Glueing.” <em>Journal of Pure and Applied Algebra</em>,
+4(3):345–348, 1974. DOI: <a href="https://doi.org/10.1016/0022-4049(74)90014-0" target="_blank" rel="noopener"
+class="uri">https://doi.org/10.1016/0022-4049(74)90014-0</a>。</p></li>
+<li id="ref-taylorMO"><p> P.
+Taylor. “What do you use categorical glueing/sconing/Freyd covers for?”
+MathOverflow 回答，2010 年 5 月。 <a href="https://mathoverflow.net/questions/24717/what-do-you-use-categorical-glueing-sconing-freyd-covers-for" target="_blank" rel="noopener"
+class="uri">https://mathoverflow.net/questions/24717/what-do-you-use-categorical-glueing-sconing-freyd-covers-for</a>。</p></li>
+<li id="ref-angiuli"><p> C.
+Angiuli. <em>Canonicity for simple types via gluing</em>. Expository
+note, 14 March 2022. <a href="https://carloangiuli.com/papers/canonicity-by-gluing.pdf" target="_blank" rel="noopener"
+class="uri">https://carloangiuli.com/papers/canonicity-by-gluing.pdf</a>。</p></li>
+<li id="ref-lambekScott1980"><p> J. Lambek and P. J. Scott.
+“Intuitionist Type Theory and the Free Topos.” <em>Journal of Pure and
+Applied Algebra</em>, 19:215–257, 1980. DOI: <a href="https://doi.org/10.1016/0022-4049(80)90102-4" target="_blank" rel="noopener"
+class="uri">https://doi.org/10.1016/0022-4049(80)90102-4</a>。</p></li>
+<li id="ref-moerdijk1983"><p>
+I. Moerdijk. “On the Freyd Cover of a Topos.” <em>Notre Dame Journal of
+Formal Logic</em>, 24(4):517–526, October 1983. DOI: <a href="https://doi.org/10.1305/ndjfl/1093870454" target="_blank" rel="noopener"
+class="uri">https://doi.org/10.1305/ndjfl/1093870454</a>。</p></li>
+<li id="ref-oneLab"><p> A. Liao, N.
+Favier, R. Mullanix. “Sierpinski cones.” 1Lab, formalized category
+theory notes. <a href="https://1lab.dev/Cat.Displayed.Instances.Scone.html" target="_blank" rel="noopener"
+class="uri">https://1lab.dev/Cat.Displayed.Instances.Scone.html</a>。</p></li>
+<li id="ref-nlab"><p> nLab. “Freyd
+cover.” <a href="https://ncatlab.org/nlab/show/Freyd+cover" target="_blank" rel="noopener"
+class="uri">https://ncatlab.org/nlab/show/Freyd+cover</a>。</p></li>
+<li id="ref-pughSterling2025"><p> L. Pugh and J. Sterling.
+<em>When is the partial map classifier a Sierpiński cone?</em>
+<em>Proceedings of the 40th Annual ACM/IEEE Symposium on Logic in
+Computer Science (LICS 2025)</em>, pp. 718–731, IEEE, 2025. DOI: <a href="https://doi.org/10.1109/LICS65433.2025.00060" target="_blank" rel="noopener"
+class="uri">https://doi.org/10.1109/LICS65433.2025.00060</a>；预印本：<a href="https://arxiv.org/abs/2504.06789" target="_blank" rel="noopener"
+class="uri">https://arxiv.org/abs/2504.06789</a>。</p></li>
+<li id="ref-synthetic2026"><p> F. Bakke, J. Sterling, M. D.
+Williams, and L. Ye. <em>The Synthetic Sierpiński Cone</em>.
+arXiv:2605.00773, 1 May 2026. <a href="https://arxiv.org/abs/2605.00773" target="_blank" rel="noopener"
+class="uri">https://arxiv.org/abs/2605.00773</a>。</p></li>
+<li id="ref-pitts2026"><p> A. M.
+Pitts. <em>A Note on the Topos-Inadmissibility of Free Heyting
+Algebras</em>. arXiv:2611.28247, 20 November 2026. <a href="https://arxiv.org/abs/2611.28247" target="_blank" rel="noopener"
+class="uri">https://arxiv.org/abs/2611.28247</a>。</p></li>
+</ol>
+
+</body>
+</html>
