@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>参数性（Parametricity）：从多态性、逻辑关系到 Scone、依赖类型论与 Narya 的高维参数性 | AI Driven</title>
 <style>body{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif;max-width:44em;margin:3em auto;padding:0 1.2em;line-height:1.8;color:#222}h1{font-size:1.55em;line-height:1.4;color:rgb(25,68,122);margin-top:1.8em}h1.title{font-size:1.8em;margin-top:0}h2{font-size:1.25em;margin-top:1.6em;border-bottom:1px solid #ddd;padding-bottom:.2em}h3{margin-top:1.3em}a{color:rgb(25,68,122);word-break:break-all}table{border-collapse:collapse;margin:1em 0;font-size:.92em;display:block;overflow-x:auto}th,td{border:1px solid #bbb;padding:5px 8px;text-align:left;vertical-align:top}th{background:#f2f2f2}caption{caption-side:top;text-align:left;font-size:.92em;color:#444;margin-bottom:.4em}nav{margin-bottom:2em}pre{background:#f7fafc;border:1px solid #ddd;padding:.8em;overflow-x:auto;line-height:1.5}code{font-family:"Noto Sans Mono CJK SC",monospace}blockquote{border-left:3px solid rgb(25,68,122);margin:1em 0;padding:.2em 1em;color:#444}figure{margin:1.5em 0;text-align:center}figure.diagram{overflow-x:auto}.subtitle{color:#444}.author{margin-bottom:2em}.toc{border:1px solid #ddd;background:#f7fafc;padding:.5em 1.2em 1em}.toc ul{list-style:none;padding-left:0}.toc-l2{padding-left:1.6em;font-size:.95em}.toc-title{border:none;margin-top:.6em}.bibliography li{margin:.5em 0}.footnotes{font-size:.92em}</style>
-<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{Type:'\\mathsf{Type}',Prop:'\\mathsf{Prop}',Set:'\\mathbf{Set}',Bool:'\\mathsf{Bool}',Nat:'\\mathbb{N}',Id:'\\operatorname{Id}',Br:'\\operatorname{Br}',Gel:'\\operatorname{Gel}',Rel:'\\mathsf{Rel}',Syn:'\\operatorname{Syn}',Scone:'\\operatorname{Scone}',Graph:'\\operatorname{Graph}',ListT:'\\operatorname{List}',Hom:'\\operatorname{Hom}',id:'\\operatorname{id}',FV:'\\operatorname{FV}',op:'\\mathrm{op}',defeq:'\\mathrel{\\vcentcolon\\equiv}',sem:['[\\!\\left[#1\\right]\\!]',1],ctx:'\\Gamma',powerset:'\\mathcal{P}',xto:['\\xrightarrow{#1}',1]}}};</script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{Type:'\\mathsf{Type}',Prop:'\\mathsf{Prop}',Set:'\\mathbf{Set}',Bool:'\\mathsf{Bool}',Nat:'\\mathbb{N}',Id:'\\operatorname{Id}',Br:'\\operatorname{Br}',Gel:'\\operatorname{Gel}',Rel:'\\mathsf{Rel}',Syn:'\\operatorname{Syn}',Scone:'\\operatorname{Scone}',Graph:'\\operatorname{Graph}',ListT:'\\operatorname{List}',Hom:'\\operatorname{Hom}',id:'\\operatorname{id}',FV:'\\operatorname{FV}',op:'\\mathrm{op}',defeq:'\\mathrel{:\\equiv}',sem:['[\\!\\left[#1\\right]\\!]',1],ctx:'\\Gamma',powerset:'\\mathcal{P}',xto:['\\xrightarrow{#1}',1]}}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
 <body>
@@ -1117,7 +1117,7 @@ f:(X:\mathsf{Type})\to X\to X.
 <p>任取 <span class="math inline">\(A:\mathsf{Type}\)</span> 与 <span
 class="math inline">\(a:A\)</span>，定义一元谓词： <span
 class="math display">\[
-P(x)\mathrel{\vcentcolon\equiv}\operatorname{Id}_A(a,x).
+P(x)\mathrel{:\equiv}\operatorname{Id}_A(a,x).
 \]</span> 反身性给出： <span class="math display">\[
 \mathsf{refl}_a:P(a).
 \]</span> 通过 <span
