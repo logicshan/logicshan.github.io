@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>parametricity 导读(粗糙版) | AI Driven</title>
+<style>body{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif;max-width:44em;margin:3em auto;padding:0 1.2em;line-height:1.8;color:#222}h1{font-size:1.55em;line-height:1.4;color:rgb(25,68,122);margin-top:1.8em}h1.title{font-size:1.8em;margin-top:0}h2{font-size:1.25em;margin-top:1.6em;border-bottom:1px solid #ddd;padding-bottom:.2em}h3{margin-top:1.3em}a{color:rgb(25,68,122);word-break:break-all}nav{margin-bottom:2em}.author{margin-bottom:2em}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<nav><a href="/">AI Driven</a></nav>
+<h1 class="title">parametricity 导读(粗糙版)</h1>
+<p class="author">2026 年 12 月 29 日</p>
+
+<h2>问题一</h2>
+<p>parametricity 最早是不是一种关于某个 type theory 的性质。比如，最早 Reynolds 最早关于 parametricity 的结果，是对 system f 来说的，之后推广到 dependent type theoy , pure type system ... 之后被抽象出来，变成了一种显式的构造 (explicit construction). 如果这种说法不对，纠正，给出你的看法</p>
+
+<h3>问题一答案:</h3>
+<p>你的说法大方向是对的，但需要三处修正。更准确的说法是：</p>
+<p>parametricity 起初是关于多态程序 (polymorphic programs) 的均匀性 (uniformity) 直觉；Reynolds 把它做成 System F 的一个外部元定理 (external metatheorem)；后来它被推广到许多系统，尤其在依赖类型论 (dependent type theory) 中可以被表述为内部命题 (internal proposition)、并对每个具体可定义项 (definable term) 由外部翻译 (external translation) 给出证明；再后来，人们设计新的类型论，把这个元定理内化为理论内部的显式结构 (explicit structure)。这最后一步不只是“抽象出来”，而是改变了理论本身。</p>
+
+<h3>一、起源：先是均匀性直觉，Reynolds 做成关系式元定理</h3>
+<p>“parametric polymorphism”这个说法可追溯到 Strachey 1967 年对 parametric 与 ad hoc polymorphism 的区分：前者指同一个算法均匀地适用于所有类型，后者指对不同类型用不同实现。</p>
+<p>Reynolds 1974 年独立得到多态 lambda 演算 (polymorphic lambda calculus)（即 System F 的一面）；1983 年的 “Types, Abstraction and Parametric Polymorphism” 给出关键一步：用逻辑关系 (logical relations) 解释类型。每个类型不只解释为值的集合，还解释为值之间的关系 (relation)；多态量词 (polymorphic quantifier) 的解释要对所有关系量化。抽象定理 (abstraction theorem) 说：每个可定义项都保持其类型所对应的关系——通俗说，项与自身相关。</p>
+<p>由此得到 representation independence（表示无关性）和 Wadler 后来所说的 free theorems（免费定理）：例如 System F 中每个闭项 (closed term) \(\forall X.\ X \to X\) 在外延意义 (extensional sense) 下都是恒等函数 (identity function)。</p>
+<p>注意此时 parametricity 的地位：它是关于 System F 的元定理，是在理论外部用语义方法证明的性质；它不是 System F 内部的一个公理 (axiom)，也不是 System F 内部的一个构造。System F 本身甚至没有足够的表达力 (expressiveness) 把这条陈述 (statement) 一般地写在内部。</p>
+
+<h3>二、推广：不是一条 System F → 依赖类型 → PTS 的直线</h3>
+<p>逻辑关系方法后来被推广到许多方向：System F 的各种扩展、ML 式多态 (ML-style polymorphism)、高阶类型构造子 (higher-order type constructors)、Calculus of Constructions 与 pure type systems、依赖类型论等。但这不是单线推进，而是同一个方法在不同系统、不同元数 (arity)（unary、binary、n-ary）、不同关系概念（关系、span、reflexive graph 等）下的展开。</p>
+<p>依赖类型论带来的真正变化是表达力：因为有宇宙 (universe) 和依赖类型，parametricity 的陈述可以写进理论内部。例如对多态恒等函数 \(f : (A : U) \to A \to A\)，可以写出命题</p>
+\[ (A : U) \to (P : A \to U) \to (x : A) \to P\,x \to P\,(f\,A\,x), \]
+<p>它表达 \(f\,A\,x\) 与 \(x\) Leibniz 相等 (Leibniz equality)。Bernardy 等人约 2010–2012 年的 parametricity translation 表明：对每个具体给出的可定义项 \(f\)，这个命题都有证明——证明由对语法的外部翻译（对类型和项做归纳 (induction)）构造。</p>
+<p>但关键区别在这里：把 \(f\) 也量化进去的内部命题</p>
+\[ (f : (A : U) \to A \to A) \to (A : U) \to (P : A \to U) \to (x : A) \to P\,x \to P\,(f\,A\,x) \]
+<p>在普通依赖类型论中并不可证。也就是说，普通依赖类型论有外部 parametricity（每个具体可定义项都满足），但没有内部 parametricity（理论内部不能对任意的 \(f\) 一次性断言）。这正是“性质”与“显式构造”之间的分界线。</p>
+
+<h3>三、显式构造：把元定理内化，代价是改变理论</h3>
+<p>后来的 parametric type theories 做的事情，是修改类型论本身：加入新的类型形成子 (type former)、项形成子 (term former) 或规则 (rule)，使得 parametricity 的见证 (witness) 成为理论内部的项，并且对任意 \(f\) 都成立。Bernardy–Moulin 2012 年给出第一个内部 parametricity 的类型论（带高维 cube 的语法）；之后有 Bernardy–Coquand–Moulin 的 presheaf 模型版本（用 colors 处理嵌套）、Cavallo–Harper 的 bridge type theory（用 bridge interval，类比 cubical type theory 的 path）、Altenkirch 等人 2024 年不用 interval 的版本（用 span 而非关系），以及 Kolomatskaia–Shulman 的 displayed type theory、Narya 等模态化的版本。</p>
+<p>这一步为什么难、为什么必然出现几何结构 (geometric structure)？因为一旦 parametricity 的见证是理论内部的项，它自己也必须满足 parametricity，于是需要更高维的相干性 (higher-dimensional coherence)——cube、interval、bridge 这些结构就是这样被逼出来的。</p>
+<p>内化还有逻辑上的代价：无限制的内部 parametricity 与某些经典原则 (classical principles)（如完整的选择公理 (axiom of choice)、排中律 (law of excluded middle) 的某些形式）不相容，因为它断言宇宙上的函数必须均匀。所以后来的系统常用模态 (modality) 或上下文限制 (context restriction) 来隔离：只在受 guard 的上下文 (context) 里允许使用 parametricity，让经典数学在另一模式 (mode) 下继续成立。displayed type theory 就是这种“模态守卫的、部分的内部一元 parametricity”。</p>
+
+<h3>四、我的看法</h3>
+<p>所以你的叙事骨架——性质 → 推广 → 显式构造——是成立的，但我会这样修正它的含义：</p>
+<p>1. 最早的 parametricity 不是“某个 type theory 的性质”这么简单。它同时涉及三样东西：语法中可定义的项、选定的关系概念（几元、关系还是 span）、以及语义 (semantics)。它说的是“可定义项相对于这种关系概念是均匀的”。一个理论可以有外部 parametricity 而没有内部 parametricity；加入 typecase、某些公理等也会破坏它。所以说“某理论有 parametricity”时，必须指明是哪一种。</p>
+<p>2. 从 System F 到依赖类型论，关键进步不只是适用范围变大，而是陈述本身变得可内部表达，于是“外部成立但内部不可证”这个落差第一次变得可见。显式构造的全部动机，就是消除这个落差。</p>
+<p>3. 最后一步与其说是“抽象”，不如说是“内化” (internalization) 或“物化” (reification)：把元层面 (meta-level) 的定理变成对象层面 (object-level) 的结构。它不是免费的——理论的逻辑随之改变，与经典原则的关系也要重新安排。这也是为什么今天 parametricity 更像一个谱系 (spectrum)（外部/内部、元数、关系/span、上下文限制、模态守卫 (modal guarding)），而不是单一概念。</p>
+<p>一句话总结：Reynolds 证明了 System F 的可定义项是均匀的；依赖类型论让我们能把这句话写下来、却证不出来；parametric type theories 则改动理论本身，让这句话在内部成为构造。你的说法对在骨架，修正主要在：中间不是直线推广，最后一步是内化而非单纯抽象，且内化会反过来改变理论的逻辑。</p>
+
+<h2>问题二</h2>
+<p>是不是，在一个系统里，对什么是"关系"有一个明确的定义。然后，相对这个关系的定义，有一个 parametricity 的定理，保证，只要提供这个系统中的一个关系，就能应用 parametricity定理，得到相应的结果。使用不同的关系，我们就能证明不同的结果。</p>
+
+<h3>问题二答案:</h3>
+<p>是的。你的理解抓住了 parametricity 的核心机制。不过要补三点限定，否则会说得过强。</p>
+
+<h3>一、核心图式确实如此</h3>
+<p>在一个系统里，先规定什么叫“关系”，以及一个类型上的关系如何诱导复合类型 (compound type) 上的关系。然后 parametricity 定理（Reynolds 那里叫 abstraction theorem，依赖类型论里常叫 fundamental lemma）说：</p>
+<p>每个可定义的项都保持关系；<br>更准确地说，项与它自身相关。</p>
+<p>图式上是：给定上下文中的项 \(t\)，以及自由类型变量 (free type variable)／自由变量 (free variable) 处选定的关系，只要输入彼此相关，输出就彼此相关；其中输出处的关系不是另行任意指定的，而是按 \(t\) 的类型结构递归诱导出来的。</p>
+<p>所以应用 parametricity 时，工作分三步：</p>
+<p>1. 选一个关系；<br>2. 验证输入在这个关系下相关；<br>3. 把“输出相关”解码成你想要的结论。</p>
+<p>选关系这一步正是证明的创意所在。同一个均匀性定理，代入不同的关系，就得到不同的推论。这正是 free theorems 的来源。</p>
+<p>举两个例子。设 \(f : \forall X.\ X \to X\)。</p>
+<p>例一：任取集合 \(A\)、\(B\) 和关系 \(R \subseteq A \times B\)。定理说 \(x\,R\,y\) 蕴含 \(f_A\,x\,R\,f_B\,y\)。若取 \(R\) 为函数 \(g : A \to B\) 的图像 (graph)，即 \(x\,R\,y\) 当且仅当 \(y = g\,x\)，就得到 \(g\,(f_A\,x) = f_B\,(g\,x)\)，即自然性 (naturality)。</p>
+<p>例二：要证明 \(f_A\,a = a\)，取单点集 (singleton) \(B = \{*\}\)，并取 \(R = \{(a, *)\} \subseteq A \times B\)。因为 \(a\,R\,*\)，定理给出 \(f_A\,a\,R\,f_B\,*\)；但 \(R\) 中第一个分量只有 \(a\)，所以 \(f_A\,a = a\)。</p>
+<p>同一个 \(f\)、同一个定理，只因关系选得不同，一个给出自然性，一个给出“\(f\) 是恒等函数”。表示无关性也是同一套路：取两个抽象数据类型 (abstract data type) 实现之间的关系，要求它尊重所有操作，那么任何客户程序 (client program) 在两个实现上的输出都相关；若输出是可观察类型 (observable type)、那里的关系是相等，就得到两个实现的观察结果相同。换成一元版本（谓词 (predicate) 而非二元关系），选谓词为“强规范化” (strong normalization) 就通向规范化证明；选关系为“低权限观察者不可区分”，就通向 noninterference 一类结果。</p>
+
+<h3>二、不是任何关系都能自由选</h3>
+<p>第一，关系只在自由处自由选。类型变量处的关系可以任选（在 Reynolds 的 System F 里，任一集合论关系都可以），但复合类型处的关系由定义递归诱导：函数类型 (function type) 上，两个函数相关当且仅当它们把相关的输入送到相关的输出；乘积类型 (product type) 逐分量相关；∀ 类型则要求对一切关系都相关。若每个类型上的关系都独立任意指定，定理一般是假的。</p>
+<p>第二，固定类型上的关系受构造子 (constructor) 约束。例如 Bool 上的关系若想让定理可用，必须让 true 与 true 相关、false 与 false 相关。取全关系 (total relation)（一切都相关）是允许的，但结论平凡；取“不相等”关系则构造子不相关，定理的前提不成立，什么也得不到。更一般地，在依赖类型论的 parametricity translation 里，Bool、Nat 等归纳类型 (inductive type) 上的关系是按构造子确定的（identity extension：相等关系诱导出的还是相等），真正自由选的是宇宙中两个类型之间的关系，即类型族 (type family) \(R : A_0 \to A_1 \to \mathrm{Type}\)。</p>
+<p>第三，有些系统对关系有 admissibility 要求。带递归类型 (recursive type) 和一般递归 (general recursion) 时，关系常须在极限下封闭、包含底元素 (bottom element) 等，否则定理失效；加入 typecase、某些效应 (effect) 或公理也会破坏它。在内部 parametricity 系统里，“关系”本身被换成 span、bridge 类型或 displayed type，提供一个这样的对象还要附带相干性数据 (coherence data)（如自反性见证 (reflexivity witness)），并且常有上下文限制（如只在 crisp 上下文中使用）。但图式不变：提供合乎系统要求的关系，定理保证项保持它。</p>
+
+<h3>三、定理给的只是“保持关系”，解码要靠自己</h3>
+<p>Parametricity 本身只说输出相关。把它变成你想要的等式、不等式或观察等价 (observational equivalence)，需要你选的关系恰好能编码目标，并且解码那一步成立。有时一个关系不够，要同时用几个关系、或对几个项一起用定理、或再复合关系。所以说“提供一个关系就能得到结果”在图式上对，但选哪个关系、如何解码，仍是证明的主要内容。</p>
+<p>一句话总结：parametricity 定理是一个对所有（合乎要求的）关系量化的均匀性陈述；应用它就是实例化这个量词。关系的选择编码了证明想法，不同的关系给出不同的结论——你的说法是对的，限定只在于：关系只能在自由处任选、复合类型处由定义诱导、且须满足系统对关系的 admissibility 与构造子约束。</p>
+
+</body>
+</html>
