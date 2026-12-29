@@ -626,8 +626,9 @@ class="math inline">\(i : \mathsf{I}\)</span>
 \boxed{\text{设 } (x : @\mathsf{N}) \in \Gamma,\quad x\text{ fresh in }
 a \quad:\Longleftrightarrow\quad \Gamma \backslash x \vdash a : A,}
 \]</span> 消去规则示意为： <span class="math display">\[
-\frac{(x : @\mathsf{N}) \in \Gamma \qquad \Gamma \backslash x \vdash f :
-(y : @\mathsf{N}) \multimap A}{\Gamma \vdash f\,x : A[x/y]}.
+\frac{\begin{gathered}(x : @\mathsf{N}) \in \Gamma \\ \Gamma \backslash
+x \vdash f : (y : @\mathsf{N}) \multimap A\end{gathered}}{\Gamma \vdash
+f\,x : A[x/y]}.
 \]</span></p></li>
 <li><p><strong><span class="math inline">\(\mathsf{Gel}\)</span>
 将新鲜性内建为类型</strong>：当 <span class="math inline">\((x :
