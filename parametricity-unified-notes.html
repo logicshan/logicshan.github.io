@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parametricity：统一定义、元数、内部化与具体类型论 | AI Driven</title>
+<style>body{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif;max-width:44em;margin:3em auto;padding:0 1.2em;line-height:1.8;color:#222}h1{font-size:1.55em;line-height:1.4;color:rgb(25,68,122);margin-top:1.8em}h1.title{font-size:1.8em;margin-top:0}h2{font-size:1.25em;margin-top:1.6em;border-bottom:1px solid #ddd;padding-bottom:.2em}h3{margin-top:1.3em}a{color:rgb(25,68,122);word-break:break-all}table{border-collapse:collapse;margin:1em 0;font-size:.92em;display:block;overflow-x:auto}th,td{border:1px solid #bbb;padding:5px 8px;text-align:left;vertical-align:top}th{background:#f2f2f2}caption{caption-side:top;text-align:left;font-size:.92em;color:#444;margin-bottom:.4em}nav{margin-bottom:2em}pre{background:#f7fafc;border:1px solid #ddd;padding:.8em;overflow-x:auto;line-height:1.5}code{font-family:"Noto Sans Mono CJK SC",monospace}blockquote{border-left:3px solid rgb(25,68,122);margin:1em 0;padding:.2em 1em;color:#444}figure{margin:1.5em 0;text-align:center}figure.diagram{overflow-x:auto}.subtitle{color:#444}.author{margin-bottom:2em}.toc{border:1px solid #ddd;background:#f7fafc;padding:.5em 1.2em 1em}.toc ul{list-style:none;padding-left:0}.toc-l2{padding-left:1.6em;font-size:.95em}.toc-title{border:none;margin-top:.6em}.bibliography li{margin:.5em 0}.footnotes{font-size:.92em}.toc-l3{padding-left:3.2em;font-size:.92em}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<nav><a href="/">AI Driven</a></nav>
+<h1 class="title">Parametricity：统一定义、元数、内部化与具体类型论</h1>
+<p class="author">数学笔记<br>2026 年 12 月 29 日</p>
+<nav class="toc"><h2 class="toc-title">目录</h2><ul>
+<li class="toc-l1"><a href="#直觉导读-faq">直觉导读 FAQ</a></li>
+<li class="toc-l2"><a href="#问一参数性最早是某个类型论的性质后来才被抽成显式构造吗">问一：参数性最早是某个类型论的性质，后来才被抽成显式构造吗？</a></li>
+<li class="toc-l2"><a href="#问二是不是先定义好关系再用参数性定理代入不同关系就能证明不同结论">问二：是不是先定义好“关系”，再用参数性定理代入不同关系就能证明不同结论？</a></li>
+<li class="toc-l1"><a href="#sec:core">1 参数性的共同数学核心</a></li>
+<li class="toc-l2"><a href="#sec:intuition">1.1 最基本的直觉：类型携带关系，项保持关系</a></li>
+<li class="toc-l2"><a href="#sec:why-ctx">1.2 为什么不能只给孤立类型定义关系？</a></li>
+<li class="toc-l2"><a href="#sec:abstraction-thm">1.3 抽象定理：开放上下文与扩充的关系上下文</a></li>
+<li class="toc-l2"><a href="#sec:system-f">1.4 经典例子：System F 的多态恒等类型与依赖类型对应</a></li>
+<li class="toc-l1"><a href="#sec:taxonomy">2 分类维度：概念边界与内部化程度</a></li>
+<li class="toc-l2"><a href="#sec:lr-ptt">2.1 Logical Relations、Parametricity 与 PTT</a></li>
+<li class="toc-l2"><a href="#sec:internalization">2.2 External、Fully Internal 与 Partially Internal</a></li>
+<li class="toc-l1"><a href="#sec:n-ary">3 n-ary Parametricity 与几何端点</a></li>
+<li class="toc-l2"><a href="#sec:binary">3.1 二元参数性（两个指定端点）</a></li>
+<li class="toc-l2"><a href="#sec:unary">3.2 一元参数性（一个指定端点）</a></li>
+<li class="toc-l2"><a href="#sec:nullary">3.3 零元参数性（无指定端点）与名义类型论</a></li>
+<li class="toc-l1"><a href="#sec:routes">4 两种代表性的内部化路线：\mathsf{dTT} 与无需显式区间语法的参数性</a></li>
+<li class="toc-l2"><a href="#sec:dtt">4.1 Displayed Type Theory (\mathsf{dTT})：复合模态受限的一元半立方参数性</a></li>
+<li class="toc-l2"><a href="#sec:acks">4.2 无需显式区间语法的内部参数性（ACKS 2024）</a></li>
+<li class="toc-l1"><a href="#sec:semantics">5 四类语义实现（而非单一历史演化链）</a></li>
+<li class="toc-l1"><a href="#sec:overview">6 五类代表性理论总览与统一框架</a></li>
+<li class="toc-l2"><a href="#sec:comparison">6.1 代表性理论对比</a></li>
+<li class="toc-l2"><a href="#sec:framework">6.2 统一的概念框架与总分类表</a></li>
+<li class="toc-l1"><a href="#sec:reading">7 推荐阅读顺序</a></li>
+<li class="toc-l1"><a href="#sec:summary">8 小结：理解 Parametricity 的一条主线</a></li>
+<li class="toc-l1"><a href="#参考文献">参考文献</a></li>
+</ul></nav>
+
+<blockquote>
+<p><strong>总判断</strong></p>
+<p><strong>参数性（parametricity）</strong>不是某一条固定的公理（axiom），也不是某一种特定的类型构造（type
+constructor），而是一类关系一致性原理（relational consistency
+principle）及其类型论（type
+theory）实现。理解不同文献中的参数性理论，可以区分四个分析维度：</p>
+<ol>
+<li><p><strong>关系的元数（arity）</strong>：零元（nullary）、一元（unary）、二元（binary）或一般
+<span class="math inline">\(n\)</span> 元；</p></li>
+<li><p><strong>内部化程度（internalization）</strong>：外部（external）、完全内部（fully
+internal）、部分内部（partially internal）；</p></li>
+<li><p><strong>上下文纪律（contextual
+discipline）</strong>：关系翻译（relational
+translation）或关系操作可以作用于哪些类型、项和上下文（context）；</p></li>
+<li><p><strong>语义实现（semantics）</strong>：逻辑关系（logical
+relations）模型、胶合（gluing）模型、立方图表（cubical
+diagram）、半立方图表（semi-cubical diagram）、增广半单纯图表（augmented
+semi-simplicial diagram）等。</p></li>
+</ol>
+<p>它们在概念上可以分别考察，但在具体理论中并非任意独立，而是通过语法规则与语义构造相互制约。</p>
+</blockquote>
+<p>这四个维度共同构成一个不会把不同文献混为一谈的分类框架：<span
+class="math inline">\(\mathsf{dTT}\)</span>
+的模态（modal）上下文规则与其半立方语义密切相关，<span
+class="math inline">\(\mathsf{PNTT}\)</span>
+的仿射（affine）新鲜性（freshness）规则与零元桥（bridge）语义配合，而
+ACKS 2024 的对称操作（symmetry）则与 BCH 立方范畴（cube
+category）的结构相呼应。</p>
+<blockquote>
+<p><strong>全局地图：先记住问题，再看公式</strong></p>
+<p>全文反复回答的只有一个问题：<strong>程序能否只利用类型允许的信息，并且始终保持相应的关系结构？</strong>第 <a
+href="#sec:core" data-reference-type="ref"
+data-reference="sec:core">1</a> 节把这个问题讲成数学语言（关系、关系保持、抽象定理）；第 <a
+href="#sec:taxonomy" data-reference-type="ref"
+data-reference="sec:taxonomy">2</a> 节与第 <a href="#sec:n-ary"
+data-reference-type="ref"
+data-reference="sec:n-ary">3</a> 节把“用哪种方式回答这个问题”拆成四个概念上可区分、实际设计中相互制约的维度——元数、内部化程度、上下文纪律、语义实现；第 <a
+href="#sec:routes" data-reference-type="ref"
+data-reference="sec:routes">4</a> 节到第 <a href="#sec:overview"
+data-reference-type="ref" data-reference="sec:overview">6</a> 节则展示
+Reynolds/BJP、Cavallo–Harper、ACKS、<span
+class="math inline">\(\mathsf{dTT}\)</span>、<span
+class="math inline">\(\mathsf{PNTT}\)</span>
+这五个具体系统，在这些维度上各自落在哪一点。</p>
+<p>读到任何一段稠密的公式时，都可以先回到这张地图，确认自己正在哪个维度上前进，再决定要不要深入该处的具体技术细节——本文在几处较深的技术推导前后，都加了“本节要点”或“可跳过”的提示，方便只想把握大局的读者跳读。文末第 <a
+href="#sec:summary" data-reference-type="ref"
+data-reference="sec:summary">8</a> 节会给出同样结构的一张流程图作为收尾。</p>
+</blockquote>
+<h1 class="unnumbered" id="直觉导读-faq">直觉导读 FAQ</h1>
+<p>在进入第 <a href="#sec:core" data-reference-type="ref"
+data-reference="sec:core">1</a> 节的形式化叙述前，下面两个问答完整保留并梳理本文最核心的直觉：第一个问题理清“均匀性直觉
+<span class="math inline">\(\to\)</span> 关系式元定理 <span
+class="math inline">\(\to\)</span>
+句法翻译与内部化分叉”的来龙去脉；第二个问题理清“选关系 <span
+class="math inline">\(\to\)</span> 验证输入相关 <span
+class="math inline">\(\to\)</span>
+把输出相关解码成结论”的工作流与适用边界。</p>
+<h2 class="unnumbered"
+id="问一参数性最早是某个类型论的性质后来才被抽成显式构造吗">问一：参数性最早是某个类型论的性质，后来才被抽成显式构造吗？</h2>
+<p><strong>主干是对的，但有三处需要修正。</strong>
+修正之后，整个图景会清楚很多。</p>
+<p>先说结论：参数性起初是关于多态程序的均匀性（uniformity）直觉。Reynolds
+把这个直觉做成了关系式的元定理（metatheorem）。后来，人们把这条定理推广到许多系统。在依赖类型论（dependent
+type
+theory）中，它还可以表述为内部命题，每个具体可定义的项都可以由外部翻译给出证明。再后来，人们设计新的类型论，把这条元定理内化/物化（reification）为理论内部的显式结构。这最后一步不只是“抽象出来”，它改变了理论本身。</p>
+<h4 data-number="0.0.0.1" id="核心图式"><span
+class="header-section-number">0.0.0.1</span> 1. 核心图式。</h4>
+<p>在一个系统里，先规定什么叫关系（relation），还要规定：一个类型上的关系，如何诱导出复合类型上的关系。然后，参数性定理说：每个可定义的项都保持关系；更准确地说，项与它自身相关。</p>
+<p>在 Reynolds 那里，这条定理叫抽象定理（abstraction
+theorem）；在依赖类型论里，它常叫基本引理（fundamental
+lemma）。图式上是这样：给定上下文中的项 <span
+class="math inline">\(t\)</span>，再在自由类型变量（free type
+variable）和自由变量（free
+variable）处选定关系。只要输入彼此相关，输出就彼此相关。</p>
+<p>这里有一点很关键：<em>输出处的关系不是另外任意指定的</em>，它是按
+<span class="math inline">\(t\)</span>
+的类型结构递归诱导出来的。所以，应用参数性时，工作分三步：</p>
+<ol>
+<li><p>选一个关系；</p></li>
+<li><p>验证输入在这个关系下相关；</p></li>
+<li><p>由定理推出，输出在诱导出的关系下相关。</p></li>
+</ol>
+<h4 data-number="0.0.0.2"
+id="起源先是均匀性直觉reynolds-做成关系式元定理"><span
+class="header-section-number">0.0.0.2</span> 2.
+起源：先是均匀性直觉，Reynolds 做成关系式元定理。</h4>
+<p>这段历史包含三个相关但不同的事件：</p>
+<ul>
+<li><p><strong>Strachey（1967）提出参数多态与特设多态的区分</strong>：“参数多态（parametric
+polymorphism）”这个说法比 Reynolds 的定理早。Strachey
+区分了参数多态与特设多态（ad hoc
+polymorphism）：前者指同一个算法均匀地适用于所有类型，算法不看类型本身；后者指不同类型用不同实现。</p></li>
+<li><p><strong>Girard（1971/72）与 Reynolds（1974）分别独立发展
+System F</strong>：多态 <span
+class="math inline">\(\lambda\)</span>-演算（polymorphic <span
+class="math inline">\(\lambda\)</span>-calculus）是 System F
+的一面；这是多态类型论的历史，不应直接等同于参数性理论的诞生。</p></li>
+<li><p><strong>Reynolds（1983）证明抽象定理</strong> <span class="citation">[<a href="#ref-reynolds83">1</a>]</span>：他在带函数、积（product）与条件表达式的多态
+<span
+class="math inline">\(\lambda\)</span>-演算上，用逻辑关系解释类型——每个类型不只解释为值的集合，还解释为值之间的关系；多态量词的解释要对所有关系量化。抽象定理说：每个可定义项都保持其类型所对应的关系（通俗地说，项与自身相关），由此推出表示无关性（representation
+independence）。后来，Wadler（1989）的 <em>Theorems for Free!</em> <span class="citation">[<a href="#ref-wadler89">2</a>]</span>
+把这条定理变成了可机械推导的免费定理（free theorems）。</p></li>
+</ul>
+<p>所以，起点与其说是“发现 System F
+有某个性质”，不如说是给参数多态的均匀性一个精确的关系式含义；System F
+是它最初的载体。此时参数性是<em>关于</em>类型系统的外部语义性质，而非其内部的公理或构造。</p>
+<h4 data-number="0.0.0.3" id="显式构造不是最后才出现的"><span
+class="header-section-number">0.0.0.3</span> 3.
+“显式构造”不是最后才出现的。</h4>
+<p>这一点最容易说反。显式构造一开始就在：Reynolds
+的关系解释本身就是显式构造——类型对应到关系，项对应到自相关性的证明。后来真正新增的，是另外两步，这两步不要混成一步：</p>
+<ul>
+<li><p><strong>第一步：句法翻译（syntactic
+translation）</strong>。Bernardy、Jansson 与 Paterson（2012） <span class="citation">[<a href="#ref-bjp12">3</a>]</span>
+把抽象定理推广到纯类型系统（pure type
+systems，PTS），从而覆盖了依赖类型。做法是句法翻译：源系统的类型翻译成目标系统中以类型表达的关系，源系统的值翻译成满足该关系的证明；翻译还扩展到归纳族（inductive
+families）。这一步并不平凡：依赖情形下关系必须与依赖结构相容，宇宙层级（universe
+levels）也要处理，并不是把 System F
+的证明照抄过去。依赖类型论带来的关键变化是<em>表达力</em>：对多态恒等函数（polymorphic
+identity function） <span class="math inline">\(f : (A:\mathcal{U}) \to
+A \to A\)</span>，内部可以写出命题 <span class="math display">\[
+(A:\mathcal{U}) \to (P : A \to \mathcal{U}) \to (x:A) \to P\,x \to
+P\,(f\,A\,x),
+\]</span> 这是一条单向的 Yoneda / Leibniz 蕴含（取 <span
+class="math inline">\(P\,y :\equiv (x \equiv y)\)</span> 并作用到 <span
+class="math inline">\(\mathrm{refl}_x\)</span> 上即得 <span
+class="math inline">\(x \equiv
+f\,A\,x\)</span>）。外部参数性翻译（parametricity translation） <span class="citation">[<a href="#ref-bjp12">3</a>]</span>
+能为每个<em>具体</em>可定义项 <span class="math inline">\(f\)</span>
+构造该命题的证明，但把 <span class="math inline">\(f\)</span>
+也量化进去的全称命题 <span class="math display">\[
+\bigl(f : (A:\mathcal{U}) \to A \to A\bigr) \to (A:\mathcal{U}) \to (P :
+A \to \mathcal{U}) \to (x:A) \to P\,x \to P\,(f\,A\,x)
+\]</span>
+在普通依赖类型论内部并不可证——这正是“外部性质”与“内部构造”的分界线。</p></li>
+<li><p><strong>第二步：内部化</strong>。再往后是参数类型论（parametric
+type theory）对理论本身的改动：引入桥区间（bridge
+interval）、跨度（span）、颜色或模态等，使关系见证（witness）成为内部一等公民（first-class
+citizen）。桥类型（bridge types）、显示类型论（displayed type
+theory）等工作把关系或桥做成语法内部的原语（primitive）；因为见证自身也要满足参数性，高维相干性（higher-dimensional
+coherence）（立方、区间、桥）随之出现。例如 Cavallo–Harper <span class="citation">[<a href="#ref-ch21">4</a>]</span> 引入桥区间，ACKS 2024 <span class="citation">[<a href="#ref-acks24">5</a>]</span>
+在<em>语法上</em>不用显式区间而改用跨度（语义上仍基于 BCH
+对称半笛卡尔立方预层（symmetric semi-Cartesian cubical
+presheaf））。</p>
+<p>同时，无限制的内部参数性与排中律（law of excluded
+middle，LEM）存在具体冲突——例如在带单值公理（univalence axiom）的 <span
+class="math inline">\(\mathsf{HoTT}\)</span> 中，命题版 LEM 能构造出
+<span class="math inline">\(f : \prod_{X:\mathcal{U}} X \to X\)</span>
+使 <span class="math inline">\(f_{\mathbf{2}}\)</span>
+不是恒等函数（构造需经命题截断（propositional
+truncation）与单值公理搬运，并非直接分情况），与完全内部的参数性矛盾（至于“选择公理（axiom
+of choice）”，则须指明具体形式，不能一概而论）。至于 <span
+class="math inline">\(\mathsf{dTT}\)</span> <span class="citation">[<a href="#ref-ks25">6</a>]</span> 使用复合模态 <span
+class="math inline">\(\triangle\square\)</span> 限制 display
+的定义域，其核心设计目标是构造半单纯类型（semi-simplicial
+types）并使语义适用于任意 <span
+class="math inline">\((\infty,1)\)</span>-topos。</p></li>
+</ul>
+<h4 data-number="0.0.0.4" id="三点限定"><span
+class="header-section-number">0.0.0.4</span> 4. 三点限定。</h4>
+<p>理解上述发展时要补三点限定，否则会说得过强：</p>
+<ol>
+<li><p><strong>关系不能任意选</strong>：输入处的关系可以选，输出处的关系由类型结构诱导，不能事后任意指定。</p></li>
+<li><p><strong>定理只管系统内可定义的项</strong>：往系统里加入新原语或新效应（effect）之后，定理未必还成立；要成立，模型必须把这些新东西也算进去。</p></li>
+<li><p><strong>内部化不是免费的</strong>：把元定理搬进语法，会改变理论本身。上下文限制（context
+restriction）——例如脆性变量（crisp
+variable）或仿射桥变量——就是这种改变的痕迹（不同路线取舍各异，如 ACKS
+2024
+选择在语法上不显式施加额外限制，而将约束吸收进跨度与方程）。</p></li>
+</ol>
+<h4 data-number="0.0.0.5" id="更准确的叙述分叉而不是直线"><span
+class="header-section-number">0.0.0.5</span> 5.
+更准确的叙述：分叉，而不是直线。</h4>
+<p>所以，历史不是一条“性质 <span class="math inline">\(\to\)</span> 推广
+<span class="math inline">\(\to\)</span>
+抽象成构造”的直线，而是<strong>分叉</strong>：同一个关系思想有三种并存至今的存在方式：</p>
+<ol>
+<li><p><strong>语义性质与模型构造</strong>：这是 Reynolds
+的原版，即逻辑关系。</p></li>
+<li><p><strong>句法翻译</strong>：这是 Bernardy、Jansson 与 Paterson
+的路线，生成谓词（predicate）与证明项（proof term）。</p></li>
+<li><p><strong>内部原语</strong>：这是桥类型、显示类型论、跨度等路线，通常伴随着上下文纪律或模态保护的设计权衡。</p></li>
+</ol>
+<p>本文“四个维度概念上可区分、实际设计中相互制约”的判断，正好对应这个分叉：元数、内与外、上下文限制、证明相关性（proof
+relevance）等维度，是在不同分支里分别被逼出来的，而不是某一次抽象同时得到的。</p>
+<blockquote>
+<p><strong>一句话版本</strong></p>
+<p>参数性起源于参数多态的均匀性直觉。Reynolds
+用关系语义把它定理化，System F
+是最初的载体。后来，句法翻译把它推广到纯类型系统与依赖类型。内部化则把关系本身搬进语法，同时伴随上下文纪律或高维相干性的代价。</p>
+</blockquote>
+<h2 class="unnumbered"
+id="问二是不是先定义好关系再用参数性定理代入不同关系就能证明不同结论">问二：是不是先定义好“关系”，再用参数性定理代入不同关系就能证明不同结论？</h2>
+<p><strong>是的，这抓住了核心机制，但需补上三点限定。</strong>
+如问一所述，经典工作流分为三步：<strong>（1）选一个关系；（2）验证输入在这个关系下相关；（3）把“输出在诱导出的关系下相关”解码成目标结论</strong>。</p>
+<p>来看两个最经典的例子，都作用在多态恒等函数 <span
+class="math inline">\(f : \forall X.\, X \to X\)</span> 上：</p>
+<ul>
+<li><p><strong>函数图像关系给出自然性</strong>：取关系为函数 <span
+class="math inline">\(g : A \to B\)</span> 的图像 <span
+class="math inline">\(R = \{(x, g\,x)\}\)</span>。输入满足 <span
+class="math inline">\(x\,R\,(g\,x)\)</span>，输出相关即给出 <span
+class="math inline">\((f_A\,x,\ f_B(g\,x)) \in
+R\)</span>，也就是自然性（naturality）等式 <span
+class="math inline">\(g(f_A\,x) = f_B(g\,x)\)</span>。</p></li>
+<li><p><strong>单点关系直接推出恒等</strong>：取 <span
+class="math inline">\(B = \{\ast\}\)</span> 与单点关系 <span
+class="math inline">\(R = \{(a,
+\ast)\}\)</span>（自由类型变量处的关系不必是函数图像）。由输入 <span
+class="math inline">\(a\,R\,\ast\)</span> 得输出相关 <span
+class="math inline">\((f_A\,a,\ f_{\{\ast\}}\,\ast) \in R\)</span>，即
+<span class="math inline">\((f_A\,a, \ast) \in R\)</span>；由于 <span
+class="math inline">\(R\)</span> 只含 <span class="math inline">\((a,
+\ast)\)</span> 一对，从而直接推出 <span class="math inline">\(f_A\,a =
+a\)</span>。</p></li>
+</ul>
+<p>应用这一工作流时，需要记住三点限定：</p>
+<ul>
+<li><p><strong>关系只在自由处自由选</strong>：类型变量处的关系可按证明需要挑选，但复合类型（如
+<span class="math inline">\(\to\)</span>、<span
+class="math inline">\(\times\)</span>、<span
+class="math inline">\(\forall\)</span>）上的关系由定义递归诱导，不能各自任意指定。</p></li>
+<li><p><strong>固定类型必须同时满足构造子与消去规则（以 <span
+class="math inline">\(\mathbf{Bool}\)</span>
+为例），并与恒等扩张区分</strong>：自由类型变量处可任选关系（包括全关系（universal
+relation，即笛卡尔积 <span class="math inline">\(A \times
+B\)</span>，任意两元素都相关；避免与有时指左全关系的 total relation
+混淆）），但固定类型 <span class="math inline">\(\mathbf{Bool}\)</span>
+<em>不能</em>取全关系 <span class="math inline">\(\mathbf{Bool} \times
+\mathbf{Bool} = \{(\mathsf{true},\mathsf{true}),
+(\mathsf{true},\mathsf{false}), (\mathsf{false},\mathsf{true}),
+(\mathsf{false},\mathsf{false})\}\)</span>。原因在于：<em>构造子（constructor）</em>只给出下界（要求
+<span class="math inline">\((\mathsf{true},\mathsf{true})\)</span> 与
+<span class="math inline">\((\mathsf{false},\mathsf{false})\)</span>
+在关系内，单看这点全关系也满足）；真正禁止 <span
+class="math inline">\((\mathsf{true},\mathsf{false})\)</span>
+加入关系的是<em>消去规则（eliminator） <span
+class="math inline">\(\mathsf{if}\)</span></em>——若允许 <span
+class="math inline">\(R_{\mathbf{Bool}}(\mathsf{true},\mathsf{false})\)</span>，记两份副本的
+<span class="math inline">\(\mathsf{then}\)</span> 分支为 <span
+class="math inline">\(e_1, e_1&#39;\)</span>、<span
+class="math inline">\(\mathsf{else}\)</span> 分支为 <span
+class="math inline">\(e_2, e_2&#39;\)</span>（满足 <span
+class="math inline">\(e_1\,R_A\,e_1&#39;\)</span> 与 <span
+class="math inline">\(e_2\,R_A\,e_2&#39;\)</span>），则在 <span
+class="math inline">\(b_0=\mathsf{true}, b_1=\mathsf{false}\)</span>
+时，<span class="math inline">\(\mathsf{if}\)</span> 保持关系会逼出
+<span class="math inline">\(e_1\,R_A\,e_2&#39;\)</span>（例如取 <span
+class="math inline">\(e_1=e_1&#39;=0\)</span>、<span
+class="math inline">\(e_2=e_2&#39;=1\)</span>，就会强行要求 <span
+class="math inline">\(0\,R_{\mathbf{Nat}}\,1\)</span>，导致抽象定理失效）。因此说
+<span class="math inline">\(\mathbf{Bool}\)</span>、<span
+class="math inline">\(\mathbf{Nat}\)</span> 等归纳类型（inductive
+type）上的关系“由构造子归纳定义”，意指取满足构造子条件的<em>最小</em>关系（对
+<span class="math inline">\(\mathbf{Bool}\)</span> 即恒等关系 <span
+class="math inline">\(\{(\mathsf{true},\mathsf{true}),(\mathsf{false},\mathsf{false})\}\)</span>），如此才能同时保证消去规则成立。与之相区分，<strong>恒等扩张引理（Identity
+Extension
+Lemma）</strong>是更一般的元定理——当所有自由类型变量都实例化为相等关系时，<em>任意</em>复合类型表达式（含
+<span class="math inline">\(\to\)</span>、<span
+class="math inline">\(\times\)</span>、<span
+class="math inline">\(\forall\)</span>）诱导出的关系仍然是相等关系。</p></li>
+<li><p><strong>存在可容许性（admissibility）与解码门槛</strong>：在带递归类型（recursive
+type）与一般递归（general recursion）的 domain theory
+语义中，关系通常需满足 inclusive
+条件（在有向链上确界下封闭），在需要底元素时进一步要求 admissible（即
+inclusive 且含底元素 <span
+class="math inline">\(\bot\)</span>）；在内部参数类型论中，还需附带相干性见证并遵守上下文纪律。此外，定理只保证“输出相关”，如何挑选编码目标的关系并完成解码仍是证明的主要创造力所在。</p></li>
+</ul>
+<h1 data-number="1" id="sec:core"><span
+class="header-section-number">1</span> 参数性的共同数学核心</h1>
+<h2 data-number="1.1" id="sec:intuition"><span
+class="header-section-number">1.1</span>
+最基本的直觉：类型携带关系，项保持关系</h2>
+<p>先不限定具体类型论。假设给定类型 <span
+class="math inline">\(A\)</span>，参数性希望为 <span
+class="math inline">\(A\)</span> 配备某种关系结构。以二元关系为例：
+<span class="math display">\[
+R_A : A_0 \to A_1 \to \mathcal{U},
+\]</span> 其中 <span class="math inline">\(A_0, A_1\)</span>
+是两个可能不同的类型，<span class="math inline">\(R_A(a_0, a_1)\)</span>
+表示 <span class="math inline">\(a_0 : A_0\)</span> 与 <span
+class="math inline">\(a_1 : A_1\)</span> 之间满足某种关系，而 <span
+class="math inline">\(\mathcal{U}\)</span> 是关系所取值的宇宙。当 <span
+class="math inline">\(A_0 = A_1 = A\)</span>
+时，便得到同质二元关系（homogeneous binary relation） <span
+class="math inline">\(R_A : A \to A \to \mathcal{U}\)</span>。</p>
+<p>以下这段注记面向已经熟悉 <span
+class="math inline">\(\mathsf{HoTT}\)</span>
+的读者，用来说明“关系”比“命题”更一般；只想把握大局的读者可以直接跳到下一段“现在考虑函数
+<span class="math inline">\(f:A\to B\)</span>”。</p>
+<h4 class="unnumbered"
+id="注-1.1证明相关性与一一对应关系可跳过的技术细节">注
+1.1（证明相关性与一一对应关系（可跳过的技术细节））。</h4>
+<p>写下 <span class="math inline">\(R_A : A_0 \to A_1 \to
+\mathcal{U}\)</span> 时，如果不额外假设每个 <span
+class="math inline">\(R_A(a_0, a_1)\)</span>
+都是命题（proposition），那么关系值本身是一个可能包含多个不同见证的一般类型——即<strong>证明相关的关系（proof-relevant
+relation）</strong>。在同伦类型论（Homotopy Type Theory，<span
+class="math inline">\(\mathsf{HoTT}\)</span>）与高阶观测类型论（Higher
+Observational Type Theory，<span
+class="math inline">\(\mathsf{HOTT}\)</span>）中，这一区分至关重要：若先定义可缩性（contractibility）
+<span class="math display">\[
+\operatorname{isContr}(X) \;:\!\equiv\; \sum_{x:X} \prod_{y:X}
+\operatorname{Id}_X(x,y),
+\]</span>
+那么表达两个类型间“一一对应”关系时，必须同时控制端点与关系见证的唯一性，即要求两个方向的关系纤维（relational
+fiber）均可缩： <span class="math display">\[
+\operatorname{isOneToOne}(R) \;:\!\equiv\;
+  \left(\prod_{a:A}\operatorname{isContr}\!\left(\sum_{b:B}
+R(a,b)\right)\right)
+  \times
+  \left(\prod_{b:B}\operatorname{isContr}\!\left(\sum_{a:A}
+R(a,b)\right)\right).
+\]</span> （注：<span
+class="math inline">\(\operatorname{isOneToOne}\)</span>
+为本文采用的术语，并非所有文献统一名称；也可理解为两侧投影均为等价的证明相关对应。）只有额外假设每个
+<span class="math inline">\(R(a,b)\)</span>
+都是命题时，上述条件才能化简为通常的端点存在唯一。否则会出现反例：取
+<span class="math inline">\(A = B = \mathbf{1}\)</span> 与 <span
+class="math inline">\(R(*,*) =
+\mathbf{Bool}\)</span>，两端对象显然唯一，但关系纤维仍等价于 <span
+class="math inline">\(\mathbf{Bool}\)</span> 而非可缩。</p>
+<p>现在考虑函数 <span class="math inline">\(f : A \to B\)</span>。如果
+<span class="math inline">\(A, B\)</span> 分别带有关系 <span
+class="math inline">\(R_A, R_B\)</span>，那么参数性要求： <span
+class="math display">\[
+R_A(a_0, a_1) \implies R_B(f_0(a_0), f_1(a_1)),
+\]</span> 其中 <span class="math inline">\(f_0, f_1\)</span>
+可看作同一个程序在两个不同环境或类型实例中的解释。这就是参数性的第一层直觉：<em>程序不能任意改变对象之间原有的关系，它必须以类型结构规定的方式保持所有符合解释规则的关系。</em></p>
+<h2 data-number="1.2" id="sec:why-ctx"><span
+class="header-section-number">1.2</span>
+为什么不能只给孤立类型定义关系？</h2>
+<p>在依赖类型论中，类型往往依赖于上下文。例如 <span
+class="math inline">\(\Gamma = (X : \mathcal{U},\, x : X)\)</span> 以及
+<span class="math inline">\(\Gamma \vdash A(x) :
+\mathcal{U}\)</span>。因此，完整的关系解释必须同时作用于上下文、类型与项：
+<span class="math display">\[
+\text{Contexts},\qquad \text{Types},\qquad \text{Terms},
+\]</span>
+并协调上下文变量的多种解释、它们之间的依赖关系、类型在相关环境中的关系解释以及项在相关环境中的关系保持。只写
+<span class="math inline">\(A \mapsto [\![A ]\!]_n\)</span>
+仅覆盖了完整关系翻译中的类型部分。</p>
+<h2 data-number="1.3" id="sec:abstraction-thm"><span
+class="header-section-number">1.3</span>
+抽象定理：开放上下文与扩充的关系上下文</h2>
+<p>假设有判断 <span class="math inline">\(\Gamma \vdash t :
+A\)</span>，以及上下文 <span class="math inline">\(\Gamma\)</span> 在
+<span class="math inline">\(n\)</span> 个环境中的解释 <span
+class="math inline">\(\gamma_0, \dots,
+\gamma_{n-1}\)</span>，它们满足上下文关系解释 <span
+class="math inline">\([\![\Gamma ]\!]_n(\gamma_0, \dots,
+\gamma_{n-1})\)</span>。<strong>抽象定理</strong>（亦称参数性基本定理，Fundamental
+Theorem of Parametricity）陈述： <span class="math display">\[
+\boxed{
+    [\![\Gamma ]\!]_n(\gamma_0, \dots, \gamma_{n-1})
+    \implies
+    [\![A ]\!]_n\bigl(t[\gamma_0], \dots, t[\gamma_{n-1}]\bigr).
+  }
+\]</span>
+（注：上式仅为直观示意，省略了关系解释对上下文关系见证与各环境中类型解释的依赖，也未区分语义环境与句法代换。）在二元外部关系翻译的判断层面，完整形式通常写作：
+<span class="math display">\[
+\Gamma^P \vdash t^P : A^P(t_0, t_1),
+\]</span> 其中 <span class="math inline">\(\Gamma^P\)</span>
+是由原上下文 <span class="math inline">\(\Gamma\)</span>
+生成的<strong>扩充关系上下文（extended relational
+context）</strong>（包含变量的两份实例及其关系见证；例如若 <span
+class="math inline">\(\Gamma = (x:A)\)</span> 且 <span
+class="math inline">\(A_0, A_1\)</span> 为 <span
+class="math inline">\(A\)</span> 在两个环境中的类型解释，则 <span
+class="math inline">\(\Gamma^P\)</span> 示意为 <span
+class="math inline">\((x_0:A_0,\, x_1:A_1,\,
+r_x:R_A(x_0,x_1))\)</span>），一般不等于原来的 <span
+class="math inline">\(\Gamma\)</span>。这一点特别有助于区分外部与内部参数性：</p>
+<ul>
+<li><p><strong>异质性（heterogeneity）</strong>：不同环境中的类型解释
+<span class="math inline">\(A_0, \dots, A_{n-1}\)</span>
+可以不同，因而参数性既能比较同一类型内的对象，也能比较不同类型中的对象。</p></li>
+<li><p><strong>开放上下文</strong>：闭项（closed term） <span
+class="math inline">\(\varnothing \vdash t : A\)</span>
+只是特例，此时得到 <span class="math inline">\([\![t ]\!]_n : [\![A
+]\!]_n(t, \dots, t)\)</span>。外部关系翻译完全可以作用于开放类型（open
+type）与开放项（open term） <span class="citation">[<a href="#ref-bjp12">3</a>, <a href="#ref-vnd25">7</a>]</span>，但关系见证生活在扩充的关系上下文 <span
+class="math inline">\(\Gamma^P\)</span>
+中，并不意味着关系操作已成为原类型论内部可在原上下文中直接调用的构造。</p></li>
+</ul>
+<h2 data-number="1.4" id="sec:system-f"><span
+class="header-section-number">1.4</span> 经典例子：System F
+的多态恒等类型与依赖类型对应</h2>
+<p>在经典的 <strong>System F</strong> 语法中，多态恒等函数的类型写作
+<span class="math inline">\(\forall X.\, X \to X\)</span>（其中 <span
+class="math inline">\(\forall\)</span>
+是对类型变量的量化）。在依赖类型论或 Martin-Löf
+类型论中，相应的以宇宙为量化域的多态类型则写作： <span
+class="math display">\[
+T = \Pi(X : \mathcal{U}).\, X \to X.
+\]</span> 给定闭项 <span class="math inline">\(t :
+T\)</span>，二元参数性要求： <span class="math display">\[
+\forall X_0, X_1 : \mathcal{U},\;
+  \forall R : X_0 \to X_1 \to \mathcal{U},\;
+  \forall x_0 : X_0,\, x_1 : X_1,\;
+  R(x_0, x_1) \implies R\bigl(t(X_0, x_0),\, t(X_1, x_1)\bigr).
+\]</span> 在依赖类型或 <span
+class="math inline">\(\mathsf{HoTT}\)</span>
+语境下，若选取函数图关系（graph relation） <span
+class="math inline">\(R(x_0, x_1) \equiv \operatorname{Id}_{X_1}(f(x_0),
+x_1)\)</span>，即可推导出 <span class="math inline">\(t\)</span>
+的行为约束；在标准 System F 参数性框架下，这类论证能推出 <span
+class="math inline">\(\forall X.\, X \to X\)</span>
+的可定义闭项在观察等价（observational
+equivalence）/外延等价（extensional
+equivalence）意义下等于恒等函数（而非必然在句法或定义上等于恒等函数）。这就是
+Reynolds 抽象定理 <span class="citation">[<a href="#ref-reynolds83">1</a>]</span>与 Wadler 免费定理 <span class="citation">[<a href="#ref-wadler89">2</a>]</span>的核心思想。从历史上看，Reynolds（1983）是现代多态参数性的经典起点，而非所有逻辑关系方法的历史起点。</p>
+<h4 data-number="1.4.0.1" id="本节要点"><span
+class="header-section-number">1.4.0.1</span> 本节要点。</h4>
+<p>关系保持不是外加的编程纪律，而是类型系统本身决定的结构性事实：只要类型系统为每种构造配备一致的关系解释，抽象定理就保证可定义的程序保持关系（在依赖类型情形中，这一结论在扩充上下文
+<span class="math inline">\(\Gamma^P\)</span> 中成立）。System F
+的恒等类型例子，展示了这条原理最朴素、也最有力的用法——仅凭类型签名就能限定程序的行为。下一节开始把“用什么方式表达并使用这条原理”拆成几个概念上可区分的维度。</p>
+<h1 data-number="2" id="sec:taxonomy"><span
+class="header-section-number">2</span>
+分类维度：概念边界与内部化程度</h1>
+<h2 data-number="2.1" id="sec:lr-ptt"><span
+class="header-section-number">2.1</span> Logical
+Relations、Parametricity 与 PTT</h2>
+<p>这三个概念密切相关，但不应混为同义词：</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>概念</strong></th>
+<th style="text-align: left;"><strong>核心含义</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Logical Relations（逻辑关系）</td>
+<td
+style="text-align: left;">为类型解释关系，用于证明类型与程序的性质（如强规范化（strong
+normalization）、安全性、上下文等价（contextual
+equivalence）、表示独立性）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Parametricity（参数性）</td>
+<td
+style="text-align: left;">要求可定义项按类型结构诱导的关系规律保持相关性，尤其适合处理抽象类型与多态性</td>
+</tr>
+<tr>
+<td style="text-align: left;">Parametric Type Theory（<span
+class="math inline">\(\mathsf{PTT}\)</span>）</td>
+<td
+style="text-align: left;">将参数性结构直接作为类型论内部的类型、项与推理规则</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 data-number="2.2" id="sec:internalization"><span
+class="header-section-number">2.2</span> External、Fully Internal 与
+Partially Internal</h2>
+<p>理解内部化程度时，应当将三件事严格分开：(1)
+<strong>内部化程度</strong>（关系操作是否成为内部构造）；(2)
+<strong>原语自身的语法纪律</strong>（如仿射变量、新鲜性与桥消去规则）；(3)
+<strong>额外的模态上下文保护</strong>（如 <span
+class="math inline">\(\mathsf{dTT}\)</span> 中对可进入 display
+的对象施加模态限制）。</p>
+<ul>
+<li><p><strong>外部参数性（external
+parametricity）</strong>：先有一个普通类型论 <span
+class="math inline">\(\mathcal{T}\)</span>，再在元理论（metatheory）（如集合论、二阶逻辑、另一纯类型系统（PTS）或胶合模型）中定义关系翻译
+<span class="math inline">\(\Gamma \mapsto \Gamma^P\)</span>、<span
+class="math inline">\(A \mapsto A^P\)</span>、<span
+class="math inline">\(t \mapsto
+t^P\)</span>，并在元理论中证明抽象定理。典型例子是
+Reynolds（1983） <span class="citation">[<a href="#ref-reynolds83">1</a>]</span>、Wadler（1989） <span class="citation">[<a href="#ref-wadler89">2</a>]</span>与 Bernardy–Jansson–Paterson（2012） <span class="citation">[<a href="#ref-bjp12">3</a>]</span>。需特别澄清：<em>外部不等于只能处理闭项</em>，闭项只是
+Reynolds/Wadler 风格表述中的常见特例。</p></li>
+<li><p><strong>完全内部参数性（fully internal
+parametricity）</strong>：表示关系结构已经被内建为类型论内部可操作的构造，并允许反复迭代（借用
+<span class="math inline">\(\mathsf{dTT}\)</span>
+的记号作示意，一元情形下可写作 <span class="math inline">\(A, A^d,
+A^{dd}, A^{ddd}, \dots\)</span>；注意 <span
+class="math inline">\(\mathsf{dTT}\)</span>
+本身是部分内部而非完全内部）。它<em>不表示</em>每个原语都可以无条件复制或应用——具体的内部参数类型论仍可拥有仿射变量、新鲜性等语法限制（如
+Cavallo–Harper 与 <span
+class="math inline">\(\mathsf{PNTT}\)</span>）。</p></li>
+<li><p><strong>部分内部参数性（partially internal
+parametricity）</strong>：关系操作虽然在类型论内部，但其适用范围还受到<em>额外的模态或锁（lock）的限制</em>。典型代表是
+Kolomatskaia–Shulman 的 Displayed Type Theory（<span
+class="math inline">\(\mathsf{dTT}\)</span>） <span class="citation">[<a href="#ref-ks25">6</a>]</span>，它通过模态区分离散模式（discrete
+mode）与单纯模式（simplicial mode），以兼容一般 <span
+class="math inline">\((\infty,1)\)</span>-topos 语义。</p></li>
+</ul>
+<h4 data-number="2.2.0.1" id="本节要点-1"><span
+class="header-section-number">2.2.0.1</span> 本节要点。</h4>
+<p>“逻辑关系”“参数性”“参数类型论”是三个递进的概念，不要混用；而“外部/完全内部/部分内部”刻画的是另一个分析维度——关系操作本身是否、以及在多大程度上成为类型论内部可用的构造。接下来两节会看到，不同系统对这两组维度的选择并不相同。</p>
+<h1 data-number="3" id="sec:n-ary"><span
+class="header-section-number">3</span> <span
+class="math inline">\(n\)</span>-ary Parametricity 与几何端点</h1>
+<p>从逻辑上看，元数指关系同时涉及的对象个数：<span
+class="math inline">\(R : A_0 \to \cdots \to A_{n-1} \to
+\mathcal{U}\)</span>。在特定的内部参数类型论中，元数还具有鲜明的几何对应：Van
+Muylder–Nuyts–Devriese <span class="citation">[<a href="#ref-vnd25">7</a>]</span>指出，<span class="math inline">\(n\)</span>
+元参数性使类型表现为 <span
+class="math inline">\(n\)</span>-元自反图（<span
+class="math inline">\(n\)</span>-ary reflexive graphs），在对应的 <span
+class="math inline">\(\mathsf{PTT}\)</span> 框架中： <span
+class="math display">\[
+\boxed{\text{关系元数 } n \quad\longleftrightarrow\quad
+\mathsf{Bridge}\text{ 区间的指定端点数 } n.}
+\]</span>
+注意，这一对应是特定内部参数类型论的几何实现，并非所有外部参数性文献统一采用的定义。</p>
+<h2 data-number="3.1" id="sec:binary"><span
+class="header-section-number">3.1</span> 二元参数性（两个指定端点）</h2>
+<p>二元关系写作 <span class="math inline">\(R : A_0 \to A_1 \to
+\mathcal{U}\)</span>。在带桥区间的内部参数类型论中，本节沿用 Van Muylder
+等人 <span class="citation">[<a href="#ref-vnd25">7</a>]</span>的记号：桥区间
+<span
+class="math inline">\(\mathsf{N}\)</span>（此处表示桥维度/桥预类型，而非自然数类型）一般带有
+<span class="math inline">\(n\)</span> 个指定端点（二元情形有 <span
+class="math inline">\(e_0, e_1\)</span> 两个端点；第 <a
+href="#sec:nullary" data-reference-type="ref"
+data-reference="sec:nullary">3.3</a> 节的零元情形无端点并写作 <span
+class="math inline">\(@\mathsf{N}\)</span>）；需注意
+Cavallo–Harper <span class="citation">[<a href="#ref-ch21">4</a>]</span>使用另一套符号区分路径区间与桥区间，跨文献比较时不应混用。于是连接
+<span class="math inline">\(a_0, a_1\)</span>
+的桥可视作满足定义性端点等式（definitional endpoint equation） <span
+class="math inline">\(q(e_0) = a_0\)</span>、<span
+class="math inline">\(q(e_1) = a_1\)</span> 的映射 <span
+class="math inline">\(q : \mathsf{N}\to A\)</span>。</p>
+<p>关键区别是 <span class="math inline">\(\mathsf{Bridge}\neq
+\mathsf{Path}\)</span>：<span
+class="math inline">\(\mathsf{HoTT}\)</span> 中的 <span
+class="math inline">\(\mathsf{Path}\)</span>
+表达相等，支持路径复合（path
+composition）与沿路径的输运（transport）；而 <span
+class="math inline">\(\mathsf{Bridge}\)</span>
+通常不能任意复合，也不能沿其对依赖类型做通常意义上的输运，且常伴随仿射变量与新鲜性限制。Cavallo–Harper <span class="citation">[<a href="#ref-ch21">4</a>]</span>正是研究如何在笛卡尔立方类型论中同时容纳内部参数性（<span
+class="math inline">\(\mathsf{Bridge}\)</span>、<span
+class="math inline">\(\mathsf{Gel}\)</span>）与立方相等（<span
+class="math inline">\(\mathsf{Path}\)</span>）。</p>
+<h2 data-number="3.2" id="sec:unary"><span
+class="header-section-number">3.2</span> 一元参数性（一个指定端点）</h2>
+<p>一元关系写作 <span class="math inline">\(P_A : A \to
+\mathcal{U}\)</span>，可视作附加在对象上的谓词、性质或携带计算信息的见证（computability
+witness）。对函数 <span class="math inline">\(f : A \to
+B\)</span>，一元参数性给出 <span class="math inline">\(f^d : \prod_{a:A}
+P_A(a) \to P_B(f(a))\)</span>。</p>
+<p>在几何实现上，一元半立方范畴（unary semi-cube
+category）中每条边只有一个指定顶点，高维对象可想象为正交区域 <span
+class="math inline">\([0,\infty)^n\)</span>。Kolomatskaia–Shulman <span class="citation">[<a href="#ref-ks25">6</a>]</span>证明了该索引范畴与增广半单纯范畴（augmented
+semi-simplex category） <span class="math inline">\(\Delta_+\)</span>
+同构，且存在维度偏移： <span class="math display">\[
+\boxed{n\text{-维一元半立方体} \longleftrightarrow
+(n-1)\text{-维增广单纯形}.}
+\]</span> 这里采用包含空单纯形（empty simplex，<span
+class="math inline">\((-1)\)</span>-维对象）的增广约定，并按本文的一元半立方维度编号（勿与不含空对象的通常单纯索引范畴
+<span class="math inline">\(\Delta\)</span> 或半单纯索引范畴 <span
+class="math inline">\(\Delta_{\mathrm{inj}}\)</span> 混淆）：<span
+class="math inline">\(0\)</span>-维对应 <span
+class="math inline">\((-1)\)</span>-单纯形（空单纯形），<span
+class="math inline">\(1\)</span>-维对应顶点，<span
+class="math inline">\(2\)</span>-维对应边，<span
+class="math inline">\(3\)</span>-维对应三角形，依此类推。这并非说“一元参数性就是半单纯集”，而是说在该几何实现下两种索引图表结构可相互转换。</p>
+<h2 data-number="3.3" id="sec:nullary"><span
+class="header-section-number">3.3</span>
+零元参数性（无指定端点）与名义类型论</h2>
+<p>令 <span class="math inline">\(n = 0\)</span> 时，<span
+class="math inline">\(R : \mathcal{U}\)</span>
+只表明没有对象参数，但这本身并不解释零元内部参数性为何能表达<strong>新鲜性</strong>。理解
+Nullary <span class="math inline">\(\mathsf{PTT}\)</span> 与 <span
+class="math inline">\(\mathsf{PNTT}\)</span> <span class="citation">[<a href="#ref-vnd25">7</a>]</span>需要进入其语法结构与双维度层次：</p>
+<p>下面四点具体说明 <span class="math inline">\(\mathsf{PNTT}\)</span>
+的语法机制；若暂时不需要逐条核对规则，可以先只记住一句话——零元参数性用一个“没有端点、不能随意复制”的桥变量来定义新鲜性，并把新鲜性变成类型论内部可以产生证据的构造，细节见本节末尾“本节要点”。</p>
+<ol>
+<li><p><strong>无端点的仿射区间与上下文扩张</strong>：引入特殊的仿射桥变量（affine
+bridge variable）扩张 <span class="math inline">\(\Gamma, (x :
+@\mathsf{N})\)</span>。这里 <span
+class="math inline">\(@\mathsf{N}\)</span> 不是普通类型，不能像
+Cartesian 变量那样在仿射位置任意复制。</p></li>
+<li><p><strong>桥抽象与新鲜性</strong>：核心构造 <span
+class="math inline">\((x : @\mathsf{N}) \multimap A\)</span>
+的引入规则为 <span class="math display">\[
+\frac{\Gamma, (x : @\mathsf{N}) \vdash a : A}{\Gamma \vdash \lambda x.\,
+a : (x : @\mathsf{N}) \multimap A}.
+\]</span> 定义上下文剔除 <span class="math inline">\(\Gamma \backslash
+x\)</span> 为从 <span class="math inline">\(\Gamma\)</span> 中删除 <span
+class="math inline">\(x : @\mathsf{N}\)</span> 本身以及 <span
+class="math inline">\(x\)</span>
+右侧的全部普通（Cartesian）变量（其他仿射桥变量及不依赖 <span
+class="math inline">\(x\)</span> 的立方变量 <span
+class="math inline">\(i : \mathsf{I}\)</span>
+与立方约束按规则保留）。于是新鲜性定义为上下文层面的依赖控制（而非对项中自由变量字符的字符串扫描）：
+<span class="math display">\[
+\boxed{\text{设 } (x : @\mathsf{N}) \in \Gamma,\quad x\text{ fresh in }
+a \quad:\Longleftrightarrow\quad \Gamma \backslash x \vdash a : A,}
+\]</span> 消去规则示意为： <span class="math display">\[
+\frac{(x : @\mathsf{N}) \in \Gamma \qquad \Gamma \backslash x \vdash f :
+(y : @\mathsf{N}) \multimap A}{\Gamma \vdash f\,x : A[x/y]}.
+\]</span></p></li>
+<li><p><strong><span class="math inline">\(\mathsf{Gel}\)</span>
+将新鲜性内建为类型</strong>：当 <span class="math inline">\((x :
+@\mathsf{N}) \in \Gamma\)</span> 且 <span class="math inline">\(\Gamma
+\backslash x \vdash a : A\)</span> 时，可构造 <span
+class="math inline">\(\Gamma \vdash \mathsf{gel}\,a\,x :
+\mathsf{Gel}\,A\,x\)</span>，从而将“<span
+class="math inline">\(A\)</span> 中元素对 <span
+class="math inline">\(x\)</span>
+新鲜”转化为内部可操作的类型论证据。</p></li>
+<li><p><strong>区分 <span
+class="math inline">\(@\mathsf{N}\)</span>、<span
+class="math inline">\(\mathsf{Nm}\)</span> 与路径区间 <span
+class="math inline">\(\mathsf{I}\)</span></strong>：<span
+class="math inline">\(\mathsf{PNTT}\)</span>
+建立在带路径结构的立方类型论之上，<span
+class="math inline">\(@\mathsf{N}\)</span> <em>并未取代</em> <span
+class="math inline">\(\mathsf{I}\)</span>：</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>记号</strong></th>
+<th style="text-align: left;"><strong>所属层次与作用</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(@\mathsf{N}\)</span></td>
+<td
+style="text-align: left;">零元参数性的仿射桥维度，用于新鲜性与通用抽象</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(\mathsf{Nm}\)</span></td>
+<td style="text-align: left;">扩展名义类型论（nominal type
+theory）中的一等公民名字类型（name type）（经“恒等”桥函数 <span
+class="math inline">\(\mathsf{c} : @\mathsf{N}\multimap
+\mathsf{Nm}\)</span>，由 <span
+class="math inline">\(\mathsf{Nm}\)</span> 引入规则将仿射桥变量 <span
+class="math inline">\(x\)</span> 产生为名字 <span
+class="math inline">\(\mathsf{c}\,x :
+\mathsf{Nm}\)</span>，其应用受新鲜性纪律约束）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(\mathsf{I}\)</span></td>
+<td
+style="text-align: left;">底层立方类型论的路径区间，负责普通路径相等结构</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(\mathsf{Gel}\)</span></td>
+<td style="text-align: left;">将新鲜性等关系条件内部化为类型证据</td>
+</tr>
+</tbody>
+</table>
+</div></li>
+<li><p><strong>语义视角</strong>：<span
+class="math inline">\(\mathsf{PNTT}\)</span>
+的模型需同时保留路径维度与零元仿射桥维度（论文中采用形如 <span
+class="math inline">\(\mathsf{PSh}(\mathbin{\Box\mkern-11.5mu/}_2 \times
+\Box_0)\)</span> 的预层模型，其中 <span
+class="math inline">\(\mathbin{\Box\mkern-11.5mu/}_2\)</span>
+为路径维度的二元笛卡尔立方范畴（binary Cartesian cube category），<span
+class="math inline">\(\Box_0 \cong
+(\mathrm{FinInj})^{\mathrm{op}}\)</span>（有限序数与单射范畴的反范畴）为零元仿射桥维度范畴，同时也是
+Schanuel
+层拓扑斯的基范畴，其层条件为保拉回（pullback-preserving））。需注意该预层范畴与满足层（sheaf）条件的
+Schanuel sheaf topos 是不同的范畴，不应直接等同。</p></li>
+</ol>
+<p>因此，完整的名义类型论 <span
+class="math inline">\(\mathsf{PNTT}\)</span> <span class="citation">[<a href="#ref-vnd25">7</a>]</span>是在 Nullary <span
+class="math inline">\(\mathsf{PTT}\)</span> 基础上叠加构造而成： <span
+class="math display">\[
+\mathsf{PNTT}= \text{Nullary }\mathsf{PTT}+ \text{Name Type }
+(\mathsf{Nm}) + \text{Name Induction} + \text{Nominal Data Types},
+\]</span> 其中名字归纳（name induction）允许在给定新鲜桥变量 <span
+class="math inline">\(x\)</span> 的上下文中，将任意 <span
+class="math inline">\(n : \mathsf{Nm}\)</span> 分类为“等于 <span
+class="math inline">\(\mathsf{c}\,x\)</span>”或“对 <span
+class="math inline">\(x\)</span> 新鲜”（由 <span
+class="math inline">\(\mathsf{Gel}\)</span> 见证）。</p>
+<h4 data-number="3.3.0.1" id="本节要点-2"><span
+class="header-section-number">3.3.0.1</span> 本节要点。</h4>
+<p>元数只回答“一次关系涉及几个对象”这一个问题：二元是最常见的情形（比较两份实现）；一元把关系收窄成附加在单个对象上的性质；零元则放弃预先指定端点，转而表达“相对于某个新引入的变量是否无关”——这正是
+<span class="math inline">\(\mathsf{PNTT}\)</span>
+处理新鲜性的方式。元数的选择与第 <a href="#sec:internalization"
+data-reference-type="ref"
+data-reference="sec:internalization">2.2</a> 节讨论的内部化程度在概念上可分开分析（但在实际设计中相互制约），二者共同决定了一个系统的具体样貌。</p>
+<h1 data-number="4" id="sec:routes"><span
+class="header-section-number">4</span> 两种代表性的内部化路线：<span
+class="math inline">\(\mathsf{dTT}\)</span>
+与无需显式区间语法的参数性</h1>
+<h2 data-number="4.1" id="sec:dtt"><span
+class="header-section-number">4.1</span> Displayed Type Theory (<span
+class="math inline">\(\mathsf{dTT}\)</span>)：复合模态受限的一元半立方参数性</h2>
+<p>Kolomatskaia–Shulman（MSCS 2025） <span class="citation">[<a href="#ref-ks25">6</a>]</span>的 <span
+class="math inline">\(\mathsf{dTT}\)</span> 采用多模态类型论（multimodal
+type
+theory），区分<strong>离散模式</strong>与<strong>单纯模式</strong>，目标是在依赖类型论内部构造半单纯类型，同时保持对一般
+<span class="math inline">\((\infty,1)\)</span>-topos 的语义兼容性。</p>
+<ul>
+<li><p><strong>Display (<span class="math inline">\(d\)</span>) 与
+Décalage (<span class="math inline">\(D\)</span>)</strong>：小写 <span
+class="math inline">\(d\)</span> 表示类型与项的显示操作（display），给出
+<span class="math inline">\(A^d(x)\)</span> 与 <span
+class="math inline">\(f^d : \prod_{x:A} A^d(x) \to
+B^d(f(x))\)</span>；大写 <span class="math inline">\(D\)</span>
+表示作用在依赖上下文或 telescope
+上的维度偏移操作（décalage）。去模态示意下，对 <span
+class="math inline">\(\Delta = (x_1 : A_1,\, x_2 :
+A_2(x_1))\)</span>，有 <span class="math display">\[
+\Delta^D = \bigl(x_1 : A_1,\, x_1&#39; : A_1^d(x_1),\, x_2 : A_2(x_1),\,
+x_2&#39; : A_2^d(x_1, x_1&#39;, x_2)\bigr).
+\]</span> 实际规则还须处理模态锁、模态变量与 meta-telescope <span class="citation">[<a href="#ref-ks25">6</a>]</span>。</p></li>
+<li><p><strong>为何必须修改上下文</strong>：在带退化映射（degeneracy
+map）的立方情形中，可借助退化将关系提升回原上下文；而在无退化的半立方情形中这不可行，故必须在语法层面直接写作
+<span class="math inline">\(\Gamma \vdash t : A \leadsto \Gamma^D \vdash
+t^d : A^d(t)\)</span>。</p></li>
+<li><p><strong>复合模态 <span
+class="math inline">\(\triangle\square\)</span>
+与模态变量保护</strong>：<span
+class="math inline">\(\mathsf{dTT}\)</span> 通过单纯模式上的复合自模态
+<span class="math inline">\(\triangle\square\)</span>（先经 <span
+class="math inline">\(\square\)</span> 映至离散模式，再经 <span
+class="math inline">\(\triangle\)</span> 返回单纯模式）限制 display
+的定义域；在对应判断规则中，模态变量不能被 display
+操作直接消解或改写。这一机制同时限制了参数性操作的适用范围并控制迭代显示所形成的依赖结构，是
+<span class="math inline">\(\mathsf{dTT}\)</span>
+能采用半立方语义而不要求完整内部立方参数性结构的关键。</p></li>
+<li><p><strong>语义适用范围</strong>：作者证明可从具备所需的可数逆极限（countable
+inverse
+limits；具体模型构造中使用可数无穷逆塔的极限）等结构的依赖类型论模型构造
+<span class="math inline">\(\mathsf{dTT}\)</span>
+模型，其中离散模式解释原模型、单纯模式解释 Reedy fibrant
+的增广半单纯图表；这一框架足以覆盖任意 <span
+class="math inline">\((\infty,1)\)</span>-topos
+的适当呈现，既不要求底模型本身是立方集拓扑斯，也不意味着任意 DTT
+模型无需附加条件即可自动升级为 <span
+class="math inline">\(\mathsf{dTT}\)</span>。</p></li>
+</ul>
+<h2 data-number="4.2" id="sec:acks"><span
+class="header-section-number">4.2</span>
+无需显式区间语法的内部参数性（ACKS 2024）</h2>
+<p>在前述几条路线之外，Altenkirch–Chamoun–Kaposi–Shulman（POPL
+2024） <span class="citation">[<a href="#ref-acks24">5</a>]</span>提出了一条极为简洁的路线：在语法中<strong>不显式引入区间变量，也不在语境上施加模态、锁或仿射限制</strong>，直接在
+Martin-Löf
+类型论上扩张出定义性的内部参数性。需说明，“无区间”指语法中不显式引入区间变量，并不意味着语义中没有立方几何；立方结构由操作与方程间接体现。</p>
+<p>下面逐项列出 ACKS
+使用的具体构造及其记号；只关心整体思路的读者，可以直接跳到本节末尾的“本节要点”，那里只用一句话概括这些构造共同做到了什么。</p>
+<ul>
+<li><p><strong>基本二元跨度与高阶迭代</strong>：核心原语 <span
+class="math inline">\(\forall A\)</span> 表达与类型 <span
+class="math inline">\(A\)</span> 关联的基本<strong>二元跨度</strong>：
+<span class="math display">\[
+A \longleftarrow \forall A \longrightarrow A,
+\]</span> 其中 <span class="math inline">\(\forall A\)</span>
+是跨度的顶点（apex），两条腿由投影提取。迭代 <span
+class="math inline">\(\forall\)</span>
+即可产生更高阶的跨度结构。</p></li>
+<li><p><strong>单侧截面 <span
+class="math inline">\(\mathsf{unspan}\)</span> 与跨度保持 <span
+class="math inline">\(\mathsf{mk}\,\forall\Pi\)</span></strong>：记
+<span class="math inline">\(\mathsf{El}\)</span> 为 Tarski 宇宙 <span
+class="math inline">\(\mathcal{U}\)</span>
+的解码（decoding）。以下省略宇宙层级下标（严格写法中，包含所有 <span
+class="math inline">\(A_0, A_1, X : \mathcal{U}\)</span>
+的跨度总类型通常需置于足够高的宇宙层级，并假设相应的 <span
+class="math inline">\(\Sigma\)</span>、<span
+class="math inline">\(\Pi\)</span>
+与解码构造可用），可先示意性地定义二元跨度类型与总体跨度数据（一个 apex
+<span class="math inline">\(X\)</span>、两个 bases <span
+class="math inline">\(A_0, A_1\)</span>、两条 legs）： <span
+class="math display">\[\begin{aligned}
+      \mathsf{Span}(A_0, A_1) &amp;:= \sum_{X:\mathcal{U}}
+(\mathsf{El}\,X \to \mathsf{El}\,A_0) \times (\mathsf{El}\,X \to
+\mathsf{El}\,A_1), \\
+      \mathsf{Span}(\mathcal{U}) &amp;:= \sum_{A_0, A_1 : \mathcal{U}}
+\mathsf{Span}(A_0, A_1).
+\end{aligned}\]</span> （正式论文 <span class="citation">[<a href="#ref-acks24">5</a>]</span>中将两端的基类型与腿以指标 <span
+class="math inline">\(k \in \{0,1\}\)</span> 紧凑记作三元组 <span
+class="math inline">\((A_k, A, t_k)\)</span>。）存在提取跨度数据的映射
+<span class="math inline">\(e : \mathsf{El}(\forall \mathcal{U}) \to
+\mathsf{Span}(\mathcal{U})\)</span>（直观上，对 <span
+class="math inline">\(c : \mathsf{El}(\forall \mathcal{U})\)</span>
+取两端基类型 <span class="math inline">\(A_k :=
+\mathsf{El}(k_\mathcal{U}c)\)</span>（<span class="math inline">\(k \in
+\{0,1\}\)</span>）、以 <span class="math inline">\(X_c :=
+\forall_d(x.\mathsf{El}\,x)\,c\)</span> 为 apex 类型（其中 <span
+class="math inline">\(\forall_d\)</span> 为 ACKS 2024
+的依赖版跨度作用，用下标以区分于 <span
+class="math inline">\(\mathsf{dTT}\)</span> 的上标 <span
+class="math inline">\(A^d\)</span>；此处按类型理解，其与示意定义中的宇宙代码
+<span class="math inline">\(X:\mathcal{U}\)</span> 经解码 <span
+class="math inline">\(\mathsf{El}\,X\)</span> 对应），其中 <span
+class="math inline">\(k_\mathcal{U}\)</span> 为 <span
+class="math inline">\(\forall \mathcal{U}\)</span> 的第 <span
+class="math inline">\(k\)</span> 个端点投影，并由依赖分量投影给出两条腿
+<span class="math inline">\(\ell_{k,c} : X_c \to A_k\)</span>、<span
+class="math inline">\(\ell_{k,c}(x_2) :=
+\mathsf{kd}_{x.\mathsf{El}\,x}\,c\,x_2\)</span>；其中 <span
+class="math inline">\(\mathsf{kd}\)</span>
+沿用原论文省略显式端点下标的简写（<span class="math inline">\(k \in
+\{0,1\}\)</span> 分别对应 <span
+class="math inline">\(\ell_{0,c}\)</span> 与 <span
+class="math inline">\(\ell_{1,c}\)</span>），它是基于 <span
+class="math inline">\(\forall(\Sigma(x:A).B) = \Sigma(a_2:\forall
+A).\,\forall_d(x.B)\,a_2\)</span> 与分配方程 <span
+class="math inline">\(k_{\Sigma(x:A).B}(a_2,b_2) = (k_A\,a_2,
+\mathsf{kd}_{x.B}\,a_2\,b_2)\)</span> 的派生操作：对 <span
+class="math inline">\(x:A \vdash B\)</span>、<span
+class="math inline">\(a_2:\forall A\)</span>、<span
+class="math inline">\(b_2:\forall_d(x.B)\,a_2\)</span>，定义为 <span
+class="math inline">\(\mathsf{kd}_{x.B}\,a_2\,b_2 :=
+\pi_2(k_{\Sigma(x:A).B}(a_2, b_2)) : B[x \mapsto
+k_A\,a_2]\)</span>，故本例中恰落在 <span
+class="math inline">\(\mathsf{El}(k_\mathcal{U}c)\)</span> 中），而
+<span class="math inline">\(\mathsf{unspan}\)</span>
+提供它的一个<strong>截面（section）</strong>，即满足单侧往返方程（one-sided
+round-trip equation） <span class="math inline">\(e \circ
+\mathsf{unspan}=
+\mathrm{id}\)</span>（另一侧往返不被要求），因此不能将两者说成一般意义上的同构或双向等价。函数类型
+<span class="math inline">\(\forall(\Pi\,A\,B)\)</span> 则通过 <span
+class="math inline">\(\mathsf{mk}\,\forall\Pi\)</span>
+表达跨度保持：它将“对每个输入跨度都给出输出跨度且与函数应用及两端函数
+<span class="math inline">\(f_k\)</span>
+相容”的数据重组为依赖函数类型上的整体跨度，自然性与往返方程保证这种组织方式与原函数结构相容。教学上，对非依赖情形
+<span class="math inline">\(B \to
+C\)</span>（严格形式化签名请以原论文 <span class="citation">[<a href="#ref-acks24">5</a>]</span>为准），记输入跨度为 <span
+class="math inline">\(B_0 \xleftarrow{p_0} B_2 \xrightarrow{p_1}
+B_1\)</span>、输出跨度为 <span class="math inline">\(C_0
+\xleftarrow{q_0} C_2 \xrightarrow{q_1} C_1\)</span>（其中 <span
+class="math inline">\(B_2, C_2\)</span> 为 apex，<span
+class="math inline">\(B_k, C_k\)</span> 为两端基类型，<span
+class="math inline">\(p_k, q_k\)</span> 为腿），相容性要求给出 apex 函数
+<span class="math inline">\(f : B_2 \to C_2\)</span> 与两端函数 <span
+class="math inline">\(f_k : B_k \to C_k\)</span>（<span
+class="math inline">\(k \in \{0,1\}\)</span>，与上文跨度腿 <span
+class="math inline">\(t_k\)</span> 区分），使以下方块对每个 <span
+class="math inline">\(k \in \{0,1\}\)</span> 交换（即 <span
+class="math inline">\(q_k \circ f = f_k \circ p_k\)</span>）：</p>
+<figure class="diagram"><svg role="img" aria-label="图 1" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="284.76" height="220.96" viewBox="0 0 123.81 96.07">
+<defs>
+<g>
+<g id="fig1-glyph-0-0">
+<path d="M 1.578125 -0.765625 C 1.484375 -0.390625 1.453125 -0.3125 0.6875 -0.3125 C 0.515625 -0.3125 0.421875 -0.3125 0.421875 -0.109375 C 0.421875 0 0.5 0 0.6875 0 L 4.203125 0 C 5.765625 0 6.921875 -1.15625 6.921875 -2.125 C 6.921875 -2.84375 6.34375 -3.40625 5.390625 -3.515625 C 6.421875 -3.703125 7.453125 -4.4375 7.453125 -5.375 C 7.453125 -6.109375 6.796875 -6.734375 5.625 -6.734375 L 2.3125 -6.734375 C 2.125 -6.734375 2.015625 -6.734375 2.015625 -6.53125 C 2.015625 -6.421875 2.109375 -6.421875 2.296875 -6.421875 C 2.3125 -6.421875 2.5 -6.421875 2.671875 -6.40625 C 2.84375 -6.390625 2.9375 -6.375 2.9375 -6.25 C 2.9375 -6.21875 2.921875 -6.1875 2.90625 -6.0625 Z M 3.0625 -3.609375 L 3.671875 -6.046875 C 3.765625 -6.40625 3.78125 -6.421875 4.203125 -6.421875 L 5.484375 -6.421875 C 6.34375 -6.421875 6.5625 -5.84375 6.5625 -5.40625 C 6.5625 -4.546875 5.703125 -3.609375 4.5 -3.609375 Z M 2.625 -0.3125 C 2.484375 -0.3125 2.46875 -0.3125 2.40625 -0.3125 C 2.3125 -0.328125 2.28125 -0.328125 2.28125 -0.421875 C 2.28125 -0.4375 2.28125 -0.46875 2.328125 -0.640625 L 3 -3.390625 L 4.875 -3.390625 C 5.8125 -3.390625 6 -2.65625 6 -2.234375 C 6 -1.265625 5.125 -0.3125 3.96875 -0.3125 Z M 2.625 -0.3125 "/>
+</g>
+<g id="fig1-glyph-0-1">
+<path d="M 7.5 -6.859375 C 7.5 -6.875 7.46875 -6.953125 7.390625 -6.953125 C 7.359375 -6.953125 7.34375 -6.9375 7.234375 -6.828125 L 6.546875 -6.078125 C 6.453125 -6.21875 6 -6.953125 4.90625 -6.953125 C 2.71875 -6.953125 0.5 -4.765625 0.5 -2.484375 C 0.5 -0.859375 1.65625 0.21875 3.171875 0.21875 C 4.015625 0.21875 4.765625 -0.171875 5.296875 -0.625 C 6.21875 -1.4375 6.375 -2.34375 6.375 -2.359375 C 6.375 -2.46875 6.28125 -2.46875 6.265625 -2.46875 C 6.203125 -2.46875 6.15625 -2.4375 6.125 -2.359375 C 6.046875 -2.078125 5.8125 -1.375 5.140625 -0.8125 C 4.453125 -0.25 3.828125 -0.09375 3.328125 -0.09375 C 2.4375 -0.09375 1.390625 -0.59375 1.390625 -2.140625 C 1.390625 -2.703125 1.59375 -4.296875 2.578125 -5.453125 C 3.1875 -6.15625 4.109375 -6.640625 4.984375 -6.640625 C 6 -6.640625 6.578125 -5.890625 6.578125 -4.75 C 6.578125 -4.34375 6.546875 -4.34375 6.546875 -4.234375 C 6.546875 -4.140625 6.65625 -4.140625 6.6875 -4.140625 C 6.828125 -4.140625 6.828125 -4.15625 6.875 -4.34375 Z M 7.5 -6.859375 "/>
+</g>
+<g id="fig1-glyph-0-2">
+<path d="M 3.625 -3.9375 L 4.46875 -3.9375 C 4.65625 -3.9375 4.765625 -3.9375 4.765625 -4.140625 C 4.765625 -4.25 4.65625 -4.25 4.5 -4.25 L 3.671875 -4.25 L 3.890625 -5.375 C 3.921875 -5.578125 4.0625 -6.28125 4.125 -6.40625 C 4.203125 -6.59375 4.375 -6.734375 4.578125 -6.734375 C 4.625 -6.734375 4.875 -6.734375 5.0625 -6.5625 C 4.640625 -6.515625 4.53125 -6.171875 4.53125 -6.03125 C 4.53125 -5.796875 4.71875 -5.671875 4.90625 -5.671875 C 5.15625 -5.671875 5.4375 -5.890625 5.4375 -6.265625 C 5.4375 -6.71875 4.984375 -6.953125 4.578125 -6.953125 C 4.25 -6.953125 3.625 -6.765625 3.328125 -5.796875 C 3.265625 -5.59375 3.25 -5.484375 3 -4.25 L 2.328125 -4.25 C 2.140625 -4.25 2.03125 -4.25 2.03125 -4.0625 C 2.03125 -3.9375 2.125 -3.9375 2.3125 -3.9375 L 2.953125 -3.9375 L 2.21875 -0.046875 C 2.046875 0.90625 1.875 1.796875 1.359375 1.796875 C 1.328125 1.796875 1.078125 1.796875 0.890625 1.625 C 1.34375 1.59375 1.421875 1.25 1.421875 1.09375 C 1.421875 0.875 1.25 0.75 1.0625 0.75 C 0.8125 0.75 0.515625 0.96875 0.515625 1.34375 C 0.515625 1.78125 0.953125 2.015625 1.359375 2.015625 C 1.90625 2.015625 2.296875 1.4375 2.46875 1.0625 C 2.796875 0.4375 3.015625 -0.75 3.03125 -0.8125 Z M 3.625 -3.9375 "/>
+</g>
+<g id="fig1-glyph-0-3">
+<path d="M 0.4375 1.203125 C 0.359375 1.53125 0.34375 1.609375 -0.09375 1.609375 C -0.203125 1.609375 -0.3125 1.609375 -0.3125 1.796875 C -0.3125 1.875 -0.265625 1.90625 -0.1875 1.90625 C 0.078125 1.90625 0.359375 1.890625 0.640625 1.890625 C 0.96875 1.890625 1.296875 1.90625 1.609375 1.90625 C 1.671875 1.90625 1.796875 1.90625 1.796875 1.71875 C 1.796875 1.609375 1.703125 1.609375 1.5625 1.609375 C 1.0625 1.609375 1.0625 1.53125 1.0625 1.453125 C 1.0625 1.328125 1.484375 -0.28125 1.546875 -0.515625 C 1.671875 -0.234375 1.953125 0.109375 2.453125 0.109375 C 3.59375 0.109375 4.828125 -1.328125 4.828125 -2.78125 C 4.828125 -3.703125 4.265625 -4.359375 3.515625 -4.359375 C 3.03125 -4.359375 2.546875 -4 2.234375 -3.625 C 2.125 -4.15625 1.703125 -4.359375 1.34375 -4.359375 C 0.890625 -4.359375 0.703125 -3.96875 0.609375 -3.796875 C 0.4375 -3.453125 0.3125 -2.875 0.3125 -2.84375 C 0.3125 -2.734375 0.40625 -2.734375 0.421875 -2.734375 C 0.515625 -2.734375 0.53125 -2.75 0.59375 -2.96875 C 0.765625 -3.671875 0.953125 -4.140625 1.3125 -4.140625 C 1.484375 -4.140625 1.609375 -4.0625 1.609375 -3.6875 C 1.609375 -3.453125 1.59375 -3.359375 1.546875 -3.1875 Z M 2.171875 -3.078125 C 2.25 -3.34375 2.515625 -3.625 2.6875 -3.765625 C 3.03125 -4.078125 3.328125 -4.140625 3.484375 -4.140625 C 3.890625 -4.140625 4.125 -3.796875 4.125 -3.21875 C 4.125 -2.625 3.796875 -1.5 3.625 -1.125 C 3.28125 -0.4375 2.8125 -0.109375 2.4375 -0.109375 C 1.796875 -0.109375 1.671875 -0.921875 1.671875 -0.984375 C 1.671875 -1 1.671875 -1.03125 1.703125 -1.140625 Z M 2.171875 -3.078125 "/>
+</g>
+<g id="fig1-glyph-0-4">
+<path d="M 4.453125 -4.25 C 4.453125 -4.28125 4.421875 -4.34375 4.359375 -4.34375 C 4.25 -4.34375 3.859375 -3.953125 3.6875 -3.671875 C 3.46875 -4.203125 3.09375 -4.359375 2.765625 -4.359375 C 1.609375 -4.359375 0.390625 -2.90625 0.390625 -1.46875 C 0.390625 -0.5 0.96875 0.109375 1.703125 0.109375 C 2.125 0.109375 2.5 -0.125 2.859375 -0.484375 C 2.765625 -0.140625 2.4375 1.1875 2.421875 1.28125 C 2.34375 1.5625 2.25 1.59375 1.703125 1.609375 C 1.578125 1.609375 1.484375 1.609375 1.484375 1.796875 C 1.484375 1.8125 1.484375 1.90625 1.609375 1.90625 C 1.921875 1.90625 2.265625 1.890625 2.59375 1.890625 C 2.921875 1.890625 3.28125 1.90625 3.609375 1.90625 C 3.65625 1.90625 3.78125 1.90625 3.78125 1.71875 C 3.78125 1.609375 3.6875 1.609375 3.53125 1.609375 C 3.0625 1.609375 3.0625 1.53125 3.0625 1.453125 C 3.0625 1.375 3.078125 1.328125 3.09375 1.234375 Z M 1.71875 -0.109375 C 1.140625 -0.109375 1.09375 -0.875 1.09375 -1.03125 C 1.09375 -1.515625 1.375 -2.578125 1.546875 -3 C 1.859375 -3.734375 2.359375 -4.140625 2.765625 -4.140625 C 3.40625 -4.140625 3.546875 -3.34375 3.546875 -3.265625 C 3.546875 -3.21875 3 -1.0625 2.984375 -1.015625 C 2.828125 -0.734375 2.28125 -0.109375 1.71875 -0.109375 Z M 1.71875 -0.109375 "/>
+</g>
+<g id="fig1-glyph-1-0">
+<path d="M 3.484375 -1.25 L 3.25 -1.25 C 3.234375 -1.109375 3.15625 -0.703125 3.078125 -0.625 C 3.015625 -0.59375 2.484375 -0.59375 2.390625 -0.59375 L 1.125 -0.59375 C 1.84375 -1.234375 2.078125 -1.421875 2.5 -1.75 C 3.015625 -2.15625 3.484375 -2.578125 3.484375 -3.234375 C 3.484375 -4.078125 2.75 -4.578125 1.875 -4.578125 C 1.015625 -4.578125 0.4375 -3.984375 0.4375 -3.34375 C 0.4375 -3 0.734375 -2.96875 0.796875 -2.96875 C 0.96875 -2.96875 1.171875 -3.078125 1.171875 -3.328125 C 1.171875 -3.453125 1.125 -3.6875 0.765625 -3.6875 C 0.96875 -4.1875 1.4375 -4.34375 1.765625 -4.34375 C 2.453125 -4.34375 2.8125 -3.796875 2.8125 -3.234375 C 2.8125 -2.640625 2.390625 -2.15625 2.171875 -1.90625 L 0.5 -0.265625 C 0.4375 -0.203125 0.4375 -0.1875 0.4375 0 L 3.28125 0 Z M 3.484375 -1.25 "/>
+</g>
+<g id="fig1-glyph-2-0">
+<path d="M 2.15625 -4.578125 C 2.171875 -4.59375 2.1875 -4.6875 2.1875 -4.703125 C 2.1875 -4.734375 2.15625 -4.796875 2.078125 -4.796875 C 1.9375 -4.796875 1.375 -4.734375 1.1875 -4.71875 C 1.140625 -4.71875 1.046875 -4.703125 1.046875 -4.5625 C 1.046875 -4.46875 1.140625 -4.46875 1.21875 -4.46875 C 1.546875 -4.46875 1.546875 -4.421875 1.546875 -4.359375 C 1.546875 -4.3125 1.546875 -4.28125 1.53125 -4.21875 L 0.546875 -0.296875 C 0.515625 -0.171875 0.515625 -0.171875 0.515625 -0.15625 C 0.515625 -0.046875 0.59375 0.0625 0.75 0.0625 C 0.9375 0.0625 1.03125 -0.0625 1.078125 -0.21875 C 1.078125 -0.25 1.375 -1.46875 1.40625 -1.5625 C 1.90625 -1.515625 2.296875 -1.359375 2.296875 -1 C 2.296875 -0.953125 2.296875 -0.921875 2.28125 -0.859375 C 2.25 -0.75 2.25 -0.71875 2.25 -0.640625 C 2.25 -0.15625 2.65625 0.0625 2.984375 0.0625 C 3.65625 0.0625 3.859375 -0.984375 3.859375 -0.984375 C 3.859375 -1.078125 3.765625 -1.078125 3.75 -1.078125 C 3.65625 -1.078125 3.640625 -1.046875 3.609375 -0.90625 C 3.53125 -0.609375 3.34375 -0.125 3 -0.125 C 2.8125 -0.125 2.765625 -0.296875 2.765625 -0.484375 C 2.765625 -0.59375 2.765625 -0.609375 2.796875 -0.796875 C 2.8125 -0.8125 2.84375 -0.9375 2.84375 -1.015625 C 2.84375 -1.625 2.015625 -1.71875 1.71875 -1.734375 C 1.921875 -1.859375 2.171875 -2.09375 2.296875 -2.203125 C 2.640625 -2.53125 2.984375 -2.859375 3.375 -2.859375 C 3.453125 -2.859375 3.546875 -2.828125 3.609375 -2.765625 C 3.3125 -2.71875 3.25 -2.484375 3.25 -2.375 C 3.25 -2.21875 3.359375 -2.125 3.515625 -2.125 C 3.703125 -2.125 3.921875 -2.265625 3.921875 -2.5625 C 3.921875 -2.796875 3.75 -3.046875 3.390625 -3.046875 C 2.984375 -3.046875 2.625 -2.765625 2.28125 -2.4375 C 1.984375 -2.15625 1.765625 -1.953125 1.484375 -1.828125 Z M 2.15625 -4.578125 "/>
+</g>
+</g>
+</defs>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig1-glyph-0-0" x="13.111344" y="20.147959"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig1-glyph-1-0" x="20.59589" y="21.627635"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig1-glyph-0-1" x="99.37329" y="20.147959"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig1-glyph-1-0" x="106.426017" y="21.627635"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig1-glyph-0-0" x="12.897415" y="80.262028"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig1-glyph-2-0" x="20.381961" y="81.741704"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig1-glyph-0-1" x="99.159361" y="80.262028"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig1-glyph-2-0" x="106.212088" y="81.741704"/>
+</g>
+<path fill="none" stroke-width="0.39851" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 9.532513 0.00081602 L 72.980674 0.00081602 " transform="matrix(0.990412, 0, 0, -0.990412, 19.066694, 17.516433)"/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" stroke-width="0.39851" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 3.761941 0.00081602 C 3.300486 0.11125 1.269293 0.750188 -0.000695843 1.448288 L -0.000695843 -1.446656 C 1.269293 -0.7525 3.300486 -0.113562 3.761941 0.00081602 Z M 3.761941 0.00081602 " transform="matrix(0.990412, 0, 0, -0.990412, 91.348345, 17.516433)"/>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig1-glyph-0-2" x="59.251685" y="12.111753"/>
+</g>
+<path fill="none" stroke-width="0.39851" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M -0.000290244 -7.670389 L -0.000290244 -48.444125 " transform="matrix(0.990412, 0, 0, -0.990412, 19.066694, 17.516433)"/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" stroke-width="0.39851" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 3.760248 -0.000290244 C 3.298793 0.114088 1.267599 0.753026 0.00155484 1.447181 L 0.00155484 -1.447762 C 1.267599 -0.749662 3.298793 -0.114668 3.760248 -0.000290244 Z M 3.760248 -0.000290244 " transform="matrix(0, 0.990412, 0.990412, 0, 19.066694, 65.494554)"/>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig1-glyph-0-3" x="5.761494" y="48.738193"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig1-glyph-2-0" x="10.726431" y="50.217869"/>
+</g>
+<path fill="none" stroke-width="0.39851" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 86.879556 -7.670389 L 86.879556 -48.444125 " transform="matrix(0.990412, 0, 0, -0.990412, 19.066694, 17.516433)"/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" stroke-width="0.39851" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 3.760248 0.000696482 C 3.298793 0.11113 1.267599 0.750069 0.00155484 1.448168 L 0.00155484 -1.446775 C 1.267599 -0.75262 3.298793 -0.113681 3.760248 0.000696482 Z M 3.760248 0.000696482 " transform="matrix(0, 0.990412, 0.990412, 0, 105.112591, 65.494554)"/>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig1-glyph-0-4" x="108.598982" y="48.738193"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig1-glyph-2-0" x="113.004336" y="50.217869"/>
+</g>
+<path fill="none" stroke-width="0.39851" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 9.749437 -60.694388 L 72.763751 -60.694388 " transform="matrix(0.990412, 0, 0, -0.990412, 19.066694, 17.516433)"/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" stroke-width="0.39851" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 3.761238 0.00182168 C 3.299782 0.112255 1.268589 0.751194 -0.00139938 1.445349 L -0.00139938 -1.44565 C 1.268589 -0.751495 3.299782 -0.112556 3.761238 0.00182168 Z M 3.761238 0.00182168 " transform="matrix(0.990412, 0, 0, -0.990412, 91.134198, 77.63071)"/>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig1-glyph-0-2" x="57.355046" y="87.968427"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig1-glyph-2-0" x="62.186277" y="89.448103"/>
+</g>
+</svg>
+</figure></li>
+<li><p><strong>区分 <span
+class="math inline">\(\mathsf{ap}\)</span>/<span
+class="math inline">\(\mathsf{apd}\)</span>、<span
+class="math inline">\(\mathsf{R}\)</span>、<span
+class="math inline">\(\mathsf{S}\)</span> 与高阶相容方程</strong>：</p>
+<ul>
+<li><p><span class="math inline">\(\mathsf{ap}\)</span> 与 <span
+class="math inline">\(\mathsf{apd}\)</span>
+表达非依赖或依赖函数对跨度结构的保持；</p></li>
+<li><p><span class="math inline">\(\mathsf{R}\)</span>
+表达退化（自反性）结构；</p></li>
+<li><p><span class="math inline">\(\mathsf{S}\)</span>
+交换二重跨度的两个方向；</p></li>
+<li><p>自然性及三重跨度上的相容方程（包括 braid-type
+关系）保证了这些操作在迭代跨度中构成高阶对称群作用（higher symmetric
+group action）。</p></li>
+</ul></li>
+<li><p><strong>语义实现与全局/局部理论</strong>：语义建立在 BCH
+对称半笛卡尔立方体范畴 <span class="math inline">\(\square\)</span>
+的预层模型 <span class="math inline">\(\mathsf{PSh}(\square)\)</span>
+上。按论文约定，维度扩张函子（dimension-extension functor）采用左加：
+<span class="math display">\[
+\mathsf{suc}: \square(J, I) \to \square(1 + J, 1 + I), \qquad
+\mathsf{suc}= 1 + \mathord{\text{--}},
+\]</span> 全局算子 <span class="math inline">\(\forall\)</span> 定义为沿
+<span class="math inline">\(\mathsf{suc}\)</span>
+的预复合（precomposition）（在对象上 <span class="math inline">\(\forall
+\Gamma(I) := \Gamma(1+I)\)</span>，在态射上经 <span
+class="math inline">\(\mathsf{suc}\,f\)</span>
+重索引）。全局理论的操作涉及显式上下文与代换；局部理论提供不显式改变上下文的呈现；两者在民主（democratic）带族范畴（category
+with
+families，CwF）假设下被证明是同构的，且论文通过胶合展示模型证明了布尔闭项的规范性（canonicity） <span class="citation">[<a href="#ref-acks24">5</a>]</span>。</p></li>
+</ul>
+<h4 data-number="4.2.0.1" id="本节要点-3"><span
+class="header-section-number">4.2.0.1</span> 本节要点。</h4>
+<p><span class="math inline">\(\mathsf{dTT}\)</span> 和 ACKS 2024
+展示了把参数性搬进类型论内部的两种不同实现：<span
+class="math inline">\(\mathsf{dTT}\)</span> 属于部分内部，选择用复合模态
+<span class="math inline">\(\triangle\square\)</span>
+限制一元显示结构的使用范围；ACKS 2024
+属于完全内部，完全不引入显式区间语法，靠跨度和对称操作内部地表达二元关系及其高阶版本。两者在语法策略上差异很大，但都不需要像
+Reynolds 路线那样跳到类型论之外去证明参数性。</p>
+<h1 data-number="5" id="sec:semantics"><span
+class="header-section-number">5</span>
+四类语义实现（而非单一历史演化链）</h1>
+<p>参考 Kolomatskaia–Shulman <span class="citation">[<a href="#ref-ks25">6</a>]</span>对内部化语义机制的区分，并将两种不同的立方实现拆开对比，下表仅选取四类代表性语义机制进行并列对照（未单独列出第 <a
+href="#sec:nullary" data-reference-type="ref"
+data-reference="sec:nullary">3.3</a> 节 <span
+class="math inline">\(\mathsf{PNTT}\)</span> 的 <span
+class="math inline">\(\mathsf{PSh}(\mathbin{\Box\mkern-11.5mu/}_2 \times
+\Box_0)\)</span> 实现）：</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>语义机制</strong></th>
+<th style="text-align: left;"><strong>代表理论</strong></th>
+<th style="text-align: left;"><strong>具体模型特征</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">外部关系模型</td>
+<td style="text-align: left;">Reynolds、BJP 2012</td>
+<td style="text-align: left;">关系在元理论扩充上下文 <span
+class="math inline">\(\Gamma^P\)</span> 中解释，导出抽象定理</td>
+</tr>
+<tr>
+<td style="text-align: left;">半立方迭代（无退化）</td>
+<td style="text-align: left;"><span
+class="math inline">\(\mathsf{dTT}\)</span></td>
+<td style="text-align: left;">仅面映射（face map）、无退化；direct
+category 上的 Reedy fibrant 增广半单纯图表</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cartesian-affine bicubical</td>
+<td style="text-align: left;">Cavallo–Harper</td>
+<td style="text-align: left;">含仿射桥维度与笛卡尔路径维度（Kan
+cartesian-affine bicubical sets）</td>
+</tr>
+<tr>
+<td style="text-align: left;">BCH 对称半笛卡尔立方预层</td>
+<td style="text-align: left;">ACKS (2024)</td>
+<td style="text-align: left;"><span
+class="math inline">\(\mathsf{PSh}(\square)\)</span>，通过左加 <span
+class="math inline">\(\mathsf{suc}= 1 +
+\mathord{\text{--}}\)</span>、退化（投影）与对称操作实现定义性跨度</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>上表展示的是并列的设计空间，而非“后者替代前者”的必然历史演进。<span
+class="math inline">\(\mathsf{dTT}\)</span> 有意选择半立方结构，以利用
+direct category 上更具体的 Reedy 构造兼容一般 <span
+class="math inline">\((\infty,1)\)</span>-topos；ACKS 2024 则借助 BCH
+立方体范畴的对称性与退化结构换取无显式区间语法的定义性体验。</p>
+<h1 data-number="6" id="sec:overview"><span
+class="header-section-number">6</span> 五类代表性理论总览与统一框架</h1>
+<h2 data-number="6.1" id="sec:comparison"><span
+class="header-section-number">6.1</span> 代表性理论对比</h2>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>理论</strong></th>
+<th style="text-align: left;"><strong>元数</strong></th>
+<th style="text-align: left;"><strong>内部化</strong></th>
+<th style="text-align: left;"><strong>上下文纪律与核心机制</strong></th>
+<th style="text-align: left;"><strong>主要用途</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Reynolds <span class="citation">[<a href="#ref-reynolds83">1</a>]</span></td>
+<td style="text-align: left;">二元</td>
+<td style="text-align: left;">外部</td>
+<td style="text-align: left;">经典呈现突出闭项；一般关系翻译可处理开放
+<span class="math inline">\(\Gamma^P\)</span></td>
+<td style="text-align: left;">多态性、免费定理</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cavallo–Harper <span class="citation">[<a href="#ref-ch21">4</a>]</span></td>
+<td style="text-align: left;">二元</td>
+<td style="text-align: left;">完全内部</td>
+<td style="text-align: left;">仿射区间限制；<span
+class="math inline">\(\mathsf{Bridge}\)</span>、<span
+class="math inline">\(\mathsf{Gel}\)</span>、立方相等</td>
+<td style="text-align: left;">内部关系推理与立方 <span
+class="math inline">\(\mathsf{HoTT}\)</span> 结合</td>
+</tr>
+<tr>
+<td style="text-align: left;">ACKS (2024) <span class="citation">[<a href="#ref-acks24">5</a>]</span></td>
+<td style="text-align: left;">基本二元跨度（迭代得高阶）</td>
+<td style="text-align: left;">完全内部</td>
+<td style="text-align: left;">无显式区间与额外上下文限制；<span
+class="math inline">\(\forall\)</span>、<span
+class="math inline">\(\mathsf{mk}\,\forall\Pi\)</span>、<span
+class="math inline">\(\mathsf{unspan}\)</span>、<span
+class="math inline">\(\mathsf{R}\)</span>、<span
+class="math inline">\(\mathsf{S}\)</span></td>
+<td style="text-align: left;">定义性内部参数性</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(\mathsf{dTT}\)</span> <span class="citation">[<a href="#ref-ks25">6</a>]</span></td>
+<td style="text-align: left;">一元</td>
+<td style="text-align: left;">部分内部</td>
+<td style="text-align: left;">复合模态 <span
+class="math inline">\(\triangle\square\)</span>/锁保护；display、décalage、半立方</td>
+<td style="text-align: left;">半单纯类型、高阶显示结构</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(\mathsf{PNTT}\)</span> <span class="citation">[<a href="#ref-vnd25">7</a>]</span></td>
+<td style="text-align: left;">零元</td>
+<td style="text-align: left;">完全内部</td>
+<td style="text-align: left;">仿射桥变量 <span
+class="math inline">\(@\mathsf{N}\)</span> 与 <span
+class="math inline">\(\Gamma \backslash x\)</span> 剔除；<span
+class="math inline">\(\mathsf{I}\)</span>、<span
+class="math inline">\(\mathsf{Nm}\)</span>、<span
+class="math inline">\(\mathsf{Gel}\)</span></td>
+<td style="text-align: left;">名义语法（nominal
+syntax）、名字绑定与新鲜性</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 data-number="6.2" id="sec:framework"><span
+class="header-section-number">6.2</span> 统一的概念框架与总分类表</h2>
+<h4 class="unnumbered" id="定义-6.1参数性的一般概念框架">定义
+6.1（参数性的一般概念框架）。</h4>
+<p>与引言中的“四个分析维度”相呼应，在具体构造层面，一种参数性结构可细化为六项要素（将第 <a
+href="#sec:core" data-reference-type="ref"
+data-reference="sec:core">1</a> 节中的“关系解释”与“关系保持”从概念核心单列，并拆分上下文纪律与内部化）：<strong>关系解释</strong>（作用于上下文、类型与项）、<strong>元数</strong>、<strong>关系保持原则</strong>、<strong>上下文纪律</strong>、<strong>内部化方式</strong>以及<strong>语义实现</strong>。其共同数学核心可概括为：
+<span class="math display">\[
+\boxed{\text{Parametricity} = \text{Relational-Structure Interpretation}
++ \text{Structure Preservation}.}
+\]</span>
+（注：该式概括上述共同核心的两项，其余四项为设计维度；“关系性结构”统括经典关系与
+ACKS 的跨度等结构。）</p>
+<p>下表按“四个分析维度 +
+应用目的”共五个讨论维度汇总（不重复列出上述共同核心中的“关系解释”与“关系保持”）：</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>讨论维度</strong></th>
+<th style="text-align: left;"><strong>可能取值</strong></th>
+<th style="text-align: left;"><strong>需要回答的问题</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">元数</td>
+<td style="text-align: left;"><span class="math inline">\(0, 1, 2,
+\dots, n\)</span></td>
+<td style="text-align: left;">关系涉及多少个对象？</td>
+</tr>
+<tr>
+<td style="text-align: left;">内部化</td>
+<td style="text-align: left;">External / Fully / Partially Internal</td>
+<td style="text-align: left;">关系在哪里定义？</td>
+</tr>
+<tr>
+<td style="text-align: left;">上下文</td>
+<td style="text-align: left;">Closed / Open (<span
+class="math inline">\(\Gamma^P\)</span>) / Unrestricted / Modal /
+Affine-freshness</td>
+<td style="text-align: left;">哪些上下文允许使用关系操作？</td>
+</tr>
+<tr>
+<td style="text-align: left;">几何语义</td>
+<td style="text-align: left;">Graph / Semi-cubical / Cubical /
+Simplicial 等</td>
+<td style="text-align: left;">关系结构如何组织成高阶图表？</td>
+</tr>
+<tr>
+<td style="text-align: left;">目的</td>
+<td style="text-align: left;">Free theorems / Definitional IP /
+Semi-simplicial / Nominal</td>
+<td style="text-align: left;">参数性用来解决什么问题？</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h1 data-number="7" id="sec:reading"><span
+class="header-section-number">7</span> 推荐阅读顺序</h1>
+<ol>
+<li><p><strong>Reynolds (1983)</strong> <span class="citation">[<a href="#ref-reynolds83">1</a>]</span>（辅以 <strong>Wadler
+(1989)</strong> <span class="citation">[<a href="#ref-wadler89">2</a>]</span>）：建立关系解释、抽象定理与免费定理的经典直觉。</p></li>
+<li><p><strong>Bernardy, Jansson, Paterson (2012)</strong> <span class="citation">[<a href="#ref-bjp12">3</a>]</span>：理解如何将关系翻译推广到纯类型系统与依赖类型（开放上下文
+<span class="math inline">\(\Gamma^P\)</span>）。</p></li>
+<li><p><strong>Cavallo–Harper (2021)</strong> <span class="citation">[<a href="#ref-ch21">4</a>]</span>：掌握 <span
+class="math inline">\(\mathsf{Bridge}\)</span>、<span
+class="math inline">\(\mathsf{Gel}\)</span>、完全内部参数性以及 <span
+class="math inline">\(\mathsf{Bridge}\)</span> 与 <span
+class="math inline">\(\mathsf{Path}\)</span> 的区别。</p></li>
+<li><p><strong>Altenkirch, Chamoun, Kaposi, Shulman
+(2024)</strong> <span class="citation">[<a href="#ref-acks24">5</a>]</span>：理解如何不显式引入区间与受限上下文，利用
+BCH 预层模型与二元迭代跨度获得定义性内部参数性。</p></li>
+<li><p><strong>Kolomatskaia–Shulman (2025)</strong> <span class="citation">[<a href="#ref-ks25">6</a>]</span>：重点理解 External/Internal
+区别、<span class="math inline">\(\triangle\square\)</span>
+复合模态、display、décalage 与半单纯类型的构造。</p></li>
+<li><p><strong>Van Muylder, Nuyts, Devriese (TYPES 2025 论文集，2026
+年出版)</strong> <span class="citation">[<a href="#ref-vnd25">7</a>]</span>：重点理解 <span
+class="math inline">\(@\mathsf{N}\)</span> 与 <span
+class="math inline">\(\mathsf{I}\)</span> 的区分、上下文剔除 <span
+class="math inline">\(\Gamma \backslash x\)</span>、新鲜性、<span
+class="math inline">\(\mathsf{Gel}\)</span>、<span
+class="math inline">\(\mathsf{Nm}\)</span> 与名义归纳。</p></li>
+</ol>
+<h1 data-number="8" id="sec:summary"><span
+class="header-section-number">8</span> 小结：理解 Parametricity
+的一条主线</h1>
+<figure class="diagram"><svg role="img" aria-label="图 2" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="587.44" height="343.00" viewBox="0 0 255.41 149.13">
+<defs>
+<g>
+<g id="fig2-glyph-0-0">
+<path d="M 0.46875 -6.234375 L 1.390625 -6.15625 C 1.40625 -5.265625 1.40625 -4.375 1.40625 -3.484375 L 1.40625 -3 C 1.40625 -2.109375 1.40625 -1.21875 1.390625 -0.34375 L 0.46875 -0.265625 L 0.46875 0 L 3.140625 0 L 3.140625 -0.265625 L 2.203125 -0.34375 C 2.1875 -1.21875 2.1875 -2.09375 2.1875 -3.046875 L 2.859375 -3.046875 C 3.65625 -3.046875 3.890625 -2.78125 4.09375 -2.03125 L 4.546875 -0.515625 C 4.640625 -0.09375 4.875 0.078125 5.484375 0.078125 C 5.8125 0.078125 6.046875 0.046875 6.25 0 L 6.25 -0.265625 L 5.375 -0.328125 L 4.875 -1.984375 C 4.6875 -2.671875 4.4375 -3.03125 3.75 -3.15625 C 4.875 -3.34375 5.4375 -4.015625 5.4375 -4.8125 C 5.4375 -5.890625 4.625 -6.5 3.203125 -6.5 L 0.46875 -6.5 Z M 2.203125 -6.203125 L 3.09375 -6.203125 C 4.171875 -6.203125 4.6875 -5.671875 4.6875 -4.8125 C 4.6875 -3.984375 4.109375 -3.328125 3.109375 -3.328125 L 2.1875 -3.328125 C 2.1875 -4.421875 2.1875 -5.328125 2.203125 -6.203125 Z M 2.203125 -6.203125 "/>
+</g>
+<g id="fig2-glyph-0-1">
+<path d="M 2.703125 0.140625 C 3.5 0.140625 4.109375 -0.234375 4.5 -0.84375 L 4.359375 -0.96875 C 3.984375 -0.53125 3.53125 -0.3125 2.90625 -0.3125 C 1.921875 -0.3125 1.21875 -0.921875 1.203125 -2.34375 L 4.421875 -2.34375 C 4.453125 -2.484375 4.484375 -2.671875 4.484375 -2.875 C 4.484375 -3.9375 3.796875 -4.734375 2.625 -4.734375 C 1.453125 -4.734375 0.421875 -3.796875 0.421875 -2.296875 C 0.421875 -0.671875 1.390625 0.140625 2.703125 0.140625 Z M 1.21875 -2.625 C 1.28125 -3.78125 1.875 -4.453125 2.609375 -4.453125 C 3.34375 -4.453125 3.765625 -3.90625 3.765625 -3.140625 C 3.765625 -2.78125 3.671875 -2.625 3.359375 -2.625 Z M 1.21875 -2.625 "/>
+</g>
+<g id="fig2-glyph-0-2">
+<path d="M 1.109375 0 L 2.6875 0 L 2.6875 -0.25 L 1.890625 -0.328125 L 1.875 -2.046875 L 1.875 -5.71875 L 1.90625 -7.109375 L 1.765625 -7.1875 L 0.359375 -6.921875 L 0.359375 -6.671875 L 1.140625 -6.640625 L 1.140625 -2.046875 L 1.125 -0.328125 L 0.3125 -0.25 L 0.3125 0 Z M 1.109375 0 "/>
+</g>
+<g id="fig2-glyph-0-3">
+<path d="M 4.078125 0.125 C 4.421875 0.125 4.6875 -0.015625 4.875 -0.328125 L 4.734375 -0.46875 C 4.59375 -0.296875 4.484375 -0.25 4.34375 -0.25 C 4.09375 -0.25 3.96875 -0.40625 3.96875 -0.96875 L 3.96875 -3.171875 C 3.96875 -4.28125 3.46875 -4.734375 2.421875 -4.734375 C 1.421875 -4.734375 0.765625 -4.296875 0.578125 -3.5625 C 0.640625 -3.359375 0.765625 -3.25 0.96875 -3.25 C 1.203125 -3.25 1.34375 -3.359375 1.40625 -3.6875 L 1.53125 -4.328125 C 1.78125 -4.421875 2 -4.453125 2.234375 -4.453125 C 2.9375 -4.453125 3.25 -4.1875 3.25 -3.203125 L 3.25 -2.84375 C 2.859375 -2.75 2.4375 -2.625 2.0625 -2.515625 C 0.890625 -2.171875 0.46875 -1.71875 0.46875 -1.03125 C 0.46875 -0.28125 0.984375 0.140625 1.6875 0.140625 C 2.34375 0.140625 2.734375 -0.15625 3.265625 -0.734375 C 3.34375 -0.203125 3.59375 0.125 4.078125 0.125 Z M 3.25 -1.015625 C 2.6875 -0.46875 2.359375 -0.296875 2 -0.296875 C 1.5 -0.296875 1.171875 -0.59375 1.171875 -1.140625 C 1.171875 -1.625 1.46875 -2.015625 2.21875 -2.296875 C 2.53125 -2.40625 2.875 -2.5 3.25 -2.609375 Z M 3.25 -1.015625 "/>
+</g>
+<g id="fig2-glyph-0-4">
+<path d="M 2.109375 0.140625 C 2.5625 0.140625 2.921875 -0.03125 3.171875 -0.328125 L 3.03125 -0.484375 C 2.796875 -0.34375 2.625 -0.265625 2.359375 -0.265625 C 1.96875 -0.265625 1.75 -0.5 1.75 -1.046875 L 1.75 -4.28125 L 3.03125 -4.28125 L 3.03125 -4.609375 L 1.75 -4.609375 L 1.78125 -6 L 1.296875 -6 L 1.046875 -4.625 L 0.125 -4.546875 L 0.125 -4.28125 L 1.015625 -4.28125 L 1.015625 -1.84375 C 1.015625 -1.53125 1.015625 -1.34375 1.015625 -1.046875 C 1.015625 -0.25 1.359375 0.140625 2.109375 0.140625 Z M 2.109375 0.140625 "/>
+</g>
+<g id="fig2-glyph-0-5">
+<path d="M 1.453125 -5.84375 C 1.734375 -5.84375 1.96875 -6.046875 1.96875 -6.34375 C 1.96875 -6.640625 1.734375 -6.859375 1.453125 -6.859375 C 1.171875 -6.859375 0.9375 -6.640625 0.9375 -6.34375 C 0.9375 -6.046875 1.171875 -5.84375 1.453125 -5.84375 Z M 1.125 0 L 2.59375 0 L 2.59375 -0.25 L 1.90625 -0.328125 C 1.890625 -0.828125 1.875 -1.5625 1.875 -2.046875 L 1.875 -3.390625 L 1.90625 -4.640625 L 1.796875 -4.703125 L 0.328125 -4.359375 L 0.328125 -4.125 L 1.125 -4.09375 C 1.140625 -3.65625 1.15625 -3.171875 1.15625 -2.578125 L 1.15625 -2.046875 C 1.15625 -1.5625 1.15625 -0.828125 1.140625 -0.328125 L 0.390625 -0.25 L 0.390625 0 Z M 1.125 0 "/>
+</g>
+<g id="fig2-glyph-0-6">
+<path d="M 2.65625 0.140625 C 3.84375 0.140625 4.875 -0.6875 4.875 -2.296875 C 4.875 -3.90625 3.796875 -4.734375 2.65625 -4.734375 C 1.5 -4.734375 0.421875 -3.90625 0.421875 -2.296875 C 0.421875 -0.703125 1.46875 0.140625 2.65625 0.140625 Z M 2.65625 -0.140625 C 1.765625 -0.140625 1.21875 -0.90625 1.21875 -2.296875 C 1.21875 -3.6875 1.765625 -4.453125 2.65625 -4.453125 C 3.53125 -4.453125 4.078125 -3.6875 4.078125 -2.296875 C 4.078125 -0.90625 3.53125 -0.140625 2.65625 -0.140625 Z M 2.65625 -0.140625 "/>
+</g>
+<g id="fig2-glyph-0-7">
+<path d="M 4.140625 0 L 5.59375 0 L 5.59375 -0.25 L 4.90625 -0.328125 L 4.890625 -2.046875 L 4.890625 -3.046875 C 4.890625 -4.25 4.421875 -4.734375 3.65625 -4.734375 C 3.0625 -4.734375 2.46875 -4.453125 1.859375 -3.765625 L 1.8125 -4.640625 L 1.6875 -4.703125 L 0.328125 -4.359375 L 0.328125 -4.125 L 1.109375 -4.09375 C 1.125 -3.640625 1.140625 -3.1875 1.140625 -2.578125 L 1.140625 -2.046875 L 1.109375 -0.328125 L 0.375 -0.25 L 0.375 0 L 2.5625 0 L 2.5625 -0.25 L 1.875 -0.328125 L 1.859375 -2.046875 L 1.859375 -3.484375 C 2.453125 -4.078125 2.96875 -4.25 3.34375 -4.25 C 3.859375 -4.25 4.171875 -3.953125 4.171875 -3.0625 L 4.171875 -2.046875 L 4.15625 -0.328125 L 3.40625 -0.25 L 3.40625 0 Z M 4.140625 0 "/>
+</g>
+<g id="fig2-glyph-0-8">
+<path d="M 8.359375 -7.390625 L 8.203125 -7.5625 C 7 -6.796875 5.8125 -5.546875 5.8125 -3.390625 C 5.8125 -1.234375 7 0.015625 8.203125 0.78125 L 8.359375 0.609375 C 7.328125 -0.234375 6.390625 -1.515625 6.390625 -3.390625 C 6.390625 -5.265625 7.328125 -6.546875 8.359375 -7.390625 Z M 8.359375 -7.390625 "/>
+</g>
+<g id="fig2-glyph-0-9">
+<path d="M 2.171875 -7.421875 L 2.0625 -7.359375 C 2.53125 -6.9375 3.109375 -6.234375 3.265625 -5.6875 C 3.9375 -5.21875 4.40625 -6.671875 2.171875 -7.421875 Z M 7.640625 -3.71875 L 7.1875 -3.15625 L 4.640625 -3.15625 C 4.6875 -3.390625 4.6875 -3.625 4.6875 -3.859375 L 4.6875 -5.140625 L 7.6875 -5.140625 C 7.8125 -5.140625 7.90625 -5.1875 7.921875 -5.28125 C 7.609375 -5.5625 7.109375 -5.9375 7.109375 -5.9375 L 6.671875 -5.390625 L 5.234375 -5.390625 C 5.765625 -5.890625 6.3125 -6.515625 6.640625 -7.015625 C 6.84375 -7 6.953125 -7.078125 6.984375 -7.171875 L 6.015625 -7.46875 C 5.765625 -6.828125 5.375 -6 5 -5.390625 L 1.015625 -5.390625 L 1.078125 -5.140625 L 4.09375 -5.140625 L 4.09375 -3.84375 C 4.09375 -3.609375 4.0625 -3.375 4.046875 -3.15625 L 0.4375 -3.15625 L 0.515625 -2.875 L 4 -2.875 C 3.75 -1.59375 2.859375 -0.453125 0.28125 0.53125 L 0.34375 0.671875 C 3.375 -0.140625 4.34375 -1.484375 4.609375 -2.859375 C 5.1875 -1.046875 6.25 0.109375 8.03125 0.671875 C 8.125 0.359375 8.328125 0.15625 8.578125 0.09375 L 8.59375 0 C 6.8125 -0.359375 5.453125 -1.390625 4.796875 -2.875 L 8.234375 -2.875 C 8.359375 -2.875 8.453125 -2.921875 8.46875 -3.03125 C 8.15625 -3.3125 7.640625 -3.71875 7.640625 -3.71875 Z M 7.640625 -3.71875 "/>
+</g>
+<g id="fig2-glyph-0-10">
+<path d="M 3.359375 -1.5625 L 2.5625 -2 C 2.15625 -1.265625 1.265625 -0.265625 0.4375 0.359375 L 0.53125 0.46875 C 1.53125 -0.03125 2.484375 -0.84375 3.03125 -1.484375 C 3.21875 -1.453125 3.296875 -1.484375 3.359375 -1.5625 Z M 5.625 -1.921875 L 5.546875 -1.828125 C 6.296875 -1.328125 7.3125 -0.421875 7.625 0.28125 C 8.375 0.703125 8.609375 -0.921875 5.625 -1.921875 Z M 5.8125 -4.0625 L 5.71875 -3.96875 C 6.09375 -3.75 6.515625 -3.453125 6.890625 -3.109375 C 4.828125 -2.984375 2.90625 -2.875 1.78125 -2.84375 C 3.5625 -3.53125 5.640625 -4.578125 6.6875 -5.296875 C 6.875 -5.21875 7.015625 -5.265625 7.078125 -5.328125 L 6.390625 -5.921875 C 6.046875 -5.625 5.53125 -5.25 4.9375 -4.859375 C 3.84375 -4.796875 2.796875 -4.734375 2.09375 -4.71875 C 2.96875 -5.125 3.90625 -5.6875 4.453125 -6.109375 C 4.640625 -6.0625 4.765625 -6.125 4.8125 -6.203125 L 4.3125 -6.5 C 5.421875 -6.609375 6.453125 -6.734375 7.296875 -6.875 C 7.515625 -6.765625 7.6875 -6.765625 7.765625 -6.84375 L 7.109375 -7.5 C 5.625 -7.109375 2.859375 -6.625 0.65625 -6.4375 L 0.671875 -6.265625 C 1.71875 -6.296875 2.828125 -6.359375 3.890625 -6.453125 C 3.359375 -5.9375 2.40625 -5.15625 1.640625 -4.8125 C 1.5625 -4.796875 1.40625 -4.765625 1.40625 -4.765625 L 1.78125 -4.03125 C 1.84375 -4.0625 1.90625 -4.109375 1.9375 -4.21875 C 2.921875 -4.34375 3.828125 -4.484375 4.53125 -4.59375 C 3.515625 -3.96875 2.328125 -3.328125 1.359375 -2.953125 C 1.234375 -2.921875 1.03125 -2.90625 1.03125 -2.90625 L 1.40625 -2.15625 C 1.46875 -2.171875 1.53125 -2.234375 1.59375 -2.34375 L 4.15625 -2.59375 L 4.15625 -0.125 C 4.15625 -0.015625 4.109375 0.03125 3.953125 0.03125 C 3.78125 0.03125 2.90625 -0.03125 2.90625 -0.03125 L 2.90625 0.109375 C 3.3125 0.15625 3.53125 0.234375 3.65625 0.328125 C 3.75 0.421875 3.8125 0.546875 3.828125 0.71875 C 4.625 0.65625 4.75 0.34375 4.75 -0.109375 L 4.75 -2.65625 C 5.640625 -2.75 6.421875 -2.84375 7.078125 -2.921875 C 7.34375 -2.65625 7.5625 -2.375 7.671875 -2.109375 C 8.40625 -1.75 8.578125 -3.34375 5.8125 -4.0625 Z M 5.8125 -4.0625 "/>
+</g>
+<g id="fig2-glyph-0-11">
+<path d="M 1.609375 0.234375 C 1.234375 0.09375 0.796875 -0.046875 0.796875 -0.515625 C 0.796875 -0.796875 1.015625 -1.046875 1.390625 -1.046875 C 1.796875 -1.046875 2.046875 -0.703125 2.046875 -0.21875 C 2.046875 0.453125 1.75 1.296875 0.828125 1.75 L 0.671875 1.53125 C 1.359375 1.140625 1.5625 0.609375 1.609375 0.234375 Z M 1.609375 0.234375 "/>
+</g>
+<g id="fig2-glyph-0-12">
+<path d="M 7.484375 -7.28125 L 7.09375 -6.765625 L 1.65625 -6.765625 L 0.953125 -7.078125 L 0.953125 -0.046875 C 0.859375 0.015625 0.765625 0.078125 0.703125 0.140625 L 1.390625 0.59375 L 1.609375 0.25 L 8.296875 0.25 C 8.421875 0.25 8.5 0.203125 8.53125 0.109375 C 8.21875 -0.171875 7.734375 -0.578125 7.734375 -0.578125 L 7.296875 -0.015625 L 1.546875 -0.015625 L 1.546875 -6.515625 L 7.984375 -6.515625 C 8.09375 -6.515625 8.1875 -6.5625 8.203125 -6.65625 C 7.9375 -6.921875 7.484375 -7.28125 7.484375 -7.28125 Z M 7.03125 -5.546875 L 6.140625 -5.984375 C 5.828125 -5.25 5.453125 -4.546875 5.015625 -3.90625 C 4.4375 -4.359375 3.703125 -4.859375 2.78125 -5.375 L 2.65625 -5.28125 C 3.265625 -4.78125 4 -4.125 4.6875 -3.4375 C 3.9375 -2.421875 3.09375 -1.5625 2.265625 -0.984375 L 2.359375 -0.859375 C 3.328125 -1.390625 4.25 -2.125 5.0625 -3.0625 C 5.671875 -2.4375 6.203125 -1.8125 6.5 -1.296875 C 7.171875 -0.90625 7.390625 -1.890625 5.453125 -3.546875 C 5.890625 -4.109375 6.296875 -4.734375 6.640625 -5.421875 C 6.859375 -5.390625 6.984375 -5.453125 7.03125 -5.546875 Z M 7.03125 -5.546875 "/>
+</g>
+<g id="fig2-glyph-0-13">
+<path d="M 4.046875 -7.125 L 3.125 -7.46875 C 2.6875 -6.078125 1.65625 -4.40625 0.28125 -3.375 L 0.375 -3.28125 C 2 -4.171875 3.109375 -5.703125 3.6875 -7 C 3.921875 -6.984375 4 -7.03125 4.046875 -7.125 Z M 6.03125 -7.328125 L 5.4375 -7.53125 L 5.34375 -7.46875 C 5.796875 -5.5 6.640625 -4.203125 8.09375 -3.359375 C 8.21875 -3.59375 8.4375 -3.765625 8.6875 -3.8125 L 8.703125 -3.90625 C 7.265625 -4.453125 6.25 -5.671875 5.75 -6.9375 C 5.875 -7.078125 5.96875 -7.21875 6.03125 -7.328125 Z M 4.234375 -3.890625 L 1.578125 -3.890625 L 1.65625 -3.625 L 3.5625 -3.625 C 3.484375 -2.34375 3.125 -0.75 0.734375 0.578125 L 0.859375 0.71875 C 3.578125 -0.53125 4.046875 -2.1875 4.203125 -3.625 L 6.296875 -3.625 C 6.203125 -1.78125 6.03125 -0.40625 5.75 -0.15625 C 5.65625 -0.078125 5.578125 -0.046875 5.40625 -0.046875 C 5.203125 -0.046875 4.46875 -0.109375 4.046875 -0.15625 L 4.046875 0 C 4.421875 0.046875 4.84375 0.15625 4.984375 0.265625 C 5.125 0.34375 5.171875 0.515625 5.171875 0.671875 C 5.578125 0.671875 5.9375 0.578125 6.171875 0.34375 C 6.578125 -0.046875 6.796875 -1.5 6.875 -3.5625 C 7.078125 -3.5625 7.1875 -3.625 7.25 -3.6875 L 6.5625 -4.25 L 6.203125 -3.890625 Z M 4.234375 -3.890625 "/>
+</g>
+<g id="fig2-glyph-0-14">
+<path d="M 1 -7.421875 L 0.890625 -7.359375 C 1.28125 -6.953125 1.765625 -6.28125 1.90625 -5.78125 C 2.5 -5.359375 2.9375 -6.609375 1 -7.421875 Z M 2.078125 -4.734375 C 2.25 -4.765625 2.375 -4.84375 2.40625 -4.90625 L 1.828125 -5.390625 L 1.53125 -5.078125 L 0.265625 -5.078125 L 0.34375 -4.8125 L 1.53125 -4.8125 L 1.53125 -0.859375 C 1.53125 -0.703125 1.484375 -0.640625 1.203125 -0.5 L 1.59375 0.21875 C 1.671875 0.171875 1.78125 0.078125 1.828125 -0.09375 C 2.5 -0.765625 3.125 -1.453125 3.46875 -1.78125 L 3.375 -1.90625 L 2.078125 -0.96875 Z M 7.78125 -0.609375 L 7.375 -0.0625 L 6.078125 -0.0625 L 6.078125 -3.234375 L 8.078125 -3.234375 C 8.203125 -3.234375 8.296875 -3.28125 8.3125 -3.375 C 8.03125 -3.65625 7.5625 -4.03125 7.5625 -4.03125 L 7.15625 -3.5 L 6.078125 -3.5 L 6.078125 -6.359375 L 8.203125 -6.359375 C 8.3125 -6.359375 8.40625 -6.40625 8.4375 -6.5 C 8.140625 -6.765625 7.671875 -7.140625 7.671875 -7.140625 L 7.265625 -6.625 L 3.109375 -6.625 L 3.171875 -6.359375 L 5.5 -6.359375 L 5.5 -0.0625 L 4.203125 -0.0625 L 4.203125 -4.234375 C 4.421875 -4.265625 4.515625 -4.359375 4.53125 -4.484375 L 3.640625 -4.578125 L 3.640625 -0.0625 L 2.4375 -0.0625 L 2.515625 0.203125 L 8.34375 0.203125 C 8.46875 0.203125 8.5625 0.15625 8.578125 0.046875 C 8.28125 -0.21875 7.78125 -0.609375 7.78125 -0.609375 Z M 7.78125 -0.609375 "/>
+</g>
+<g id="fig2-glyph-0-15">
+<path d="M 7.46875 -6.640625 L 7.46875 -4.859375 L 5.171875 -4.859375 L 5.171875 -6.640625 Z M 4.609375 -6.90625 L 4.609375 -4.046875 C 4.609375 -2.1875 4.296875 -0.625 2.6875 0.609375 L 2.8125 0.71875 C 4.28125 -0.109375 4.859375 -1.28125 5.0625 -2.5 L 7.46875 -2.5 L 7.46875 -0.25 C 7.46875 -0.09375 7.421875 -0.03125 7.234375 -0.03125 C 7 -0.03125 5.890625 -0.109375 5.890625 -0.109375 L 5.890625 0.03125 C 6.375 0.09375 6.640625 0.15625 6.796875 0.265625 C 6.9375 0.359375 7 0.515625 7.03125 0.703125 C 7.9375 0.59375 8.03125 0.28125 8.03125 -0.171875 L 8.03125 -6.53125 C 8.21875 -6.5625 8.375 -6.640625 8.4375 -6.71875 L 7.671875 -7.28125 L 7.375 -6.90625 L 5.265625 -6.90625 L 4.609375 -7.203125 Z M 7.46875 -4.609375 L 7.46875 -2.765625 L 5.109375 -2.765625 C 5.15625 -3.1875 5.171875 -3.625 5.171875 -4.0625 L 5.171875 -4.609375 Z M 1.28125 -6.5 L 2.953125 -6.5 L 2.953125 -4.5 L 1.28125 -4.5 Z M 0.71875 -6.765625 L 0.71875 -0.828125 L 0.796875 -0.828125 C 1.09375 -0.828125 1.28125 -0.984375 1.28125 -1.03125 L 1.28125 -1.90625 L 2.953125 -1.90625 L 2.953125 -1.1875 L 3.03125 -1.1875 C 3.234375 -1.1875 3.5 -1.34375 3.515625 -1.40625 L 3.515625 -6.375 C 3.6875 -6.421875 3.84375 -6.5 3.90625 -6.5625 L 3.1875 -7.125 L 2.859375 -6.765625 L 1.390625 -6.765625 L 0.71875 -7.046875 Z M 1.28125 -4.234375 L 2.953125 -4.234375 L 2.953125 -2.171875 L 1.28125 -2.171875 Z M 1.28125 -4.234375 "/>
+</g>
+<g id="fig2-glyph-0-16">
+<path d="M 4.796875 -4.453125 L 7.5 -4.453125 L 7.5 -2.59375 L 4.796875 -2.59375 Z M 4.796875 -4.703125 L 4.796875 -6.53125 L 7.5 -6.53125 L 7.5 -4.703125 Z M 4.796875 -2.328125 L 7.5 -2.328125 L 7.5 -0.421875 L 4.796875 -0.421875 Z M 4.21875 -6.78125 L 4.21875 0.640625 L 4.328125 0.640625 C 4.59375 0.640625 4.796875 0.484375 4.796875 0.40625 L 4.796875 -0.15625 L 7.5 -0.15625 L 7.5 0.609375 L 7.578125 0.609375 C 7.796875 0.609375 8.0625 0.453125 8.078125 0.390625 L 8.078125 -6.40625 C 8.265625 -6.4375 8.40625 -6.515625 8.46875 -6.59375 L 7.75 -7.171875 L 7.40625 -6.78125 L 4.84375 -6.78125 L 4.21875 -7.078125 Z M 1.921875 -7.453125 L 1.921875 -5.390625 L 0.421875 -5.390625 L 0.484375 -5.125 L 1.765625 -5.125 C 1.46875 -3.796875 0.96875 -2.421875 0.265625 -1.390625 L 0.390625 -1.28125 C 1.03125 -1.96875 1.546875 -2.78125 1.921875 -3.671875 L 1.921875 0.6875 L 2.046875 0.6875 C 2.25 0.6875 2.5 0.546875 2.5 0.46875 L 2.5 -4.140625 C 2.859375 -3.75 3.28125 -3.1875 3.40625 -2.734375 C 4 -2.3125 4.453125 -3.53125 2.5 -4.3125 L 2.5 -5.125 L 3.734375 -5.125 C 3.859375 -5.125 3.9375 -5.171875 3.96875 -5.265625 C 3.703125 -5.546875 3.25 -5.90625 3.25 -5.90625 L 2.859375 -5.390625 L 2.5 -5.390625 L 2.5 -7.109375 C 2.734375 -7.140625 2.796875 -7.234375 2.8125 -7.375 Z M 1.921875 -7.453125 "/>
+</g>
+<g id="fig2-glyph-0-17">
+<path d="M 1.6875 -7.46875 L 1.6875 0.703125 L 1.796875 0.703125 C 2.015625 0.703125 2.25 0.5625 2.25 0.484375 L 2.25 -7.125 C 2.484375 -7.171875 2.546875 -7.265625 2.578125 -7.390625 Z M 1.03125 -5.671875 C 1.03125 -5.015625 0.78125 -4.3125 0.53125 -4.015625 C 0.375 -3.859375 0.296875 -3.65625 0.40625 -3.5 C 0.546875 -3.34375 0.859375 -3.4375 1.015625 -3.65625 C 1.25 -3.984375 1.421875 -4.703125 1.1875 -5.65625 Z M 2.53125 -5.953125 L 2.40625 -5.890625 C 2.625 -5.546875 2.84375 -4.984375 2.859375 -4.546875 C 3.328125 -4.09375 3.890625 -5.125 2.53125 -5.953125 Z M 4.015625 -6.890625 C 3.84375 -5.5625 3.453125 -4.21875 2.96875 -3.3125 L 3.109375 -3.234375 C 3.5 -3.6875 3.828125 -4.28125 4.09375 -4.9375 L 5.453125 -4.9375 L 5.453125 -2.78125 L 3.609375 -2.78125 L 3.6875 -2.515625 L 5.453125 -2.515625 L 5.453125 0.109375 L 2.90625 0.109375 L 2.984375 0.375 L 8.46875 0.375 C 8.59375 0.375 8.6875 0.328125 8.703125 0.234375 C 8.421875 -0.046875 7.9375 -0.421875 7.9375 -0.421875 L 7.515625 0.109375 L 6.046875 0.109375 L 6.046875 -2.515625 L 7.96875 -2.515625 C 8.078125 -2.515625 8.1875 -2.5625 8.203125 -2.65625 C 7.921875 -2.921875 7.4375 -3.3125 7.4375 -3.3125 L 7.046875 -2.78125 L 6.046875 -2.78125 L 6.046875 -4.9375 L 8.203125 -4.9375 C 8.328125 -4.9375 8.421875 -4.984375 8.453125 -5.078125 C 8.15625 -5.359375 7.6875 -5.734375 7.6875 -5.734375 L 7.265625 -5.1875 L 6.046875 -5.1875 L 6.046875 -7.09375 C 6.234375 -7.125 6.3125 -7.203125 6.328125 -7.328125 L 5.453125 -7.421875 L 5.453125 -5.1875 L 4.1875 -5.1875 C 4.34375 -5.609375 4.46875 -6.03125 4.578125 -6.484375 C 4.765625 -6.484375 4.859375 -6.5625 4.890625 -6.671875 Z M 4.015625 -6.890625 "/>
+</g>
+<g id="fig2-glyph-0-18">
+<path d="M 0.71875 -7.5625 L 0.5625 -7.390625 C 1.59375 -6.546875 2.53125 -5.265625 2.53125 -3.390625 C 2.53125 -1.515625 1.59375 -0.234375 0.5625 0.609375 L 0.71875 0.78125 C 1.921875 0.015625 3.109375 -1.234375 3.109375 -3.390625 C 3.109375 -5.546875 1.921875 -6.796875 0.71875 -7.5625 Z M 0.71875 -7.5625 "/>
+</g>
+<g id="fig2-glyph-0-19">
+<path d="M 0.46875 -6.234375 L 1.390625 -6.15625 C 1.40625 -5.265625 1.40625 -4.375 1.40625 -3.484375 L 1.40625 -3 C 1.40625 -2.109375 1.40625 -1.21875 1.390625 -0.34375 L 0.46875 -0.265625 L 0.46875 0 L 3.21875 0 L 3.21875 -0.265625 L 2.203125 -0.359375 L 2.1875 -2.65625 L 2.734375 -2.65625 C 4.609375 -2.65625 5.390625 -3.5 5.390625 -4.609375 C 5.390625 -5.765625 4.625 -6.5 3 -6.5 L 0.46875 -6.5 Z M 2.1875 -2.953125 L 2.1875 -3.484375 C 2.1875 -4.40625 2.1875 -5.3125 2.203125 -6.203125 L 2.9375 -6.203125 C 4.09375 -6.203125 4.625 -5.640625 4.625 -4.609375 C 4.625 -3.625 4.0625 -2.953125 2.71875 -2.953125 Z M 2.1875 -2.953125 "/>
+</g>
+<g id="fig2-glyph-0-20">
+<path d="M 1.109375 0 L 2.734375 0 L 2.734375 -0.25 L 1.875 -0.34375 L 1.859375 -2.046875 L 1.859375 -2.875 C 2.125 -3.59375 2.46875 -4.03125 2.9375 -4.25 L 3.015625 -4.171875 C 3.21875 -3.953125 3.375 -3.828125 3.609375 -3.828125 C 3.921875 -3.828125 4.0625 -4.03125 4.0625 -4.34375 C 3.984375 -4.59375 3.6875 -4.734375 3.359375 -4.734375 C 2.75 -4.734375 2.15625 -4.21875 1.859375 -3.40625 L 1.8125 -4.640625 L 1.6875 -4.703125 L 0.328125 -4.359375 L 0.328125 -4.125 L 1.109375 -4.09375 C 1.125 -3.640625 1.140625 -3.1875 1.140625 -2.578125 L 1.140625 -2.046875 L 1.109375 -0.328125 L 0.359375 -0.25 L 0.359375 0 Z M 1.109375 0 "/>
+</g>
+<g id="fig2-glyph-0-21">
+<path d="M 1.96875 0.140625 C 3.1875 0.140625 3.8125 -0.46875 3.8125 -1.25 C 3.8125 -1.875 3.46875 -2.28125 2.5625 -2.59375 L 2.109375 -2.75 C 1.453125 -2.96875 1.203125 -3.21875 1.203125 -3.640625 C 1.203125 -4.109375 1.546875 -4.4375 2.21875 -4.4375 C 2.5 -4.4375 2.75 -4.375 3.03125 -4.234375 L 3.203125 -3.375 L 3.5625 -3.375 L 3.59375 -4.34375 C 3.140625 -4.609375 2.75 -4.734375 2.21875 -4.734375 C 1.15625 -4.734375 0.546875 -4.15625 0.546875 -3.40625 C 0.546875 -2.734375 1.015625 -2.359375 1.734375 -2.09375 L 2.1875 -1.921875 C 2.921875 -1.6875 3.140625 -1.453125 3.140625 -1.015625 C 3.140625 -0.5 2.734375 -0.15625 1.953125 -0.15625 C 1.578125 -0.15625 1.296875 -0.21875 1.046875 -0.328125 L 0.875 -1.28125 L 0.484375 -1.28125 L 0.484375 -0.21875 C 0.96875 0.015625 1.40625 0.140625 1.96875 0.140625 Z M 1.96875 0.140625 "/>
+</g>
+<g id="fig2-glyph-0-22">
+<path d="M 3.09375 -4.34375 L 3.890625 -4.265625 L 2.65625 -0.765625 L 1.34375 -4.28125 L 2.140625 -4.34375 L 2.140625 -4.609375 L -0.078125 -4.609375 L -0.078125 -4.34375 L 0.53125 -4.28125 L 2.25 0.046875 L 2.609375 0.046875 L 4.234375 -4.265625 L 4.859375 -4.34375 L 4.859375 -4.609375 L 3.09375 -4.609375 Z M 3.09375 -4.34375 "/>
+</g>
+<g id="fig2-glyph-0-23">
+<path d="M 7.8125 -3.6875 L 7.390625 -3.15625 L 5.828125 -3.15625 L 5.828125 -4.390625 L 7.09375 -4.390625 L 7.09375 -3.984375 L 7.1875 -3.984375 C 7.375 -3.984375 7.671875 -4.109375 7.6875 -4.171875 L 7.6875 -6.546875 C 7.859375 -6.578125 8 -6.640625 8.0625 -6.71875 L 7.328125 -7.28125 L 7 -6.921875 L 4.109375 -6.921875 L 3.484375 -7.203125 L 3.484375 -3.859375 L 3.5625 -3.859375 C 3.8125 -3.859375 4.0625 -4 4.0625 -4.0625 L 4.0625 -4.390625 L 5.25 -4.390625 L 5.25 -3.15625 L 2.484375 -3.15625 L 2.5625 -2.890625 L 4.921875 -2.890625 C 4.40625 -1.75 3.5 -0.671875 2.375 0.078125 L 2.46875 0.21875 C 3.65625 -0.390625 4.609375 -1.21875 5.25 -2.203125 L 5.25 0.71875 L 5.359375 0.71875 C 5.640625 0.71875 5.828125 0.578125 5.828125 0.515625 L 5.828125 -2.65625 C 6.375 -1.46875 7.25 -0.5 8.15625 0.09375 C 8.25 -0.203125 8.4375 -0.359375 8.6875 -0.40625 L 8.703125 -0.484375 C 7.6875 -0.921875 6.546875 -1.84375 5.9375 -2.890625 L 8.34375 -2.890625 C 8.46875 -2.890625 8.5625 -2.9375 8.59375 -3.03125 C 8.28125 -3.3125 7.8125 -3.6875 7.8125 -3.6875 Z M 7.09375 -6.65625 L 7.09375 -4.65625 L 4.0625 -4.65625 L 4.0625 -6.65625 Z M 2.3125 -5 L 1.984375 -5.125 C 2.296875 -5.703125 2.5625 -6.34375 2.796875 -7 C 3 -7 3.109375 -7.078125 3.15625 -7.1875 L 2.21875 -7.46875 C 1.78125 -5.78125 1.015625 -4.078125 0.25 -3 L 0.375 -2.90625 C 0.765625 -3.28125 1.125 -3.734375 1.46875 -4.25 L 1.46875 0.703125 L 1.5625 0.703125 C 1.796875 0.703125 2.03125 0.546875 2.03125 0.5 L 2.03125 -4.828125 C 2.1875 -4.875 2.28125 -4.921875 2.3125 -5 Z M 2.3125 -5 "/>
+</g>
+<g id="fig2-glyph-0-24">
+<path d="M 4.015625 -2.21875 L 3.921875 -2.15625 C 4.3125 -1.828125 4.75 -1.25 4.859375 -0.78125 C 5.515625 -0.328125 6.015625 -1.71875 4.015625 -2.21875 Z M 5.53125 -7.421875 L 5.53125 -6.046875 L 3.734375 -6.046875 L 3.796875 -5.765625 L 5.53125 -5.765625 L 5.53125 -4.4375 L 3.15625 -4.4375 L 3.21875 -4.171875 L 8.390625 -4.171875 C 8.515625 -4.171875 8.59375 -4.21875 8.625 -4.3125 C 8.328125 -4.578125 7.859375 -4.96875 7.859375 -4.96875 L 7.4375 -4.4375 L 6.109375 -4.4375 L 6.109375 -5.765625 L 7.9375 -5.765625 C 8.0625 -5.765625 8.140625 -5.8125 8.15625 -5.921875 C 7.875 -6.1875 7.40625 -6.5625 7.40625 -6.5625 L 6.984375 -6.046875 L 6.109375 -6.046875 L 6.109375 -7.078125 C 6.328125 -7.125 6.40625 -7.203125 6.421875 -7.328125 Z M 6.53125 -3.875 L 6.53125 -2.90625 L 3.21875 -2.90625 L 3.28125 -2.640625 L 6.53125 -2.640625 L 6.53125 -0.203125 C 6.53125 -0.0625 6.484375 -0.015625 6.3125 -0.015625 C 6.125 -0.015625 5.125 -0.09375 5.125 -0.09375 L 5.125 0.046875 C 5.546875 0.109375 5.796875 0.171875 5.9375 0.28125 C 6.078125 0.375 6.125 0.515625 6.140625 0.703125 C 7 0.609375 7.109375 0.328125 7.109375 -0.15625 L 7.109375 -2.640625 L 8.375 -2.640625 C 8.5 -2.640625 8.578125 -2.6875 8.59375 -2.78125 C 8.328125 -3.046875 7.890625 -3.421875 7.890625 -3.421875 L 7.5 -2.90625 L 7.109375 -2.90625 L 7.109375 -3.546875 C 7.3125 -3.59375 7.390625 -3.65625 7.421875 -3.78125 Z M 0.234375 -2.84375 L 0.53125 -2.0625 C 0.609375 -2.109375 0.6875 -2.1875 0.71875 -2.296875 L 1.6875 -2.75 L 1.6875 -0.21875 C 1.6875 -0.078125 1.65625 -0.03125 1.484375 -0.03125 C 1.34375 -0.03125 0.5625 -0.09375 0.5625 -0.09375 L 0.5625 0.046875 C 0.90625 0.09375 1.09375 0.15625 1.21875 0.265625 C 1.328125 0.359375 1.375 0.515625 1.40625 0.703125 C 2.171875 0.609375 2.25 0.328125 2.25 -0.15625 L 2.25 -3.03125 L 3.75 -3.765625 L 3.703125 -3.890625 L 2.25 -3.421875 L 2.25 -5.171875 L 3.53125 -5.171875 C 3.65625 -5.171875 3.734375 -5.21875 3.765625 -5.3125 C 3.5 -5.578125 3.078125 -5.9375 3.078125 -5.9375 L 2.703125 -5.4375 L 2.25 -5.4375 L 2.25 -7.140625 C 2.46875 -7.171875 2.5625 -7.25 2.59375 -7.375 L 1.6875 -7.46875 L 1.6875 -5.4375 L 0.359375 -5.4375 L 0.4375 -5.171875 L 1.6875 -5.171875 L 1.6875 -3.25 C 1.046875 -3.046875 0.53125 -2.90625 0.234375 -2.84375 Z M 0.234375 -2.84375 "/>
+</g>
+<g id="fig2-glyph-0-25">
+<path d="M 3.765625 -5.625 L 3.671875 -5.5625 C 4 -5.28125 4.390625 -4.765625 4.5 -4.390625 C 5.09375 -4 5.5625 -5.171875 3.765625 -5.625 Z M 4.65625 -7 C 5.34375 -5.9375 6.703125 -4.953125 8.125 -4.375 C 8.171875 -4.578125 8.375 -4.796875 8.65625 -4.84375 L 8.65625 -4.984375 C 7.171875 -5.46875 5.640625 -6.203125 4.8125 -7.109375 C 5.046875 -7.125 5.140625 -7.171875 5.1875 -7.265625 L 4.140625 -7.5 C 3.640625 -6.4375 1.8125 -4.921875 0.34375 -4.21875 L 0.40625 -4.078125 C 2.03125 -4.703125 3.796875 -5.9375 4.65625 -7 Z M 6.171875 -4.0625 L 1.671875 -4.0625 L 1.75 -3.796875 L 6.0625 -3.796875 C 5.765625 -3.375 5.359375 -2.8125 4.984375 -2.375 C 5.203125 -2.234375 5.375 -2.1875 5.546875 -2.203125 C 5.90625 -2.65625 6.421875 -3.3125 6.6875 -3.6875 C 6.890625 -3.71875 7.0625 -3.734375 7.125 -3.796875 L 6.5 -4.40625 Z M 6.5 -0.171875 L 2.4375 -0.171875 L 2.4375 -1.90625 L 6.5 -1.90625 Z M 2.4375 0.515625 L 2.4375 0.09375 L 6.5 0.09375 L 6.5 0.65625 L 6.59375 0.65625 C 6.78125 0.65625 7.078125 0.53125 7.078125 0.484375 L 7.078125 -1.796875 C 7.265625 -1.84375 7.421875 -1.90625 7.46875 -1.984375 L 6.75 -2.546875 L 6.40625 -2.171875 L 2.484375 -2.171875 L 1.859375 -2.46875 L 1.859375 0.703125 L 1.9375 0.703125 C 2.1875 0.703125 2.4375 0.578125 2.4375 0.515625 Z M 2.4375 0.515625 "/>
+</g>
+<g id="fig2-glyph-0-26">
+<path d="M 0.46875 -6.234375 L 1.390625 -6.15625 C 1.40625 -5.265625 1.40625 -4.375 1.40625 -3.484375 L 1.40625 -3 C 1.40625 -2.109375 1.40625 -1.21875 1.390625 -0.34375 L 0.46875 -0.265625 L 0.46875 0 L 3.140625 0 L 3.140625 -0.265625 L 2.21875 -0.34375 C 2.1875 -1.21875 2.1875 -2.109375 2.1875 -3 L 2.1875 -3.484375 C 2.1875 -4.390625 2.1875 -5.28125 2.21875 -6.15625 L 3.140625 -6.234375 L 3.140625 -6.5 L 0.46875 -6.5 Z M 0.46875 -6.234375 "/>
+</g>
+<g id="fig2-glyph-0-27">
+<path d="M 0.375 0 L 4.078125 0 L 4.171875 -1.46875 L 3.8125 -1.46875 L 3.515625 -0.28125 L 1.203125 -0.28125 L 4.03125 -4.359375 L 4.03125 -4.609375 L 0.46875 -4.609375 L 0.40625 -3.265625 L 0.75 -3.234375 L 1.015625 -4.328125 L 3.234375 -4.328125 L 0.375 -0.25 Z M 0.375 0 "/>
+</g>
+<g id="fig2-glyph-0-28">
+<path d="M 4.203125 -7.46875 C 4.1875 -6.890625 4.171875 -6.359375 4.125 -5.859375 L 1.65625 -5.859375 L 1.015625 -6.171875 L 1.015625 0.671875 L 1.109375 0.671875 C 1.359375 0.671875 1.59375 0.53125 1.59375 0.453125 L 1.59375 -5.609375 L 4.109375 -5.609375 C 3.9375 -4.046875 3.46875 -2.8125 1.921875 -1.765625 L 2.046875 -1.609375 C 3.421875 -2.34375 4.09375 -3.203125 4.421875 -4.234375 C 5.140625 -3.609375 5.984375 -2.65625 6.203125 -1.875 C 6.921875 -1.390625 7.265625 -3.078125 4.484375 -4.40625 C 4.578125 -4.78125 4.65625 -5.1875 4.703125 -5.609375 L 7.40625 -5.609375 L 7.40625 -0.265625 C 7.40625 -0.125 7.359375 -0.0625 7.171875 -0.0625 C 6.9375 -0.0625 5.875 -0.140625 5.875 -0.140625 L 5.875 -0.015625 C 6.328125 0.046875 6.59375 0.140625 6.75 0.234375 C 6.890625 0.328125 6.953125 0.484375 6.984375 0.671875 C 7.890625 0.59375 8 0.265625 8 -0.203125 L 8 -5.484375 C 8.171875 -5.515625 8.3125 -5.609375 8.375 -5.65625 L 7.625 -6.234375 L 7.3125 -5.859375 L 4.734375 -5.859375 C 4.75 -6.265625 4.765625 -6.6875 4.796875 -7.140625 C 5 -7.15625 5.078125 -7.265625 5.109375 -7.375 Z M 4.203125 -7.46875 "/>
+</g>
+<g id="fig2-glyph-0-29">
+<path d="M 2.09375 -7.5 L 2 -7.4375 C 2.265625 -7.15625 2.546875 -6.671875 2.5625 -6.28125 C 3.109375 -5.828125 3.671875 -6.96875 2.09375 -7.5 Z M 4.359375 -6.640625 L 3.9375 -6.15625 L 0.578125 -6.15625 L 0.640625 -5.890625 L 4.859375 -5.890625 C 4.984375 -5.890625 5.0625 -5.9375 5.078125 -6.03125 C 4.796875 -6.296875 4.359375 -6.640625 4.359375 -6.640625 Z M 1.296875 -5.625 L 1.1875 -5.578125 C 1.421875 -5.171875 1.703125 -4.515625 1.734375 -4.03125 C 2.25 -3.546875 2.8125 -4.65625 1.296875 -5.625 Z M 4.609375 -4.34375 L 4.203125 -3.84375 L 3.359375 -3.84375 C 3.734375 -4.296875 4.109375 -4.859375 4.296875 -5.234375 C 4.484375 -5.203125 4.578125 -5.296875 4.609375 -5.375 L 3.71875 -5.71875 C 3.625 -5.28125 3.375 -4.4375 3.171875 -3.84375 L 0.421875 -3.84375 L 0.5 -3.578125 L 5.125 -3.578125 C 5.234375 -3.578125 5.328125 -3.625 5.359375 -3.71875 C 5.0625 -3.984375 4.609375 -4.34375 4.609375 -4.34375 Z M 1.75 -0.4375 L 1.75 -2.375 L 3.859375 -2.375 L 3.859375 -0.4375 Z M 1.203125 -2.9375 L 1.203125 0.59375 L 1.296875 0.59375 C 1.578125 0.59375 1.75 0.46875 1.75 0.421875 L 1.75 -0.171875 L 3.859375 -0.171875 L 3.859375 0.421875 L 3.9375 0.421875 C 4.21875 0.421875 4.421875 0.296875 4.421875 0.265625 L 4.421875 -2.34375 C 4.59375 -2.375 4.6875 -2.421875 4.75 -2.5 L 4.109375 -3 L 3.828125 -2.65625 L 1.859375 -2.65625 Z M 5.578125 -7.125 L 5.578125 0.703125 L 5.671875 0.703125 C 5.96875 0.703125 6.140625 0.546875 6.140625 0.515625 L 6.140625 -6.515625 L 7.59375 -6.515625 C 7.359375 -5.75 6.953125 -4.625 6.703125 -4.046875 C 7.515625 -3.296875 7.84375 -2.59375 7.84375 -1.890625 C 7.84375 -1.5 7.75 -1.296875 7.546875 -1.21875 C 7.46875 -1.171875 7.421875 -1.15625 7.3125 -1.15625 C 7.125 -1.15625 6.6875 -1.15625 6.4375 -1.15625 L 6.4375 -1.015625 C 6.6875 -0.984375 6.890625 -0.9375 6.984375 -0.859375 C 7.0625 -0.796875 7.109375 -0.609375 7.109375 -0.421875 C 8.078125 -0.46875 8.4375 -0.890625 8.421875 -1.765625 C 8.421875 -2.515625 8.015625 -3.3125 6.921875 -4.0625 C 7.328125 -4.640625 7.9375 -5.765625 8.25 -6.375 C 8.453125 -6.375 8.59375 -6.390625 8.65625 -6.453125 L 7.96875 -7.140625 L 7.578125 -6.78125 L 6.265625 -6.78125 Z M 5.578125 -7.125 "/>
+</g>
+<g id="fig2-glyph-0-30">
+<path d="M 7.328125 -5.90625 C 6.78125 -5.109375 5.953125 -4.203125 4.984375 -3.359375 L 4.984375 -6.984375 C 5.1875 -7.015625 5.28125 -7.109375 5.296875 -7.234375 L 4.390625 -7.328125 L 4.390625 -2.875 C 3.78125 -2.40625 3.140625 -1.953125 2.5 -1.59375 L 2.59375 -1.46875 C 3.21875 -1.75 3.8125 -2.078125 4.390625 -2.4375 L 4.390625 -0.34375 C 4.390625 0.265625 4.640625 0.4375 5.46875 0.4375 L 6.578125 0.4375 C 8.21875 0.4375 8.59375 0.34375 8.59375 0.03125 C 8.59375 -0.09375 8.53125 -0.15625 8.296875 -0.234375 L 8.265625 -1.5625 L 8.15625 -1.5625 C 8.03125 -0.96875 7.90625 -0.421875 7.828125 -0.28125 C 7.78125 -0.203125 7.734375 -0.171875 7.625 -0.15625 C 7.453125 -0.140625 7.09375 -0.140625 6.59375 -0.140625 L 5.53125 -0.140625 C 5.078125 -0.140625 4.984375 -0.234375 4.984375 -0.484375 L 4.984375 -2.828125 C 6.109375 -3.609375 7.0625 -4.5 7.71875 -5.28125 C 7.9375 -5.203125 8.03125 -5.21875 8.09375 -5.3125 Z M 2.6875 -7.453125 C 2.109375 -5.640625 1.125 -3.859375 0.203125 -2.78125 L 0.328125 -2.6875 C 0.78125 -3.078125 1.234375 -3.5625 1.65625 -4.109375 L 1.65625 0.6875 L 1.765625 0.6875 C 1.984375 0.6875 2.234375 0.546875 2.234375 0.515625 L 2.234375 -4.625 C 2.40625 -4.65625 2.484375 -4.71875 2.515625 -4.796875 L 2.21875 -4.921875 C 2.609375 -5.546875 2.984375 -6.234375 3.28125 -6.953125 C 3.484375 -6.9375 3.59375 -7.015625 3.640625 -7.125 Z M 2.6875 -7.453125 "/>
+</g>
+<g id="fig2-glyph-0-31">
+<path d="M 3.109375 0.109375 L 3.171875 0.359375 L 8.484375 0.359375 C 8.59375 0.359375 8.6875 0.328125 8.703125 0.234375 C 8.4375 -0.046875 7.953125 -0.421875 7.953125 -0.421875 L 7.53125 0.109375 L 6.203125 0.109375 L 6.203125 -1.453125 L 8.078125 -1.453125 C 8.203125 -1.453125 8.28125 -1.484375 8.3125 -1.578125 C 8.03125 -1.84375 7.578125 -2.203125 7.578125 -2.203125 L 7.1875 -1.703125 L 6.203125 -1.703125 L 6.203125 -3.09375 L 8.21875 -3.09375 C 8.34375 -3.09375 8.421875 -3.125 8.453125 -3.234375 C 8.15625 -3.5 7.703125 -3.859375 7.703125 -3.859375 L 7.296875 -3.34375 L 3.625 -3.34375 L 3.6875 -3.09375 L 5.609375 -3.09375 L 5.609375 -1.703125 L 3.6875 -1.703125 L 3.765625 -1.453125 L 5.609375 -1.453125 L 5.609375 0.109375 Z M 4.03125 -6.875 L 4.03125 -4 L 4.109375 -4 C 4.359375 -4 4.59375 -4.125 4.59375 -4.1875 L 4.59375 -4.484375 L 7.28125 -4.484375 L 7.28125 -4.109375 L 7.375 -4.109375 C 7.5625 -4.109375 7.84375 -4.25 7.859375 -4.296875 L 7.859375 -6.515625 C 8.015625 -6.546875 8.15625 -6.625 8.203125 -6.6875 L 7.515625 -7.203125 L 7.203125 -6.875 L 4.640625 -6.875 L 4.03125 -7.140625 Z M 4.59375 -4.75 L 4.59375 -6.609375 L 7.28125 -6.609375 L 7.28125 -4.75 Z M 2.96875 -7.46875 C 2.421875 -7.09375 1.296875 -6.578125 0.359375 -6.3125 L 0.40625 -6.15625 C 0.875 -6.21875 1.375 -6.3125 1.84375 -6.421875 L 1.84375 -4.875 L 0.359375 -4.875 L 0.421875 -4.609375 L 1.734375 -4.609375 C 1.453125 -3.40625 0.96875 -2.171875 0.265625 -1.234375 L 0.390625 -1.109375 C 0.984375 -1.6875 1.46875 -2.359375 1.84375 -3.109375 L 1.84375 0.6875 L 1.921875 0.6875 C 2.203125 0.6875 2.40625 0.53125 2.40625 0.484375 L 2.40625 -3.859375 C 2.703125 -3.53125 3.015625 -3.078125 3.109375 -2.703125 C 3.65625 -2.296875 4.109375 -3.40625 2.40625 -4.09375 L 2.40625 -4.609375 L 3.578125 -4.609375 C 3.703125 -4.609375 3.796875 -4.65625 3.8125 -4.75 C 3.546875 -5.015625 3.125 -5.359375 3.125 -5.359375 L 2.734375 -4.875 L 2.40625 -4.875 L 2.40625 -6.5625 C 2.734375 -6.65625 3.03125 -6.75 3.28125 -6.84375 C 3.484375 -6.78125 3.640625 -6.796875 3.71875 -6.875 Z M 2.96875 -7.46875 "/>
+</g>
+<g id="fig2-glyph-0-32">
+<path d="M 4 -7.59375 L 3.921875 -7.53125 C 4.234375 -7.265625 4.609375 -6.796875 4.734375 -6.453125 C 5.375 -6.078125 5.796875 -7.296875 4 -7.59375 Z M 7.71875 -6.875 L 7.296875 -6.3125 L 1.9375 -6.3125 L 1.25 -6.625 L 1.25 -4.0625 C 1.25 -2.46875 1.15625 -0.75 0.296875 0.640625 L 0.453125 0.734375 C 1.734375 -0.625 1.828125 -2.578125 1.828125 -4.078125 L 1.828125 -6.0625 L 8.28125 -6.0625 C 8.40625 -6.0625 8.5 -6.109375 8.515625 -6.203125 C 8.21875 -6.484375 7.71875 -6.875 7.71875 -6.875 Z M 6.3125 -2.421875 L 2.484375 -2.421875 L 2.5625 -2.171875 L 3.28125 -2.171875 C 3.59375 -1.53125 4 -1.015625 4.53125 -0.609375 C 3.625 -0.09375 2.515625 0.28125 1.265625 0.53125 L 1.3125 0.6875 C 2.734375 0.515625 3.9375 0.171875 4.921875 -0.34375 C 5.765625 0.171875 6.828125 0.484375 8.125 0.6875 C 8.1875 0.390625 8.375 0.203125 8.625 0.15625 L 8.625 0.046875 C 7.40625 -0.046875 6.3125 -0.25 5.421875 -0.640625 C 6.046875 -1.03125 6.5625 -1.515625 6.953125 -2.09375 C 7.1875 -2.09375 7.296875 -2.109375 7.375 -2.1875 L 6.75 -2.796875 Z M 6.265625 -2.171875 C 5.9375 -1.671875 5.484375 -1.234375 4.9375 -0.859375 C 4.34375 -1.203125 3.84375 -1.625 3.5 -2.171875 Z M 4.296875 -5.703125 L 3.40625 -5.8125 L 3.40625 -4.828125 L 2.03125 -4.828125 L 2.109375 -4.5625 L 3.40625 -4.5625 L 3.40625 -2.71875 L 3.515625 -2.71875 C 3.734375 -2.71875 3.96875 -2.828125 3.96875 -2.90625 L 3.96875 -3.21875 L 5.890625 -3.21875 L 5.890625 -2.8125 L 6 -2.8125 C 6.21875 -2.8125 6.453125 -2.9375 6.453125 -3 L 6.453125 -4.5625 L 8.078125 -4.5625 C 8.203125 -4.5625 8.28125 -4.609375 8.3125 -4.703125 C 8.03125 -4.984375 7.59375 -5.34375 7.59375 -5.34375 L 7.1875 -4.828125 L 6.453125 -4.828125 L 6.453125 -5.484375 C 6.671875 -5.5 6.75 -5.578125 6.78125 -5.703125 L 5.890625 -5.8125 L 5.890625 -4.828125 L 3.96875 -4.828125 L 3.96875 -5.484375 C 4.1875 -5.5 4.28125 -5.578125 4.296875 -5.703125 Z M 5.890625 -4.5625 L 5.890625 -3.484375 L 3.96875 -3.484375 L 3.96875 -4.5625 Z M 5.890625 -4.5625 "/>
+</g>
+<g id="fig2-glyph-0-33">
+<path d="M 3.765625 0.140625 C 4.484375 0.140625 5.09375 0 5.6875 -0.359375 L 5.703125 -1.78125 L 5.3125 -1.78125 L 5.046875 -0.4375 C 4.671875 -0.234375 4.28125 -0.15625 3.84375 -0.15625 C 2.40625 -0.15625 1.34375 -1.25 1.34375 -3.25 C 1.34375 -5.21875 2.40625 -6.328125 3.875 -6.328125 C 4.296875 -6.328125 4.625 -6.25 4.96875 -6.078125 L 5.234375 -4.71875 L 5.640625 -4.71875 L 5.609375 -6.140625 C 5.046875 -6.484375 4.5 -6.640625 3.765625 -6.640625 C 1.90625 -6.640625 0.5 -5.328125 0.5 -3.234375 C 0.5 -1.140625 1.84375 0.140625 3.765625 0.140625 Z M 3.765625 0.140625 "/>
+</g>
+<g id="fig2-glyph-0-34">
+<path d="M 3.125 -4.34375 L 3.828125 -4.265625 L 3.28125 -3.484375 L 2.71875 -2.671875 L 1.59375 -4.28125 L 2.28125 -4.34375 L 2.28125 -4.609375 L 0.15625 -4.609375 L 0.15625 -4.34375 L 0.765625 -4.28125 L 2.171875 -2.21875 L 0.734375 -0.328125 L 0.09375 -0.25 L 0.09375 0 L 1.84375 0 L 1.84375 -0.25 L 1.15625 -0.328125 L 1.734375 -1.171875 L 2.328125 -2 L 3.484375 -0.3125 L 2.75 -0.25 L 2.75 0 L 4.9375 0 L 4.9375 -0.25 L 4.34375 -0.3125 L 2.859375 -2.453125 L 4.234375 -4.28125 L 4.828125 -4.34375 L 4.828125 -4.609375 L 3.125 -4.609375 Z M 3.125 -4.34375 "/>
+</g>
+<g id="fig2-glyph-0-35">
+<path d="M 4.0625 0.078125 L 5.4375 0 L 5.4375 -0.234375 L 4.765625 -0.3125 L 4.765625 -3.390625 L 4.796875 -4.5625 L 4.703125 -4.671875 L 3.328125 -4.515625 L 3.328125 -4.28125 L 4.046875 -4.203125 L 4.046875 -1.140625 C 3.625 -0.65625 3.15625 -0.359375 2.640625 -0.359375 C 2.0625 -0.359375 1.75 -0.703125 1.75 -1.65625 L 1.75 -3.390625 L 1.78125 -4.5625 L 1.6875 -4.671875 L 0.296875 -4.515625 L 0.296875 -4.296875 L 1.03125 -4.1875 L 1.015625 -1.65625 C 1 -0.328125 1.484375 0.140625 2.328125 0.140625 C 3.03125 0.140625 3.59375 -0.25 4.046875 -0.828125 Z M 4.0625 0.078125 "/>
+</g>
+<g id="fig2-glyph-0-36">
+<path d="M 0.46875 -6.234375 L 1.390625 -6.15625 C 1.40625 -5.265625 1.40625 -4.375 1.40625 -3.4375 L 1.40625 -3.1875 C 1.40625 -2.125 1.40625 -1.21875 1.390625 -0.34375 L 0.46875 -0.265625 L 0.46875 0 L 3.015625 0 C 5.09375 0 6.359375 -1.25 6.359375 -3.25 C 6.359375 -5.3125 5.140625 -6.5 3.140625 -6.5 L 0.46875 -6.5 Z M 2.203125 -0.296875 C 2.1875 -1.203125 2.1875 -2.109375 2.1875 -3.1875 L 2.1875 -3.4375 C 2.1875 -4.40625 2.1875 -5.3125 2.203125 -6.203125 L 3.03125 -6.203125 C 4.640625 -6.203125 5.515625 -5.171875 5.515625 -3.25 C 5.515625 -1.421875 4.640625 -0.296875 2.9375 -0.296875 Z M 2.203125 -0.296875 "/>
+</g>
+<g id="fig2-glyph-0-37">
+<path d="M 2.65625 0.140625 C 3.5 0.140625 4.03125 -0.21875 4.4375 -0.84375 L 4.296875 -0.953125 C 3.890625 -0.515625 3.4375 -0.3125 2.90625 -0.3125 C 1.90625 -0.3125 1.203125 -1.046875 1.203125 -2.34375 C 1.203125 -3.640625 1.90625 -4.453125 2.8125 -4.453125 C 3.015625 -4.453125 3.21875 -4.421875 3.40625 -4.34375 L 3.59375 -3.6875 C 3.65625 -3.375 3.796875 -3.25 4.046875 -3.25 C 4.234375 -3.25 4.359375 -3.34375 4.421875 -3.5625 C 4.21875 -4.28125 3.5625 -4.734375 2.765625 -4.734375 C 1.53125 -4.734375 0.421875 -3.84375 0.421875 -2.234375 C 0.421875 -0.75 1.34375 0.140625 2.65625 0.140625 Z M 2.65625 0.140625 "/>
+</g>
+<g id="fig2-glyph-0-38">
+<path d="M 3.28125 0.140625 C 4.421875 0.140625 5.25 -0.828125 5.25 -2.34375 C 5.25 -3.8125 4.484375 -4.734375 3.390625 -4.734375 C 2.84375 -4.734375 2.296875 -4.515625 1.859375 -3.984375 L 1.8125 -4.640625 L 1.6875 -4.703125 L 0.328125 -4.359375 L 0.328125 -4.125 L 1.109375 -4.09375 C 1.140625 -3.640625 1.140625 -3.171875 1.140625 -2.5625 L 1.140625 0.234375 L 1.125 2 L 0.359375 2.0625 L 0.359375 2.3125 L 2.75 2.3125 L 2.75 2.0625 L 1.875 2 L 1.859375 0.234375 L 1.859375 -0.515625 C 2.296875 -0.03125 2.796875 0.140625 3.28125 0.140625 Z M 1.875 -3.75 C 2.328125 -4.1875 2.71875 -4.328125 3.109375 -4.328125 C 3.921875 -4.328125 4.46875 -3.6875 4.46875 -2.328125 C 4.46875 -0.84375 3.84375 -0.296875 3.0625 -0.296875 C 2.625 -0.296875 2.265625 -0.40625 1.875 -0.78125 Z M 1.875 -3.75 "/>
+</g>
+<g id="fig2-glyph-0-39">
+<path d="M 0.359375 -0.03125 L 0.453125 0.234375 L 8.3125 0.234375 C 8.453125 0.234375 8.53125 0.1875 8.5625 0.09375 C 8.234375 -0.203125 7.703125 -0.609375 7.703125 -0.609375 L 7.25 -0.03125 L 4.5 -0.03125 L 4.5 -3.875 L 7.609375 -3.875 C 7.734375 -3.875 7.828125 -3.921875 7.84375 -4.03125 C 7.53125 -4.3125 7.015625 -4.71875 7.015625 -4.71875 L 6.546875 -4.15625 L 4.5 -4.15625 L 4.5 -7.046875 C 4.71875 -7.078125 4.796875 -7.171875 4.8125 -7.296875 L 3.890625 -7.390625 L 3.890625 -0.03125 Z M 0.359375 -0.03125 "/>
+</g>
+<g id="fig2-glyph-0-40">
+<path d="M 7.703125 -7.265625 L 7.21875 -6.671875 L 0.359375 -6.671875 L 0.453125 -6.421875 L 3.953125 -6.421875 L 3.953125 0.6875 L 4.0625 0.6875 C 4.34375 0.6875 4.546875 0.53125 4.546875 0.484375 L 4.546875 -4.453125 C 5.5 -3.921875 6.75 -3.046875 7.234375 -2.328125 C 8.078125 -1.96875 8.125 -3.671875 4.546875 -4.640625 L 4.546875 -6.421875 L 8.34375 -6.421875 C 8.46875 -6.421875 8.5625 -6.453125 8.578125 -6.5625 C 8.25 -6.859375 7.703125 -7.265625 7.703125 -7.265625 Z M 7.703125 -7.265625 "/>
+</g>
+<g id="fig2-glyph-0-41">
+<path d="M 3.625 -7.453125 L 3.546875 -7.390625 C 4 -7.015625 4.546875 -6.359375 4.703125 -5.828125 C 5.359375 -5.390625 5.765625 -6.796875 3.625 -7.453125 Z M 6.25 -5.265625 C 5.9375 -4 5.375 -2.890625 4.5 -1.9375 C 3.5625 -2.796875 2.859375 -3.90625 2.453125 -5.265625 Z M 7.703125 -6.109375 L 7.25 -5.53125 L 0.421875 -5.53125 L 0.5 -5.265625 L 2.265625 -5.265625 C 2.609375 -3.734375 3.25 -2.53125 4.125 -1.5625 C 3.1875 -0.671875 1.9375 0.046875 0.359375 0.578125 L 0.4375 0.71875 C 2.125 0.28125 3.46875 -0.359375 4.484375 -1.21875 C 5.40625 -0.34375 6.5625 0.28125 7.953125 0.703125 C 8.0625 0.390625 8.3125 0.21875 8.625 0.203125 L 8.640625 0.09375 C 7.203125 -0.234375 5.9375 -0.796875 4.90625 -1.609375 C 5.921875 -2.59375 6.59375 -3.8125 7 -5.265625 L 8.296875 -5.265625 C 8.421875 -5.265625 8.5 -5.3125 8.53125 -5.40625 C 8.21875 -5.703125 7.703125 -6.109375 7.703125 -6.109375 Z M 7.703125 -6.109375 "/>
+</g>
+<g id="fig2-glyph-0-42">
+<path d="M 0.359375 -0.609375 L 0.75 0.203125 C 0.84375 0.15625 0.921875 0.078125 0.953125 -0.03125 C 2.21875 -0.546875 3.15625 -1.015625 3.828125 -1.375 L 3.78125 -1.484375 C 2.421875 -1.09375 1 -0.734375 0.359375 -0.609375 Z M 2.96875 -7 L 2.109375 -7.421875 C 1.84375 -6.75 1.109375 -5.484375 0.53125 -4.96875 C 0.46875 -4.921875 0.296875 -4.890625 0.296875 -4.890625 L 0.609375 -4.078125 C 0.671875 -4.09375 0.734375 -4.140625 0.78125 -4.203125 C 1.390625 -4.359375 1.96875 -4.515625 2.375 -4.640625 C 1.84375 -3.890625 1.15625 -3.109375 0.59375 -2.65625 C 0.53125 -2.59375 0.328125 -2.5625 0.328125 -2.5625 L 0.65625 -1.75 C 0.71875 -1.78125 0.78125 -1.828125 0.84375 -1.921875 C 2.03125 -2.265625 3.078125 -2.625 3.671875 -2.84375 L 3.65625 -2.984375 C 2.65625 -2.828125 1.6875 -2.6875 1.03125 -2.59375 C 2 -3.390625 3.09375 -4.515625 3.65625 -5.296875 C 3.828125 -5.25 3.953125 -5.3125 4 -5.390625 L 3.203125 -5.921875 C 3.0625 -5.625 2.84375 -5.28125 2.578125 -4.90625 C 1.921875 -4.875 1.296875 -4.84375 0.84375 -4.828125 C 1.484375 -5.40625 2.234375 -6.25 2.640625 -6.859375 C 2.8125 -6.84375 2.921875 -6.921875 2.96875 -7 Z M 4.078125 -4.359375 L 4.078125 -0.234375 C 4.078125 0.296875 4.28125 0.421875 5.140625 0.421875 L 6.453125 0.421875 C 8.28125 0.421875 8.625 0.359375 8.625 0.0625 C 8.625 -0.046875 8.5625 -0.125 8.34375 -0.1875 L 8.328125 -1.546875 L 8.203125 -1.546875 C 8.09375 -0.921875 7.96875 -0.40625 7.90625 -0.25 C 7.859375 -0.15625 7.8125 -0.109375 7.6875 -0.109375 C 7.5 -0.078125 7.0625 -0.078125 6.484375 -0.078125 L 5.1875 -0.078125 C 4.703125 -0.078125 4.640625 -0.140625 4.640625 -0.328125 L 4.640625 -3.8125 L 7.34375 -3.8125 L 7.34375 -3.078125 L 7.4375 -3.078125 C 7.625 -3.078125 7.90625 -3.21875 7.90625 -3.28125 L 7.90625 -6.375 C 8.109375 -6.421875 8.265625 -6.5 8.328125 -6.5625 L 7.578125 -7.140625 L 7.25 -6.765625 L 3.71875 -6.765625 L 3.796875 -6.515625 L 7.34375 -6.515625 L 7.34375 -4.078125 L 4.75 -4.078125 L 4.078125 -4.375 Z M 4.078125 -4.359375 "/>
+</g>
+<g id="fig2-glyph-0-43">
+<path d="M 2.0625 -7.453125 C 1.71875 -6.765625 1.015625 -5.75 0.328125 -5.09375 L 0.4375 -5 C 1.28125 -5.53125 2.09375 -6.359375 2.546875 -6.953125 C 2.75 -6.921875 2.828125 -6.953125 2.875 -7.0625 Z M 6.984375 -4.859375 L 6.984375 -3.78125 L 5.578125 -3.78125 L 5.578125 -4.859375 Z M 3.0625 -3.78125 L 3.15625 -3.5 L 5 -3.5 L 5 -2.5 L 2.78125 -2.5 L 2.859375 -2.234375 L 5 -2.234375 L 5 -1.15625 L 2.484375 -1.15625 L 2.546875 -0.90625 L 5 -0.90625 L 5 0.703125 L 5.109375 0.703125 C 5.328125 0.703125 5.578125 0.546875 5.578125 0.46875 L 5.578125 -0.90625 L 8.3125 -0.90625 C 8.4375 -0.90625 8.53125 -0.9375 8.5625 -1.03125 C 8.265625 -1.3125 7.78125 -1.6875 7.78125 -1.6875 L 7.359375 -1.15625 L 5.578125 -1.15625 L 5.578125 -2.234375 L 7.9375 -2.234375 C 8.046875 -2.234375 8.125 -2.28125 8.15625 -2.375 C 7.875 -2.65625 7.390625 -3.015625 7.390625 -3.015625 L 6.984375 -2.5 L 5.578125 -2.5 L 5.578125 -3.5 L 6.984375 -3.5 L 6.984375 -3.234375 L 7.078125 -3.234375 C 7.265625 -3.234375 7.546875 -3.359375 7.5625 -3.421875 L 7.5625 -4.859375 L 8.453125 -4.859375 C 8.578125 -4.859375 8.65625 -4.90625 8.6875 -5 C 8.453125 -5.25 8.0625 -5.578125 8.0625 -5.578125 L 7.71875 -5.125 L 7.5625 -5.125 L 7.5625 -6.0625 C 7.75 -6.109375 7.890625 -6.171875 7.9375 -6.234375 L 7.21875 -6.796875 L 6.890625 -6.4375 L 5.578125 -6.4375 L 5.578125 -7.125 C 5.796875 -7.171875 5.875 -7.25 5.890625 -7.375 L 5 -7.46875 L 5 -6.4375 L 3.125 -6.4375 L 3.203125 -6.171875 L 5 -6.171875 L 5 -5.125 L 2.65625 -5.125 L 2.71875 -4.859375 L 5 -4.859375 L 5 -3.78125 Z M 6.984375 -5.125 L 5.578125 -5.125 L 5.578125 -6.171875 L 6.984375 -6.171875 Z M 2.15625 -5.6875 C 1.8125 -4.765625 1.046875 -3.46875 0.234375 -2.625 L 0.34375 -2.5 C 0.734375 -2.796875 1.109375 -3.15625 1.453125 -3.53125 L 1.453125 0.703125 L 1.5625 0.703125 C 1.78125 0.703125 2.03125 0.546875 2.03125 0.5 L 2.03125 -3.875 C 2.171875 -3.90625 2.265625 -3.96875 2.296875 -4.046875 L 1.984375 -4.15625 C 2.25 -4.515625 2.5 -4.875 2.671875 -5.1875 C 2.875 -5.171875 2.953125 -5.203125 3 -5.296875 Z M 2.15625 -5.6875 "/>
+</g>
+<g id="fig2-glyph-0-44">
+<path d="M 2.0625 -0.296875 C 2.390625 -0.296875 2.625 -0.546875 2.625 -0.84375 C 2.625 -1.15625 2.390625 -1.390625 2.0625 -1.390625 C 1.75 -1.390625 1.515625 -1.15625 1.515625 -0.84375 C 1.515625 -0.546875 1.75 -0.296875 2.0625 -0.296875 Z M 2.0625 -3.890625 C 2.390625 -3.890625 2.625 -4.140625 2.625 -4.421875 C 2.625 -4.734375 2.390625 -4.96875 2.0625 -4.96875 C 1.75 -4.96875 1.515625 -4.734375 1.515625 -4.421875 C 1.515625 -4.140625 1.75 -3.890625 2.0625 -3.890625 Z M 2.0625 -3.890625 "/>
+</g>
+<g id="fig2-glyph-0-45">
+<path d="M 7.703125 -4.796875 L 7.25 -4.21875 L 4.296875 -4.21875 C 4.390625 -4.921875 4.40625 -5.6875 4.4375 -6.46875 L 7.703125 -6.46875 C 7.828125 -6.46875 7.90625 -6.515625 7.9375 -6.609375 C 7.625 -6.90625 7.125 -7.296875 7.125 -7.296875 L 6.671875 -6.734375 L 0.984375 -6.734375 L 1.0625 -6.46875 L 3.78125 -6.46875 C 3.78125 -5.6875 3.765625 -4.9375 3.671875 -4.21875 L 0.421875 -4.21875 L 0.515625 -3.953125 L 3.640625 -3.953125 C 3.375 -2.234375 2.625 -0.703125 0.328125 0.546875 L 0.453125 0.71875 C 3.09375 -0.5 3.953125 -2.09375 4.25 -3.953125 L 4.75 -3.953125 L 4.75 -0.296875 C 4.75 0.203125 4.921875 0.34375 5.671875 0.34375 L 6.71875 0.34375 C 8.21875 0.34375 8.53125 0.25 8.53125 -0.03125 C 8.53125 -0.15625 8.46875 -0.234375 8.265625 -0.296875 L 8.25 -1.671875 L 8.125 -1.671875 C 8.015625 -1.078125 7.90625 -0.515625 7.84375 -0.359375 C 7.796875 -0.265625 7.75 -0.234375 7.640625 -0.21875 C 7.5 -0.203125 7.171875 -0.203125 6.734375 -0.203125 L 5.765625 -0.203125 C 5.375 -0.203125 5.328125 -0.265625 5.328125 -0.421875 L 5.328125 -3.953125 L 8.3125 -3.953125 C 8.4375 -3.953125 8.515625 -4 8.53125 -4.09375 C 8.21875 -4.390625 7.703125 -4.796875 7.703125 -4.796875 Z M 7.703125 -4.796875 "/>
+</g>
+<g id="fig2-glyph-0-46">
+<path d="M 8.3125 -2.84375 L 7.65625 -3.390625 C 7.375 -3.0625 6.75 -2.453125 6.21875 -2.03125 C 5.953125 -2.484375 5.734375 -2.984375 5.5625 -3.515625 L 7.03125 -3.515625 L 7.03125 -3.1875 L 7.125 -3.1875 C 7.3125 -3.1875 7.59375 -3.34375 7.609375 -3.40625 L 7.609375 -6.5625 C 7.78125 -6.609375 7.9375 -6.671875 7.984375 -6.734375 L 7.265625 -7.296875 L 6.9375 -6.9375 L 4.484375 -6.9375 L 3.8125 -7.265625 L 3.8125 -0.296875 C 3.8125 -0.109375 3.78125 -0.046875 3.5 0.078125 L 3.8125 0.71875 C 3.875 0.703125 3.9375 0.640625 4 0.546875 C 4.828125 0.09375 5.625 -0.390625 6.046875 -0.625 L 6 -0.75 L 4.375 -0.171875 L 4.375 -3.515625 L 5.375 -3.515625 C 5.828125 -1.546875 6.671875 -0.125 8.125 0.640625 C 8.203125 0.359375 8.390625 0.203125 8.625 0.15625 L 8.625 0.078125 C 7.671875 -0.28125 6.890625 -0.984375 6.3125 -1.875 C 6.984375 -2.15625 7.703125 -2.578125 8.046875 -2.828125 C 8.171875 -2.78125 8.265625 -2.78125 8.3125 -2.84375 Z M 4.375 -6.40625 L 4.375 -6.671875 L 7.03125 -6.671875 L 7.03125 -5.375 L 4.375 -5.375 Z M 4.375 -5.109375 L 7.03125 -5.109375 L 7.03125 -3.78125 L 4.375 -3.78125 Z M 0.765625 -7.234375 L 0.765625 0.6875 L 0.859375 0.6875 C 1.140625 0.6875 1.328125 0.53125 1.328125 0.484375 L 1.328125 -6.6875 L 2.59375 -6.6875 C 2.359375 -5.96875 2.03125 -4.921875 1.796875 -4.359375 C 2.5 -3.6875 2.765625 -3.015625 2.765625 -2.375 C 2.765625 -2.015625 2.671875 -1.84375 2.515625 -1.75 C 2.4375 -1.703125 2.390625 -1.6875 2.28125 -1.6875 C 2.125 -1.6875 1.75 -1.6875 1.546875 -1.6875 L 1.546875 -1.546875 C 1.765625 -1.53125 1.953125 -1.46875 2.03125 -1.40625 C 2.109375 -1.328125 2.140625 -1.140625 2.140625 -0.953125 C 3.0625 -0.984375 3.375 -1.390625 3.375 -2.234375 C 3.375 -2.9375 3 -3.703125 2.015625 -4.390625 C 2.40625 -4.9375 2.96875 -5.96875 3.265625 -6.53125 C 3.46875 -6.53125 3.59375 -6.5625 3.671875 -6.625 L 2.953125 -7.3125 L 2.5625 -6.953125 L 1.4375 -6.953125 Z M 0.765625 -7.234375 "/>
+</g>
+<g id="fig2-glyph-0-47">
+<path d="M 5.96875 -6.703125 L 5.96875 -1.109375 L 6.078125 -1.109375 C 6.265625 -1.109375 6.515625 -1.234375 6.515625 -1.328125 L 6.515625 -6.375 C 6.734375 -6.40625 6.8125 -6.5 6.828125 -6.625 Z M 7.5625 -7.3125 L 7.5625 -0.203125 C 7.5625 -0.078125 7.515625 -0.015625 7.375 -0.015625 C 7.203125 -0.015625 6.359375 -0.078125 6.359375 -0.078125 L 6.359375 0.0625 C 6.734375 0.109375 6.9375 0.171875 7.0625 0.265625 C 7.1875 0.375 7.234375 0.515625 7.25 0.703125 C 8.03125 0.609375 8.125 0.328125 8.125 -0.15625 L 8.125 -6.96875 C 8.328125 -7 8.421875 -7.078125 8.453125 -7.203125 Z M 0.84375 -3.171875 L 0.84375 0.109375 L 0.921875 0.109375 C 1.15625 0.109375 1.390625 -0.015625 1.390625 -0.078125 L 1.390625 -2.90625 L 2.609375 -2.90625 L 2.609375 0.6875 L 2.71875 0.6875 C 2.9375 0.6875 3.171875 0.546875 3.171875 0.46875 L 3.171875 -2.90625 L 4.40625 -2.90625 L 4.40625 -0.796875 C 4.40625 -0.703125 4.375 -0.65625 4.28125 -0.65625 C 4.15625 -0.65625 3.671875 -0.703125 3.671875 -0.703125 L 3.671875 -0.546875 C 3.90625 -0.515625 4.046875 -0.453125 4.125 -0.359375 C 4.203125 -0.265625 4.234375 -0.09375 4.25 0.078125 C 4.890625 -0.015625 4.96875 -0.28125 4.96875 -0.734375 L 4.96875 -2.796875 C 5.140625 -2.828125 5.296875 -2.90625 5.359375 -2.96875 L 4.609375 -3.515625 L 4.3125 -3.171875 L 3.171875 -3.171875 L 3.171875 -4.25 L 5.375 -4.25 C 5.5 -4.25 5.59375 -4.296875 5.609375 -4.390625 C 5.328125 -4.65625 4.859375 -5.015625 4.859375 -5.015625 L 4.453125 -4.5 L 3.171875 -4.5 L 3.171875 -5.703125 L 5.078125 -5.703125 C 5.203125 -5.703125 5.296875 -5.75 5.3125 -5.859375 C 5.03125 -6.125 4.5625 -6.484375 4.5625 -6.484375 L 4.171875 -5.96875 L 3.171875 -5.96875 L 3.171875 -7.09375 C 3.40625 -7.125 3.46875 -7.21875 3.484375 -7.34375 L 2.609375 -7.4375 L 2.609375 -5.96875 L 1.53125 -5.96875 C 1.671875 -6.21875 1.796875 -6.484375 1.90625 -6.75 C 2.09375 -6.75 2.1875 -6.8125 2.234375 -6.921875 L 1.359375 -7.1875 C 1.171875 -6.296875 0.84375 -5.40625 0.484375 -4.828125 L 0.609375 -4.734375 C 0.890625 -5 1.15625 -5.328125 1.390625 -5.703125 L 2.609375 -5.703125 L 2.609375 -4.5 L 0.28125 -4.5 L 0.359375 -4.25 L 2.609375 -4.25 L 2.609375 -3.171875 L 1.453125 -3.171875 L 0.84375 -3.4375 Z M 0.84375 -3.171875 "/>
+</g>
+<g id="fig2-glyph-0-48">
+<path d="M 0.078125 1.546875 L 0.484375 1.546875 L 3.0625 -6.890625 L 2.671875 -6.890625 Z M 0.078125 1.546875 "/>
+</g>
+<g id="fig2-glyph-0-49">
+<path d="M 1.703125 -7.46875 L 1.703125 -5.4375 L 0.34375 -5.4375 L 0.421875 -5.171875 L 1.59375 -5.171875 C 1.375 -3.796875 0.953125 -2.453125 0.234375 -1.40625 L 0.359375 -1.296875 C 0.9375 -1.921875 1.390625 -2.625 1.703125 -3.421875 L 1.703125 0.6875 L 1.8125 0.6875 C 2.03125 0.6875 2.28125 0.546875 2.28125 0.46875 L 2.28125 -4 C 2.546875 -3.625 2.84375 -3.140625 2.953125 -2.75 C 3.46875 -2.34375 3.9375 -3.375 2.28125 -4.1875 L 2.28125 -5.171875 L 3.421875 -5.171875 C 3.546875 -5.171875 3.625 -5.203125 3.65625 -5.3125 C 3.375 -5.578125 2.9375 -5.9375 2.9375 -5.9375 L 2.546875 -5.4375 L 2.28125 -5.4375 L 2.28125 -7.125 C 2.5 -7.15625 2.5625 -7.234375 2.59375 -7.375 Z M 3.765625 -5.234375 L 3.765625 -2.25 L 3.84375 -2.25 C 4.09375 -2.25 4.328125 -2.390625 4.328125 -2.4375 L 4.328125 -2.75 L 5.390625 -2.75 C 5.375 -2.40625 5.359375 -2.0625 5.28125 -1.75 L 2.921875 -1.75 L 3 -1.484375 L 5.203125 -1.484375 C 4.953125 -0.6875 4.3125 -0.015625 2.5625 0.546875 L 2.65625 0.703125 C 4.859375 0.203125 5.578125 -0.53125 5.859375 -1.484375 L 5.9375 -1.484375 C 6.171875 -0.6875 6.703125 0.21875 8.203125 0.671875 C 8.25 0.3125 8.4375 0.203125 8.75 0.140625 L 8.765625 0.03125 C 7.140625 -0.296875 6.421875 -0.859375 6.125 -1.484375 L 8.328125 -1.484375 C 8.453125 -1.484375 8.53125 -1.53125 8.5625 -1.625 C 8.28125 -1.90625 7.8125 -2.265625 7.8125 -2.265625 L 7.421875 -1.75 L 5.921875 -1.75 C 5.984375 -2.0625 6.015625 -2.40625 6.03125 -2.75 L 7.21875 -2.75 L 7.21875 -2.390625 L 7.296875 -2.390625 C 7.484375 -2.390625 7.765625 -2.53125 7.78125 -2.59375 L 7.78125 -4.875 C 7.953125 -4.921875 8.078125 -4.984375 8.140625 -5.046875 L 7.4375 -5.578125 L 7.125 -5.234375 L 4.375 -5.234375 L 3.765625 -5.515625 Z M 6.390625 -7.4375 L 6.390625 -6.484375 L 5.140625 -6.484375 L 5.140625 -7.109375 C 5.375 -7.140625 5.453125 -7.21875 5.484375 -7.359375 L 4.59375 -7.4375 L 4.59375 -6.484375 L 3.203125 -6.484375 L 3.28125 -6.21875 L 4.59375 -6.21875 L 4.59375 -5.484375 L 4.6875 -5.484375 C 4.90625 -5.484375 5.140625 -5.59375 5.140625 -5.65625 L 5.140625 -6.21875 L 6.390625 -6.21875 L 6.390625 -5.5 L 6.484375 -5.5 C 6.703125 -5.5 6.953125 -5.625 6.953125 -5.6875 L 6.953125 -6.21875 L 8.3125 -6.21875 C 8.4375 -6.21875 8.515625 -6.265625 8.53125 -6.359375 C 8.265625 -6.625 7.84375 -6.953125 7.84375 -6.953125 L 7.453125 -6.484375 L 6.953125 -6.484375 L 6.953125 -7.109375 C 7.171875 -7.140625 7.25 -7.21875 7.28125 -7.359375 Z M 4.328125 -3.859375 L 7.21875 -3.859375 L 7.21875 -3.03125 L 4.328125 -3.03125 Z M 4.328125 -4.125 L 4.328125 -4.984375 L 7.21875 -4.984375 L 7.21875 -4.125 Z M 4.328125 -4.125 "/>
+</g>
+<g id="fig2-glyph-0-50">
+<path d="M 3.53125 -2.296875 L 2.671875 -2.390625 L 2.671875 -0.140625 C 2.671875 0.328125 2.84375 0.453125 3.65625 0.453125 L 4.875 0.453125 C 6.578125 0.453125 6.890625 0.359375 6.890625 0.078125 C 6.890625 -0.03125 6.828125 -0.09375 6.625 -0.15625 L 6.609375 -1.1875 L 6.484375 -1.1875 C 6.375 -0.71875 6.28125 -0.34375 6.203125 -0.203125 C 6.15625 -0.109375 6.125 -0.09375 5.984375 -0.09375 C 5.84375 -0.078125 5.4375 -0.0625 4.90625 -0.0625 L 3.71875 -0.0625 C 3.296875 -0.0625 3.25 -0.109375 3.25 -0.234375 L 3.25 -2.09375 C 3.421875 -2.109375 3.515625 -2.1875 3.53125 -2.296875 Z M 1.84375 -2.203125 L 1.6875 -2.203125 C 1.65625 -1.453125 1.203125 -0.796875 0.78125 -0.5625 C 0.609375 -0.4375 0.5 -0.265625 0.59375 -0.09375 C 0.703125 0.09375 1.015625 0.03125 1.234375 -0.140625 C 1.609375 -0.40625 2.046875 -1.109375 1.84375 -2.203125 Z M 6.875 -2.1875 L 6.765625 -2.109375 C 7.265625 -1.640625 7.828125 -0.828125 7.9375 -0.203125 C 8.59375 0.296875 9.078125 -1.21875 6.875 -2.1875 Z M 4.03125 -2.671875 L 3.921875 -2.59375 C 4.328125 -2.203125 4.8125 -1.53125 4.890625 -1.015625 C 5.484375 -0.5625 5.9375 -1.859375 4.03125 -2.671875 Z M 7.765625 -6.5 L 7.34375 -5.984375 L 4.453125 -5.984375 C 4.5625 -6.328125 4.65625 -6.703125 4.71875 -7.09375 C 4.890625 -7.09375 5.015625 -7.15625 5.0625 -7.296875 L 4.109375 -7.46875 C 4.046875 -6.953125 3.9375 -6.453125 3.796875 -5.984375 L 0.546875 -5.984375 L 0.625 -5.703125 L 3.703125 -5.703125 C 3.203125 -4.375 2.21875 -3.234375 0.3125 -2.53125 L 0.390625 -2.40625 C 1.859375 -2.828125 2.84375 -3.46875 3.5 -4.25 C 3.9375 -3.921875 4.4375 -3.390625 4.609375 -2.96875 C 5.21875 -2.65625 5.53125 -3.84375 3.625 -4.390625 C 3.9375 -4.796875 4.171875 -5.234375 4.359375 -5.703125 L 4.90625 -5.703125 C 5.46875 -4.1875 6.625 -3.109375 8.0625 -2.46875 C 8.140625 -2.75 8.328125 -2.921875 8.578125 -2.953125 L 8.59375 -3.046875 C 7.140625 -3.5 5.765625 -4.421875 5.109375 -5.703125 L 8.296875 -5.703125 C 8.421875 -5.703125 8.5 -5.75 8.53125 -5.859375 C 8.234375 -6.125 7.765625 -6.5 7.765625 -6.5 Z M 7.765625 -6.5 "/>
+</g>
+<g id="fig2-glyph-0-51">
+<path d="M 4.8125 -7.453125 L 4.703125 -7.375 C 5.09375 -7.046875 5.53125 -6.4375 5.625 -5.953125 C 6.234375 -5.515625 6.703125 -6.8125 4.8125 -7.453125 Z M 2.484375 -4.9375 L 2.125 -5.078125 C 2.46875 -5.671875 2.75 -6.3125 3.015625 -7 C 3.21875 -6.984375 3.328125 -7.0625 3.359375 -7.171875 L 2.421875 -7.46875 C 1.9375 -5.75 1.109375 -4.015625 0.328125 -2.9375 L 0.453125 -2.84375 C 0.859375 -3.25 1.265625 -3.734375 1.625 -4.265625 L 1.625 0.703125 L 1.734375 0.703125 C 1.96875 0.703125 2.1875 0.5625 2.21875 0.5 L 2.21875 -4.765625 C 2.359375 -4.8125 2.453125 -4.859375 2.484375 -4.9375 Z M 7.84375 -6.140625 L 7.4375 -5.609375 L 2.71875 -5.609375 L 2.796875 -5.34375 L 4.5 -5.34375 C 4.515625 -2.78125 4.296875 -0.96875 2.53125 0.609375 L 2.609375 0.71875 C 4.34375 -0.375 4.890625 -1.78125 5.0625 -3.671875 L 7.046875 -3.671875 C 7 -1.609375 6.890625 -0.390625 6.6875 -0.15625 C 6.609375 -0.078125 6.546875 -0.0625 6.375 -0.0625 C 6.203125 -0.0625 5.65625 -0.109375 5.328125 -0.140625 L 5.328125 0.015625 C 5.625 0.0625 5.953125 0.15625 6.0625 0.234375 C 6.1875 0.34375 6.21875 0.5 6.203125 0.671875 C 6.5625 0.671875 6.890625 0.578125 7.109375 0.359375 C 7.46875 -0.015625 7.59375 -1.25 7.640625 -3.59375 C 7.828125 -3.609375 7.9375 -3.65625 8 -3.734375 L 7.3125 -4.296875 L 6.953125 -3.921875 L 5.078125 -3.921875 C 5.125 -4.375 5.140625 -4.84375 5.140625 -5.34375 L 8.359375 -5.34375 C 8.484375 -5.34375 8.5625 -5.390625 8.59375 -5.484375 C 8.3125 -5.765625 7.84375 -6.140625 7.84375 -6.140625 Z M 7.84375 -6.140625 "/>
+</g>
+<g id="fig2-glyph-0-52">
+<path d="M 4.9375 -4.109375 L 4.8125 -4.0625 C 5.140625 -3.546875 5.46875 -2.734375 5.453125 -2.109375 C 6.015625 -1.546875 6.671875 -2.9375 4.9375 -4.109375 Z M 1.140625 -6.59375 L 1.140625 -2.6875 L 0.40625 -2.6875 L 0.484375 -2.421875 L 2.8125 -2.421875 C 2.28125 -1.390625 1.40625 -0.421875 0.3125 0.265625 L 0.40625 0.390625 C 1.796875 -0.265625 2.890625 -1.21875 3.515625 -2.421875 L 3.546875 -2.421875 L 3.546875 -0.171875 C 3.546875 -0.046875 3.5 0.015625 3.328125 0.015625 C 3.140625 0.015625 2.25 -0.0625 2.25 -0.0625 L 2.25 0.078125 C 2.65625 0.140625 2.875 0.21875 3 0.3125 C 3.125 0.390625 3.171875 0.546875 3.1875 0.71875 C 4 0.640625 4.09375 0.34375 4.09375 -0.109375 L 4.09375 -5.921875 C 4.28125 -5.953125 4.421875 -6.03125 4.484375 -6.09375 L 3.75 -6.65625 L 3.46875 -6.3125 L 2.515625 -6.3125 C 2.671875 -6.5625 2.859375 -6.875 2.984375 -7.109375 C 3.171875 -7.125 3.28125 -7.1875 3.296875 -7.328125 L 2.359375 -7.46875 C 2.3125 -7.125 2.234375 -6.640625 2.171875 -6.3125 L 1.78125 -6.3125 Z M 3.546875 -2.6875 L 1.671875 -2.6875 L 1.671875 -3.734375 L 3.546875 -3.734375 Z M 7.96875 -5.6875 L 7.59375 -5.15625 L 7.375 -5.15625 L 7.375 -7.015625 C 7.578125 -7.046875 7.671875 -7.125 7.703125 -7.25 L 6.796875 -7.359375 L 6.796875 -5.15625 L 4.328125 -5.15625 L 4.40625 -4.890625 L 6.796875 -4.890625 L 6.796875 -0.234375 C 6.796875 -0.078125 6.75 -0.03125 6.5625 -0.03125 C 6.375 -0.03125 5.390625 -0.109375 5.390625 -0.109375 L 5.390625 0.03125 C 5.8125 0.078125 6.0625 0.15625 6.203125 0.265625 C 6.328125 0.359375 6.390625 0.515625 6.421875 0.703125 C 7.265625 0.609375 7.375 0.296875 7.375 -0.171875 L 7.375 -4.890625 L 8.453125 -4.890625 C 8.578125 -4.890625 8.65625 -4.9375 8.6875 -5.03125 C 8.40625 -5.3125 7.96875 -5.6875 7.96875 -5.6875 Z M 3.546875 -4 L 1.671875 -4 L 1.671875 -4.890625 L 3.546875 -4.890625 Z M 3.546875 -5.171875 L 1.671875 -5.171875 L 1.671875 -6.046875 L 3.546875 -6.046875 Z M 3.546875 -5.171875 "/>
+</g>
+<g id="fig2-glyph-0-53">
+<path d="M 4.5 -6.234375 L 5.40625 -6.15625 C 5.4375 -5.28125 5.4375 -4.40625 5.4375 -3.515625 L 2.1875 -3.515625 C 2.1875 -4.40625 2.1875 -5.296875 2.203125 -6.15625 L 3.125 -6.234375 L 3.125 -6.5 L 0.46875 -6.5 L 0.46875 -6.234375 L 1.390625 -6.15625 C 1.40625 -5.265625 1.40625 -4.375 1.40625 -3.484375 L 1.40625 -3 C 1.40625 -2.109375 1.40625 -1.21875 1.390625 -0.34375 L 0.46875 -0.265625 L 0.46875 0 L 3.125 0 L 3.125 -0.265625 L 2.203125 -0.34375 C 2.1875 -1.21875 2.1875 -2.109375 2.1875 -3.21875 L 5.4375 -3.21875 C 5.4375 -2.109375 5.4375 -1.21875 5.40625 -0.34375 L 4.5 -0.265625 L 4.5 0 L 7.140625 0 L 7.140625 -0.265625 L 6.234375 -0.34375 C 6.203125 -1.21875 6.203125 -2.109375 6.203125 -3 L 6.203125 -3.484375 C 6.203125 -4.390625 6.203125 -5.28125 6.234375 -6.15625 L 7.140625 -6.234375 L 7.140625 -6.5 L 4.5 -6.5 Z M 4.5 -6.234375 "/>
+</g>
+<g id="fig2-glyph-0-54">
+<path d="M 2.328125 -1.8125 C 1.671875 -1.8125 1.28125 -2.34375 1.28125 -3.140625 C 1.28125 -3.9375 1.6875 -4.46875 2.34375 -4.46875 C 2.96875 -4.46875 3.40625 -3.953125 3.40625 -3.15625 C 3.40625 -2.359375 2.96875 -1.8125 2.328125 -1.8125 Z M 2.328125 -1.546875 C 3.40625 -1.546875 4.078125 -2.1875 4.078125 -3.140625 C 4.078125 -3.546875 3.96875 -3.890625 3.75 -4.15625 L 4.796875 -4.125 L 4.796875 -4.609375 L 4.640625 -4.703125 L 3.53125 -4.359375 C 3.25 -4.59375 2.84375 -4.734375 2.34375 -4.734375 C 1.265625 -4.734375 0.59375 -4.109375 0.59375 -3.140625 C 0.59375 -2.53125 0.859375 -2.046875 1.328125 -1.78125 C 0.859375 -1.40625 0.671875 -1.09375 0.671875 -0.75 C 0.671875 -0.375 0.875 -0.109375 1.28125 0.015625 C 0.671875 0.296875 0.359375 0.65625 0.359375 1.140625 C 0.359375 1.828125 0.890625 2.3125 2.21875 2.3125 C 3.875 2.3125 4.75 1.5 4.75 0.671875 C 4.75 -0.078125 4.25 -0.515625 3.171875 -0.515625 L 1.859375 -0.515625 C 1.375 -0.515625 1.171875 -0.734375 1.171875 -1.03125 C 1.171875 -1.28125 1.28125 -1.453125 1.5 -1.703125 C 1.734375 -1.609375 2.015625 -1.546875 2.328125 -1.546875 Z M 1.46875 0.09375 C 1.625 0.109375 1.796875 0.125 2.03125 0.125 L 3.125 0.125 C 3.875 0.125 4.125 0.46875 4.125 0.859375 C 4.125 1.5 3.484375 2 2.234375 2 C 1.40625 2 0.921875 1.65625 0.921875 1.015625 C 0.921875 0.625 1.09375 0.390625 1.46875 0.09375 Z M 1.46875 0.09375 "/>
+</g>
+<g id="fig2-glyph-0-55">
+<path d="M 4.15625 0 L 5.609375 0 L 5.609375 -0.25 L 4.921875 -0.328125 C 4.921875 -0.8125 4.90625 -1.546875 4.90625 -2.046875 L 4.90625 -3.046875 C 4.90625 -4.265625 4.4375 -4.734375 3.65625 -4.734375 C 3.046875 -4.734375 2.453125 -4.4375 1.859375 -3.75 L 1.859375 -5.71875 L 1.875 -7.109375 L 1.75 -7.1875 L 0.359375 -6.921875 L 0.359375 -6.671875 L 1.140625 -6.640625 L 1.140625 -2.046875 L 1.125 -0.328125 L 0.375 -0.25 L 0.375 0 L 2.5625 0 L 2.5625 -0.25 L 1.890625 -0.328125 L 1.875 -2.046875 L 1.875 -3.484375 C 2.46875 -4.078125 2.96875 -4.25 3.34375 -4.25 C 3.859375 -4.25 4.171875 -3.953125 4.171875 -3.0625 L 4.171875 -2.046875 L 4.15625 -0.328125 L 3.421875 -0.25 L 3.421875 0 Z M 4.15625 0 "/>
+</g>
+<g id="fig2-glyph-0-56">
+<path d="M 2.359375 0.140625 C 3.71875 0.140625 4.625 -0.546875 4.625 -1.671875 C 4.625 -2.578125 4.203125 -3.078125 2.84375 -3.640625 L 2.4375 -3.796875 C 1.734375 -4.09375 1.328125 -4.46875 1.328125 -5.140625 C 1.328125 -5.921875 1.921875 -6.3125 2.75 -6.3125 C 3.109375 -6.3125 3.375 -6.25 3.65625 -6.09375 L 3.90625 -4.890625 L 4.28125 -4.890625 L 4.3125 -6.15625 C 3.875 -6.46875 3.390625 -6.640625 2.71875 -6.640625 C 1.5625 -6.640625 0.640625 -6.0625 0.640625 -4.9375 C 0.640625 -4.03125 1.1875 -3.46875 2.25 -3.03125 L 2.625 -2.875 C 3.609375 -2.46875 3.921875 -2.125 3.921875 -1.46875 C 3.921875 -0.609375 3.28125 -0.171875 2.296875 -0.171875 C 1.84375 -0.171875 1.5 -0.234375 1.140625 -0.453125 L 0.890625 -1.703125 L 0.53125 -1.703125 L 0.46875 -0.375 C 0.90625 -0.09375 1.609375 0.140625 2.359375 0.140625 Z M 2.359375 0.140625 "/>
+</g>
+<g id="fig2-glyph-0-57">
+<path d="M 7.640625 -6.984375 L 7.1875 -6.421875 L 4.859375 -6.421875 C 5.125 -6.640625 4.96875 -7.390625 3.5625 -7.578125 L 3.484375 -7.5 C 3.859375 -7.265625 4.328125 -6.796875 4.453125 -6.421875 L 0.484375 -6.421875 L 0.578125 -6.140625 L 8.25 -6.140625 C 8.375 -6.140625 8.453125 -6.1875 8.484375 -6.296875 C 8.15625 -6.578125 7.640625 -6.984375 7.640625 -6.984375 Z M 5.5 -0.890625 L 3.4375 -0.890625 L 3.4375 -1.9375 L 5.5 -1.9375 Z M 3.4375 -0.265625 L 3.4375 -0.625 L 5.5 -0.625 L 5.5 -0.203125 L 5.578125 -0.203125 C 5.78125 -0.203125 6.046875 -0.34375 6.0625 -0.40625 L 6.0625 -1.859375 C 6.21875 -1.890625 6.359375 -1.96875 6.40625 -2.03125 L 5.734375 -2.53125 L 5.421875 -2.203125 L 3.484375 -2.203125 L 2.890625 -2.484375 L 2.890625 -0.09375 L 2.96875 -0.09375 C 3.1875 -0.09375 3.4375 -0.21875 3.4375 -0.265625 Z M 6.015625 -4.15625 L 2.984375 -4.15625 L 2.984375 -5.203125 L 6.015625 -5.203125 Z M 2.984375 -3.671875 L 2.984375 -3.90625 L 6.015625 -3.90625 L 6.015625 -3.546875 L 6.109375 -3.546875 C 6.296875 -3.546875 6.59375 -3.671875 6.609375 -3.734375 L 6.609375 -5.09375 C 6.765625 -5.125 6.921875 -5.203125 6.984375 -5.265625 L 6.25 -5.8125 L 5.9375 -5.453125 L 3.03125 -5.453125 L 2.40625 -5.75 L 2.40625 -3.484375 L 2.5 -3.484375 C 2.734375 -3.484375 2.984375 -3.625 2.984375 -3.671875 Z M 1.6875 0.5 L 1.6875 -2.90625 L 7.390625 -2.90625 L 7.390625 -0.15625 C 7.390625 -0.03125 7.359375 0.015625 7.1875 0.015625 C 7 0.015625 6.140625 -0.03125 6.140625 -0.03125 L 6.140625 0.09375 C 6.53125 0.140625 6.75 0.21875 6.875 0.296875 C 7 0.390625 7.046875 0.546875 7.0625 0.71875 C 7.875 0.640625 7.96875 0.359375 7.96875 -0.09375 L 7.96875 -2.796875 C 8.15625 -2.828125 8.3125 -2.90625 8.359375 -2.96875 L 7.59375 -3.53125 L 7.3125 -3.171875 L 1.75 -3.171875 L 1.109375 -3.46875 L 1.109375 0.703125 L 1.21875 0.703125 C 1.453125 0.703125 1.6875 0.5625 1.6875 0.5 Z M 1.6875 0.5 "/>
+</g>
+<g id="fig2-glyph-0-58">
+<path d="M 5.859375 -6.984375 C 6.265625 -5.796875 7.15625 -4.75 8.15625 -4.09375 C 8.203125 -4.296875 8.390625 -4.453125 8.609375 -4.515625 L 8.625 -4.640625 C 7.53125 -5.171875 6.515625 -6.0625 6.015625 -7.09375 C 6.203125 -7.109375 6.296875 -7.15625 6.3125 -7.25 L 5.390625 -7.453125 C 5.09375 -6.3125 3.921875 -4.765625 2.84375 -4.015625 L 2.921875 -3.890625 C 4.171875 -4.5625 5.328125 -5.765625 5.859375 -6.984375 Z M 5.203125 -4.34375 L 4.3125 -4.421875 L 4.3125 -2.90625 C 4.3125 -1.6875 4.078125 -0.3125 2.6875 0.609375 L 2.796875 0.71875 C 4.578125 -0.125 4.890625 -1.609375 4.890625 -2.90625 L 4.890625 -4.109375 C 5.125 -4.125 5.1875 -4.21875 5.203125 -4.34375 Z M 7.359375 -4.34375 L 6.453125 -4.4375 L 6.453125 0.703125 L 6.5625 0.703125 C 6.796875 0.703125 7.03125 0.578125 7.03125 0.5 L 7.03125 -4.109375 C 7.25 -4.125 7.328125 -4.21875 7.359375 -4.34375 Z M 0.765625 -7.234375 L 0.765625 0.6875 L 0.859375 0.6875 C 1.140625 0.6875 1.328125 0.53125 1.328125 0.484375 L 1.328125 -6.6875 L 2.671875 -6.6875 C 2.46875 -5.96875 2.15625 -4.921875 1.953125 -4.359375 C 2.59375 -3.6875 2.84375 -3.03125 2.84375 -2.375 C 2.84375 -2.015625 2.75 -1.84375 2.609375 -1.75 C 2.546875 -1.703125 2.484375 -1.6875 2.375 -1.6875 C 2.234375 -1.6875 1.890625 -1.6875 1.6875 -1.6875 L 1.6875 -1.546875 C 1.90625 -1.53125 2.078125 -1.46875 2.15625 -1.40625 C 2.234375 -1.328125 2.265625 -1.140625 2.265625 -0.953125 C 3.15625 -0.984375 3.453125 -1.375 3.453125 -2.234375 C 3.4375 -2.9375 3.09375 -3.703125 2.171875 -4.390625 C 2.53125 -4.9375 3.0625 -5.984375 3.34375 -6.53125 C 3.546875 -6.53125 3.671875 -6.5625 3.734375 -6.625 L 3.03125 -7.3125 L 2.640625 -6.953125 L 1.4375 -6.953125 Z M 0.765625 -7.234375 "/>
+</g>
+<g id="fig2-glyph-0-59">
+<path d="M 5.390625 -2.734375 L 4.953125 -2.171875 L 0.40625 -2.171875 L 0.46875 -1.90625 L 5.984375 -1.90625 C 6.109375 -1.90625 6.1875 -1.953125 6.21875 -2.046875 C 5.90625 -2.34375 5.390625 -2.734375 5.390625 -2.734375 Z M 7.46875 -6.390625 L 7.015625 -5.84375 L 2.75 -5.84375 C 2.8125 -6.3125 2.875 -6.75 2.921875 -7.078125 C 3.125 -7.078125 3.21875 -7.171875 3.25 -7.265625 L 2.375 -7.5 C 2.3125 -6.6875 2.0625 -5.0625 1.875 -4.125 C 1.75 -4.09375 1.609375 -4.015625 1.53125 -3.953125 L 2.1875 -3.46875 L 2.46875 -3.78125 L 7 -3.78125 C 6.875 -2.015625 6.578125 -0.453125 6.234375 -0.171875 C 6.109375 -0.078125 6.015625 -0.046875 5.828125 -0.046875 C 5.59375 -0.046875 4.734375 -0.125 4.21875 -0.171875 L 4.21875 -0.015625 C 4.640625 0.046875 5.15625 0.15625 5.3125 0.265625 C 5.46875 0.359375 5.515625 0.53125 5.515625 0.703125 C 5.984375 0.703125 6.359375 0.59375 6.640625 0.34375 C 7.125 -0.09375 7.453125 -1.78125 7.59375 -3.703125 C 7.78125 -3.71875 7.90625 -3.765625 7.96875 -3.84375 L 7.28125 -4.40625 L 6.921875 -4.046875 L 2.453125 -4.046875 C 2.53125 -4.484375 2.625 -5.03125 2.71875 -5.578125 L 8.0625 -5.578125 C 8.1875 -5.578125 8.28125 -5.625 8.3125 -5.71875 C 7.984375 -6.015625 7.46875 -6.390625 7.46875 -6.390625 Z M 7.46875 -6.390625 "/>
+</g>
+<g id="fig2-glyph-0-60">
+<path d="M 2.234375 -6.953125 L 2.234375 -4.140625 C 2.234375 -2.28125 1.9375 -0.65625 0.34375 0.609375 L 0.453125 0.71875 C 2.5625 -0.484375 2.84375 -2.375 2.84375 -4.15625 L 2.84375 -6.59375 L 5.578125 -6.59375 L 5.578125 -0.3125 C 5.578125 0.171875 5.75 0.34375 6.40625 0.34375 L 7.140625 0.359375 C 8.3125 0.359375 8.609375 0.234375 8.609375 -0.03125 C 8.609375 -0.15625 8.5625 -0.21875 8.34375 -0.296875 L 8.328125 -1.65625 L 8.203125 -1.65625 C 8.125 -1.109375 8 -0.484375 7.9375 -0.34375 C 7.890625 -0.265625 7.84375 -0.25 7.765625 -0.234375 C 7.671875 -0.234375 7.453125 -0.21875 7.15625 -0.21875 L 6.53125 -0.21875 C 6.234375 -0.21875 6.1875 -0.296875 6.1875 -0.484375 L 6.1875 -6.484375 C 6.390625 -6.5 6.515625 -6.5625 6.578125 -6.625 L 5.84375 -7.25 L 5.5 -6.859375 L 2.9375 -6.859375 L 2.234375 -7.171875 Z M 2.234375 -6.953125 "/>
+</g>
+<g id="fig2-glyph-0-61">
+<path d="M 2.921875 -6.484375 L 3 -6.21875 L 7.140625 -6.21875 L 7.140625 -0.203125 C 7.140625 -0.046875 7.09375 0.015625 6.890625 0.015625 C 6.671875 0.015625 5.5625 -0.0625 5.5625 -0.0625 L 5.5625 0.078125 C 6.046875 0.109375 6.3125 0.203125 6.484375 0.28125 C 6.609375 0.390625 6.671875 0.53125 6.703125 0.703125 C 7.59375 0.625 7.71875 0.28125 7.71875 -0.171875 L 7.71875 -6.21875 L 8.4375 -6.21875 C 8.5625 -6.21875 8.640625 -6.265625 8.65625 -6.359375 C 8.359375 -6.65625 7.875 -7.046875 7.875 -7.046875 L 7.4375 -6.484375 Z M 3.265625 -4.8125 L 3.265625 -1.203125 L 3.359375 -1.203125 C 3.59375 -1.203125 3.8125 -1.34375 3.8125 -1.40625 L 3.8125 -2 L 5.34375 -2 L 5.34375 -1.375 L 5.4375 -1.375 C 5.609375 -1.375 5.890625 -1.484375 5.90625 -1.515625 L 5.90625 -4.421875 C 6.09375 -4.46875 6.25 -4.546875 6.3125 -4.609375 L 5.5625 -5.1875 L 5.25 -4.8125 L 3.859375 -4.8125 L 3.265625 -5.078125 Z M 3.8125 -2.25 L 3.8125 -4.546875 L 5.34375 -4.546875 L 5.34375 -2.25 Z M 2.296875 -7.46875 C 1.8125 -5.765625 1.015625 -4.0625 0.234375 -3 L 0.34375 -2.921875 C 0.734375 -3.296875 1.109375 -3.734375 1.46875 -4.25 L 1.46875 0.703125 L 1.5625 0.703125 C 1.796875 0.703125 2.046875 0.546875 2.046875 0.5 L 2.046875 -4.765625 C 2.21875 -4.8125 2.296875 -4.859375 2.3125 -4.9375 L 1.96875 -5.0625 C 2.3125 -5.671875 2.609375 -6.328125 2.859375 -7.015625 C 3.0625 -7 3.171875 -7.078125 3.21875 -7.1875 Z M 2.296875 -7.46875 "/>
+</g>
+<g id="fig2-glyph-0-62">
+<path d="M 0.359375 -0.609375 L 0.765625 0.171875 C 0.84375 0.140625 0.921875 0.078125 0.953125 -0.046875 C 2.140625 -0.5625 3.03125 -1.015625 3.65625 -1.359375 L 3.625 -1.484375 C 2.3125 -1.09375 0.96875 -0.734375 0.359375 -0.609375 Z M 2.828125 -7.015625 L 1.96875 -7.421875 C 1.71875 -6.75 1.046875 -5.5 0.515625 -4.96875 C 0.453125 -4.9375 0.28125 -4.890625 0.28125 -4.890625 L 0.59375 -4.09375 C 0.65625 -4.109375 0.703125 -4.15625 0.765625 -4.21875 C 1.265625 -4.359375 1.78125 -4.5 2.171875 -4.625 C 1.6875 -3.90625 1.0625 -3.140625 0.546875 -2.71875 C 0.46875 -2.671875 0.28125 -2.625 0.28125 -2.625 L 0.609375 -1.828125 C 0.65625 -1.84375 0.71875 -1.875 0.765625 -1.953125 C 1.875 -2.28125 2.90625 -2.65625 3.46875 -2.84375 L 3.4375 -2.984375 C 2.484375 -2.84375 1.546875 -2.703125 0.90625 -2.609375 C 1.796875 -3.34375 2.78125 -4.40625 3.296875 -5.140625 C 3.46875 -5.09375 3.59375 -5.15625 3.640625 -5.234375 L 2.84375 -5.734375 C 2.71875 -5.5 2.5625 -5.203125 2.359375 -4.90625 C 1.78125 -4.875 1.21875 -4.859375 0.796875 -4.84375 C 1.421875 -5.421875 2.109375 -6.265625 2.5 -6.890625 C 2.6875 -6.859375 2.796875 -6.9375 2.828125 -7.015625 Z M 4.609375 -0.234375 L 4.609375 -2.34375 L 7.3125 -2.34375 L 7.3125 -0.234375 Z M 4.046875 -2.890625 L 4.046875 0.703125 L 4.140625 0.703125 C 4.4375 0.703125 4.609375 0.578125 4.609375 0.53125 L 4.609375 0.03125 L 7.3125 0.03125 L 7.3125 0.65625 L 7.40625 0.65625 C 7.671875 0.65625 7.890625 0.515625 7.890625 0.484375 L 7.890625 -2.296875 C 8.078125 -2.328125 8.15625 -2.375 8.21875 -2.453125 L 7.578125 -2.953125 L 7.296875 -2.609375 L 4.703125 -2.609375 Z M 7.9375 -6.265625 L 7.515625 -5.75 L 6.28125 -5.75 L 6.28125 -7.125 C 6.5 -7.15625 6.59375 -7.234375 6.609375 -7.375 L 5.703125 -7.453125 L 5.703125 -5.75 L 3.421875 -5.75 L 3.484375 -5.5 L 5.703125 -5.5 L 5.703125 -3.875 L 3.8125 -3.875 L 3.875 -3.609375 L 8.1875 -3.609375 C 8.3125 -3.609375 8.390625 -3.65625 8.40625 -3.75 C 8.125 -4.015625 7.65625 -4.375 7.65625 -4.375 L 7.25 -3.875 L 6.28125 -3.875 L 6.28125 -5.5 L 8.46875 -5.5 C 8.578125 -5.5 8.65625 -5.546875 8.6875 -5.640625 C 8.40625 -5.90625 7.9375 -6.265625 7.9375 -6.265625 Z M 7.9375 -6.265625 "/>
+</g>
+<g id="fig2-glyph-0-63">
+<path d="M 5.875 -3.34375 L 5.75 -3.28125 C 5.953125 -2.9375 6.1875 -2.484375 6.34375 -2.03125 C 5.5 -1.9375 4.6875 -1.859375 4.15625 -1.84375 C 4.734375 -2.578125 5.359375 -3.6875 5.6875 -4.453125 C 5.859375 -4.4375 5.96875 -4.515625 6 -4.609375 L 5.15625 -4.96875 C 4.953125 -4.15625 4.375 -2.625 3.90625 -1.96875 C 3.859375 -1.90625 3.703125 -1.859375 3.703125 -1.859375 L 4.046875 -1.140625 C 4.109375 -1.15625 4.171875 -1.21875 4.21875 -1.3125 C 5.0625 -1.484375 5.859375 -1.6875 6.40625 -1.84375 C 6.484375 -1.59375 6.546875 -1.34375 6.546875 -1.125 C 7.0625 -0.625 7.5625 -1.9375 5.875 -3.34375 Z M 5.5625 -7.25 L 4.640625 -7.484375 C 4.40625 -6.171875 3.9375 -4.828125 3.46875 -3.9375 L 3.59375 -3.859375 C 4.015625 -4.34375 4.390625 -4.953125 4.703125 -5.640625 L 7.640625 -5.640625 C 7.578125 -2.546875 7.4375 -0.515625 7.09375 -0.171875 C 7 -0.078125 6.921875 -0.046875 6.75 -0.046875 C 6.546875 -0.046875 5.921875 -0.109375 5.515625 -0.15625 L 5.515625 0.015625 C 5.859375 0.0625 6.234375 0.15625 6.375 0.265625 C 6.5 0.34375 6.53125 0.515625 6.53125 0.703125 C 6.9375 0.703125 7.296875 0.5625 7.53125 0.265625 C 7.96875 -0.25 8.140625 -2.25 8.203125 -5.5625 C 8.40625 -5.59375 8.515625 -5.640625 8.578125 -5.703125 L 7.90625 -6.296875 L 7.5625 -5.90625 L 4.828125 -5.90625 C 4.984375 -6.265625 5.125 -6.65625 5.234375 -7.046875 C 5.4375 -7.046875 5.546875 -7.140625 5.5625 -7.25 Z M 3.125 -5.921875 L 2.734375 -5.40625 L 2.40625 -5.40625 L 2.40625 -7.171875 C 2.625 -7.203125 2.703125 -7.296875 2.71875 -7.421875 L 1.84375 -7.515625 L 1.84375 -5.40625 L 0.359375 -5.40625 L 0.4375 -5.140625 L 1.703125 -5.140625 C 1.4375 -3.78125 0.96875 -2.421875 0.234375 -1.390625 L 0.359375 -1.265625 C 1.015625 -1.9375 1.484375 -2.734375 1.84375 -3.59375 L 1.84375 0.703125 L 1.96875 0.703125 C 2.15625 0.703125 2.40625 0.578125 2.40625 0.484375 L 2.40625 -4.109375 C 2.671875 -3.734375 2.953125 -3.21875 3.03125 -2.796875 C 3.578125 -2.359375 4.09375 -3.5 2.40625 -4.3125 L 2.40625 -5.140625 L 3.625 -5.140625 C 3.734375 -5.140625 3.828125 -5.1875 3.859375 -5.28125 C 3.578125 -5.5625 3.125 -5.921875 3.125 -5.921875 Z M 3.125 -5.921875 "/>
+</g>
+<g id="fig2-glyph-1-0">
+<path d="M 5.078125 -6.0625 L 0.34375 -6.0625 L 0.34375 -5.796875 L 0.546875 -5.796875 C 1.234375 -5.796875 1.25 -5.6875 1.25 -5.359375 L 1.25 -0.703125 C 1.25 -0.375 1.234375 -0.28125 0.546875 -0.28125 L 0.34375 -0.28125 L 0.34375 0 C 0.734375 -0.03125 1.296875 -0.03125 1.703125 -0.03125 C 2.0625 -0.03125 2.875 -0.03125 3.1875 0 L 3.1875 -0.28125 L 2.90625 -0.28125 C 2.09375 -0.28125 2.046875 -0.390625 2.046875 -0.71875 L 2.046875 -5.421875 C 2.046875 -5.734375 2.0625 -5.796875 2.484375 -5.796875 L 3.453125 -5.796875 C 4.75 -5.796875 4.9375 -5.265625 5.078125 -4.0625 L 5.328125 -4.0625 Z M 5.078125 -6.0625 "/>
+</g>
+<g id="fig2-glyph-2-0">
+<path d="M 2.15625 -1.8125 L 3.34375 -1.8125 C 4.234375 -1.8125 5.21875 -2.40625 5.21875 -3.125 C 5.21875 -3.640625 4.671875 -4.0625 3.859375 -4.0625 L 1.671875 -4.0625 C 1.5625 -4.0625 1.46875 -4.0625 1.46875 -3.90625 C 1.46875 -3.8125 1.546875 -3.8125 1.65625 -3.8125 C 1.765625 -3.8125 1.921875 -3.8125 2.046875 -3.78125 C 2.046875 -3.71875 2.046875 -3.6875 2.015625 -3.59375 L 1.234375 -0.5 C 1.1875 -0.28125 1.171875 -0.234375 0.734375 -0.234375 C 0.59375 -0.234375 0.515625 -0.234375 0.515625 -0.09375 C 0.515625 -0.046875 0.546875 0 0.625 0 C 0.75 0 0.890625 -0.015625 1.015625 -0.015625 C 1.15625 -0.015625 1.28125 -0.03125 1.40625 -0.03125 C 1.546875 -0.03125 1.6875 -0.015625 1.828125 -0.015625 C 1.953125 -0.015625 2.109375 0 2.234375 0 C 2.265625 0 2.359375 0 2.359375 -0.15625 C 2.359375 -0.234375 2.296875 -0.234375 2.171875 -0.234375 C 2.15625 -0.234375 2.046875 -0.234375 1.9375 -0.25 C 1.828125 -0.265625 1.78125 -0.265625 1.78125 -0.328125 C 1.78125 -0.34375 1.796875 -0.375 1.8125 -0.4375 Z M 2.578125 -3.609375 C 2.625 -3.8125 2.640625 -3.8125 2.890625 -3.8125 L 3.65625 -3.8125 C 4.1875 -3.8125 4.59375 -3.671875 4.59375 -3.21875 C 4.59375 -3.046875 4.515625 -2.546875 4.1875 -2.296875 C 3.90625 -2.09375 3.53125 -2.03125 3.203125 -2.03125 L 2.1875 -2.03125 Z M 2.578125 -3.609375 "/>
+</g>
+</g>
+<clipPath id="fig2-clip-0">
+<path clip-rule="nonzero" d="M 0.449219 90 L 254.375 90 L 254.375 121 L 0.449219 121 Z M 0.449219 90 "/>
+</clipPath>
+<clipPath id="fig2-clip-1">
+<path clip-rule="nonzero" d="M 9 122 L 246 122 L 246 148.265625 L 9 148.265625 Z M 9 122 "/>
+</clipPath>
+</defs>
+<path fill-rule="nonzero" fill="rgb(95.684814%, 96.862793%, 98.039246%)" fill-opacity="1" stroke-width="0.39851" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.862488%, 42.353821%, 69.018555%)" stroke-opacity="1" stroke-miterlimit="10" d="M 90.553914 9.211668 L -90.555112 9.211668 C -92.205308 9.211668 -93.545111 7.875794 -93.545111 6.225598 L -93.545111 -6.225524 C -93.545111 -7.875721 -92.205308 -9.211594 -90.555112 -9.211594 L 90.553914 -9.211594 C 92.20411 -9.211594 93.543912 -7.875721 93.543912 -6.225524 L 93.543912 6.225598 C 93.543912 7.875794 92.20411 9.211668 90.553914 9.211668 Z M 90.553914 9.211668 " transform="matrix(0.9942, 0, 0, -0.9942, 127.412705, 11.341834)"/>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-0" x="55.73685" y="14.24788"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-1" x="62.030413" y="14.24788"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-2" x="66.817443" y="14.24788"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-3" x="69.723536" y="14.24788"/>
+<use xlink:href="#fig2-glyph-0-4" x="74.688854" y="14.24788"/>
+<use xlink:href="#fig2-glyph-0-5" x="77.960437" y="14.24788"/>
+<use xlink:href="#fig2-glyph-0-6" x="80.920016" y="14.24788"/>
+<use xlink:href="#fig2-glyph-0-7" x="86.232995" y="14.24788"/>
+<use xlink:href="#fig2-glyph-0-8" x="92.12541" y="14.24788"/>
+<use xlink:href="#fig2-glyph-0-9" x="101.039805" y="14.24788"/>
+<use xlink:href="#fig2-glyph-0-10" x="109.9542" y="14.24788"/>
+<use xlink:href="#fig2-glyph-0-11" x="118.868595" y="14.24788"/>
+<use xlink:href="#fig2-glyph-0-12" x="127.78299" y="14.24788"/>
+<use xlink:href="#fig2-glyph-0-13" x="136.697385" y="14.24788"/>
+<use xlink:href="#fig2-glyph-0-14" x="145.61178" y="14.24788"/>
+<use xlink:href="#fig2-glyph-0-15" x="154.526174" y="14.24788"/>
+<use xlink:href="#fig2-glyph-0-16" x="163.440569" y="14.24788"/>
+<use xlink:href="#fig2-glyph-0-9" x="172.354964" y="14.24788"/>
+<use xlink:href="#fig2-glyph-0-17" x="181.269359" y="14.24788"/>
+<use xlink:href="#fig2-glyph-0-18" x="190.183754" y="14.24788"/>
+</g>
+<path fill-rule="nonzero" fill="rgb(95.684814%, 96.862793%, 98.039246%)" fill-opacity="1" stroke-width="0.39851" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.862488%, 42.353821%, 69.018555%)" stroke-opacity="1" stroke-miterlimit="10" d="M 90.553914 -22.366014 L -90.555112 -22.366014 C -92.205308 -22.366014 -93.545111 -23.705816 -93.545111 -25.356013 L -93.545111 -37.803206 C -93.545111 -39.453402 -92.205308 -40.793204 -90.555112 -40.793204 L 90.553914 -40.793204 C 92.20411 -40.793204 93.543912 -39.453402 93.543912 -37.803206 L 93.543912 -25.356013 C 93.543912 -23.705816 92.20411 -22.366014 90.553914 -22.366014 Z M 90.553914 -22.366014 " transform="matrix(0.9942, 0, 0, -0.9942, 127.412705, 11.341834)"/>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-0" x="37.885989" y="45.787881"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-1" x="44.179552" y="45.787881"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-2" x="48.966582" y="45.787881"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-3" x="51.872675" y="45.787881"/>
+<use xlink:href="#fig2-glyph-0-4" x="56.837993" y="45.787881"/>
+<use xlink:href="#fig2-glyph-0-5" x="60.109576" y="45.787881"/>
+<use xlink:href="#fig2-glyph-0-6" x="63.069155" y="45.787881"/>
+<use xlink:href="#fig2-glyph-0-7" x="68.382134" y="45.787881"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-19" x="76.54772" y="45.787881"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-20" x="82.208361" y="45.787881"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-1" x="86.20201" y="45.787881"/>
+<use xlink:href="#fig2-glyph-0-21" x="91.078184" y="45.787881"/>
+<use xlink:href="#fig2-glyph-0-1" x="95.294692" y="45.787881"/>
+<use xlink:href="#fig2-glyph-0-20" x="100.170866" y="45.787881"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-22" x="104.369546" y="45.787881"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-3" x="109.129833" y="45.787881"/>
+<use xlink:href="#fig2-glyph-0-4" x="114.095151" y="45.787881"/>
+<use xlink:href="#fig2-glyph-0-5" x="117.366734" y="45.787881"/>
+<use xlink:href="#fig2-glyph-0-6" x="120.326313" y="45.787881"/>
+<use xlink:href="#fig2-glyph-0-7" x="125.639293" y="45.787881"/>
+<use xlink:href="#fig2-glyph-0-8" x="131.531708" y="45.787881"/>
+<use xlink:href="#fig2-glyph-0-9" x="140.446102" y="45.787881"/>
+<use xlink:href="#fig2-glyph-0-10" x="149.360497" y="45.787881"/>
+<use xlink:href="#fig2-glyph-0-23" x="158.274892" y="45.787881"/>
+<use xlink:href="#fig2-glyph-0-24" x="167.189287" y="45.787881"/>
+<use xlink:href="#fig2-glyph-0-11" x="176.103682" y="45.787881"/>
+<use xlink:href="#fig2-glyph-0-25" x="185.018077" y="45.787881"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-1-0" x="196.20538" y="45.787881"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-2-0" x="201.930978" y="42.000973"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-18" x="208.02443" y="45.787881"/>
+</g>
+<path fill-rule="nonzero" fill="rgb(95.684814%, 96.862793%, 98.039246%)" fill-opacity="1" stroke-width="0.39851" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.862488%, 42.353821%, 69.018555%)" stroke-opacity="1" stroke-miterlimit="10" d="M 90.553914 -53.947625 L -90.555112 -53.947625 C -92.205308 -53.947625 -93.545111 -55.283498 -93.545111 -56.933694 L -93.545111 -69.380888 C -93.545111 -71.035013 -92.205308 -72.370886 -90.555112 -72.370886 L 90.553914 -72.370886 C 92.20411 -72.370886 93.543912 -71.035013 93.543912 -69.380888 L 93.543912 -56.933694 C 93.543912 -55.283498 92.20411 -53.947625 90.553914 -53.947625 Z M 90.553914 -53.947625 " transform="matrix(0.9942, 0, 0, -0.9942, 127.412705, 11.341834)"/>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-26" x="63.527402" y="77.534675"/>
+<use xlink:href="#fig2-glyph-0-7" x="67.137732" y="77.534675"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-4" x="73.003403" y="77.534675"/>
+<use xlink:href="#fig2-glyph-0-1" x="76.274986" y="77.534675"/>
+<use xlink:href="#fig2-glyph-0-20" x="81.15116" y="77.534675"/>
+<use xlink:href="#fig2-glyph-0-7" x="85.269611" y="77.534675"/>
+<use xlink:href="#fig2-glyph-0-3" x="91.162026" y="77.534675"/>
+<use xlink:href="#fig2-glyph-0-2" x="96.127344" y="77.534675"/>
+<use xlink:href="#fig2-glyph-0-5" x="99.104752" y="77.534675"/>
+<use xlink:href="#fig2-glyph-0-27" x="102.064331" y="77.534675"/>
+<use xlink:href="#fig2-glyph-0-3" x="106.503699" y="77.534675"/>
+<use xlink:href="#fig2-glyph-0-4" x="111.469017" y="77.534675"/>
+<use xlink:href="#fig2-glyph-0-5" x="114.7406" y="77.534675"/>
+<use xlink:href="#fig2-glyph-0-6" x="117.700179" y="77.534675"/>
+<use xlink:href="#fig2-glyph-0-7" x="123.013159" y="77.534675"/>
+<use xlink:href="#fig2-glyph-0-8" x="128.905574" y="77.534675"/>
+<use xlink:href="#fig2-glyph-0-28" x="137.819969" y="77.534675"/>
+<use xlink:href="#fig2-glyph-0-29" x="146.734363" y="77.534675"/>
+<use xlink:href="#fig2-glyph-0-30" x="155.648758" y="77.534675"/>
+<use xlink:href="#fig2-glyph-0-31" x="164.563153" y="77.534675"/>
+<use xlink:href="#fig2-glyph-0-32" x="173.477548" y="77.534675"/>
+<use xlink:href="#fig2-glyph-0-18" x="182.391943" y="77.534675"/>
+</g>
+<path fill-rule="nonzero" fill="rgb(95.684814%, 96.862793%, 98.039246%)" fill-opacity="1" d="M 249.226562 96.371094 L 5.597656 96.371094 C 3.957031 96.371094 2.625 97.703125 2.625 99.34375 L 2.625 111.71875 C 2.625 113.359375 3.957031 114.6875 5.597656 114.6875 L 249.226562 114.6875 C 250.867188 114.6875 252.199219 113.359375 252.199219 111.71875 L 252.199219 99.34375 C 252.199219 97.703125 250.867188 96.371094 249.226562 96.371094 Z M 249.226562 96.371094 "/>
+<g clip-path="url(#fig2-clip-0)">
+<path fill="none" stroke-width="0.39851" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.862488%, 42.353821%, 69.018555%)" stroke-opacity="1" stroke-miterlimit="10" d="M 122.524499 -85.525307 L -122.525698 -85.525307 C -124.175894 -85.525307 -125.515696 -86.865109 -125.515696 -88.515305 L -125.515696 -100.962499 C -125.515696 -102.612695 -124.175894 -103.948568 -122.525698 -103.948568 L 122.524499 -103.948568 C 124.174696 -103.948568 125.514498 -102.612695 125.514498 -100.962499 L 125.514498 -88.515305 C 125.514498 -86.865109 124.174696 -85.525307 122.524499 -85.525307 Z M 122.524499 -85.525307 " transform="matrix(0.9942, 0, 0, -0.9942, 127.412705, 11.341834)"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-33" x="5.92743" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-6" x="12.087277" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-7" x="17.400257" y="108.151064"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-4" x="23.265928" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-1" x="26.537511" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-34" x="31.413685" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-4" x="36.441404" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-35" x="39.712987" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-3" x="45.534087" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-2" x="50.499405" y="108.151064"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-36" x="55.749983" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-5" x="62.614067" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-21" x="65.573647" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-37" x="69.790155" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-5" x="74.5861" y="108.151064"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-38" x="77.456535" y="108.151064"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-2" x="83.081518" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-5" x="86.058926" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-7" x="89.018505" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-1" x="94.91092" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-8" x="99.787094" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-39" x="108.701489" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-40" x="117.615884" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-41" x="126.530279" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-42" x="135.444674" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-43" x="144.359068" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-44" x="153.273463" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-45" x="162.187858" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-46" x="171.102253" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-47" x="180.016648" y="108.151064"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-48" x="191.204214" y="108.151064"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-49" x="196.624166" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-50" x="205.538561" y="108.151064"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-48" x="216.735041" y="108.151064"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-51" x="222.154993" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-52" x="231.069387" y="108.151064"/>
+<use xlink:href="#fig2-glyph-0-18" x="239.983782" y="108.151064"/>
+</g>
+<path fill-rule="nonzero" fill="rgb(95.684814%, 96.862793%, 98.039246%)" fill-opacity="1" d="M 236.851562 127.765625 L 17.976562 127.765625 C 16.335938 127.765625 15.003906 129.097656 15.003906 130.738281 L 15.003906 143.113281 C 15.003906 144.753906 16.335938 146.085938 17.976562 146.085938 L 236.851562 146.085938 C 238.492188 146.085938 239.820312 144.753906 239.820312 143.113281 L 239.820312 130.738281 C 239.820312 129.097656 238.492188 127.765625 236.851562 127.765625 Z M 236.851562 127.765625 "/>
+<g clip-path="url(#fig2-clip-1)">
+<path fill="none" stroke-width="0.39851" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.862488%, 42.353821%, 69.018555%)" stroke-opacity="1" stroke-miterlimit="10" d="M 110.077306 -117.102989 L -110.074575 -117.102989 C -111.724771 -117.102989 -113.064573 -118.442791 -113.064573 -120.092987 L -113.064573 -132.540181 C -113.064573 -134.190377 -111.724771 -135.530179 -110.074575 -135.530179 L 110.077306 -135.530179 C 111.727502 -135.530179 113.063375 -134.190377 113.063375 -132.540181 L 113.063375 -120.092987 C 113.063375 -118.442791 111.727502 -117.102989 110.077306 -117.102989 Z M 110.077306 -117.102989 " transform="matrix(0.9942, 0, 0, -0.9942, 127.412705, 11.341834)"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-53" x="18.30522" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-5" x="25.909199" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-54" x="28.868778" y="139.551877"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-55" x="33.807353" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-1" x="39.717597" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-20" x="44.593771" y="139.551877"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-0" x="50.985392" y="139.551877"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-1" x="57.278955" y="139.551877"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-2" x="62.065985" y="139.551877"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-3" x="64.972078" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-4" x="69.937396" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-5" x="73.208978" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-6" x="76.168558" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-7" x="81.481537" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-3" x="87.373952" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-2" x="92.33927" y="139.551877"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-56" x="97.589848" y="139.551877"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-4" x="102.564081" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-20" x="105.835664" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-35" x="109.954114" y="139.551877"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-37" x="115.712813" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-4" x="120.508758" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-35" x="123.780341" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-20" x="129.60144" y="139.551877"/>
+</g>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#fig2-glyph-0-1" x="133.595089" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-8" x="138.471263" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-57" x="147.385658" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-58" x="156.300053" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-9" x="165.214448" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-10" x="174.128843" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-59" x="183.043238" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-60" x="191.957633" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-61" x="200.872028" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-62" x="209.786422" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-63" x="218.700817" y="139.551877"/>
+<use xlink:href="#fig2-glyph-0-18" x="227.615212" y="139.551877"/>
+</g>
+<path fill="none" stroke-width="0.79703" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.899109%, 42.399597%, 68.998718%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00136522 -9.411975 L 0.00136522 -18.668789 " transform="matrix(0.9942, 0, 0, -0.9942, 127.412705, 11.341834)"/>
+<path fill-rule="nonzero" fill="rgb(16.899109%, 42.399597%, 68.998718%)" fill-opacity="1" stroke-width="0.79703" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.899109%, 42.399597%, 68.998718%)" stroke-opacity="1" stroke-miterlimit="10" d="M 4.53577 0.00136522 L 1.286455 1.231154 L 2.37087 0.00136522 L 1.286455 -1.232353 Z M 4.53577 0.00136522 " transform="matrix(0, 0.9942, 0.9942, 0, 127.412705, 27.744443)"/>
+<path fill="none" stroke-width="0.79703" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.899109%, 42.399597%, 68.998718%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00136522 -40.989656 L 0.00136522 -50.246471 " transform="matrix(0.9942, 0, 0, -0.9942, 127.412705, 11.341834)"/>
+<path fill-rule="nonzero" fill="rgb(16.899109%, 42.399597%, 68.998718%)" fill-opacity="1" stroke-width="0.79703" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.899109%, 42.399597%, 68.998718%)" stroke-opacity="1" stroke-miterlimit="10" d="M 4.534112 0.00136522 L 1.288726 1.231154 L 2.369212 0.00136522 L 1.288726 -1.232353 Z M 4.534112 0.00136522 " transform="matrix(0, 0.9942, 0.9942, 0, 127.412705, 59.140623)"/>
+<path fill="none" stroke-width="0.79703" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.899109%, 42.399597%, 68.998718%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00136522 -72.571267 L 0.00136522 -81.828082 " transform="matrix(0.9942, 0, 0, -0.9942, 127.412705, 11.341834)"/>
+<path fill-rule="nonzero" fill="rgb(16.899109%, 42.399597%, 68.998718%)" fill-opacity="1" stroke-width="0.79703" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.899109%, 42.399597%, 68.998718%)" stroke-opacity="1" stroke-miterlimit="10" d="M 4.532464 0.00136522 L 1.287078 1.231154 L 2.371493 0.00136522 L 1.287078 -1.232353 Z M 4.532464 0.00136522 " transform="matrix(0, 0.9942, 0.9942, 0, 127.412705, 90.536793)"/>
+<path fill="none" stroke-width="0.79703" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.899109%, 42.399597%, 68.998718%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00136522 -104.148949 L 0.00136522 -113.405764 " transform="matrix(0.9942, 0, 0, -0.9942, 127.412705, 11.341834)"/>
+<path fill-rule="nonzero" fill="rgb(16.899109%, 42.399597%, 68.998718%)" fill-opacity="1" stroke-width="0.79703" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.899109%, 42.399597%, 68.998718%)" stroke-opacity="1" stroke-miterlimit="10" d="M 4.534745 0.00136522 L 1.28543 1.231154 L 2.369845 0.00136522 L 1.28543 -1.232353 Z M 4.534745 0.00136522 " transform="matrix(0, 0.9942, 0.9942, 0, 127.412705, 121.932963)"/>
+</svg>
+</figure>
+<p>参数性不仅是一种证明程序性质的方法，它还可以成为构造半单纯类型、名义语法与定义性观测类型论的基础。</p>
+<h1 class="unnumbered" id="参考文献">参考文献</h1>
+<ol class="bibliography">
+<li id="ref-reynolds83"><p>
+John C. Reynolds. Types, abstraction and parametric polymorphism. In
+<em>Information Processing 83</em>, pages 513–523. North-Holland,
+1983.</p></li>
+<li id="ref-wadler89"><p> Philip
+Wadler. Theorems for free! In <em>Proceedings of the Fourth
+International Conference on Functional Programming Languages and
+Computer Architecture (FPCA ’89)</em>, pages 347–359. ACM,
+1989.</p></li>
+<li id="ref-bjp12"><p> Jean-Philippe
+Bernardy, Patrik Jansson, and Ross Paterson. Proofs for free:
+Parametricity for dependent types. <em>Journal of Functional
+Programming</em>, 22(2):107–152, 2012.</p></li>
+<li id="ref-ch21"><p> Evan Cavallo
+and Robert Harper. Internal parametricity for cubical type theory.
+<em>Logical Methods in Computer Science</em>, 17(4), Article 5, 2021.
+DOI: <a href="https://doi.org/10.46298/lmcs-17(4:5)2021" target="_blank" rel="noopener"
+class="uri">https://doi.org/10.46298/lmcs-17(4:5)2021</a>. (Preprint:
+arXiv:2005.11290; conference version: CSL 2020, LIPIcs 152, Article
+13.)</p></li>
+<li id="ref-acks24"><p> Thorsten
+Altenkirch, Yorgo Chamoun, Ambrus Kaposi, and Michael Shulman. Internal
+parametricity, without an interval. <em>Proceedings of the ACM on
+Programming Languages</em>, 8(POPL), Article 78, pages 2340–2369,
+January 2024. DOI: <a href="https://doi.org/10.1145/3632920" target="_blank" rel="noopener"
+class="uri">https://doi.org/10.1145/3632920</a>.
+(arXiv:2307.06448v2.)</p></li>
+<li id="ref-ks25"><p> Astra
+Kolomatskaia and Michael Shulman. Displayed type theory and
+semi-simplicial types. <em>Mathematical Structures in Computer
+Science</em>, 35, e34, 2025. DOI: <a href="https://doi.org/10.1017/S096012952510025X" target="_blank" rel="noopener"
+class="uri">https://doi.org/10.1017/S096012952510025X</a>. (Preprint:
+arXiv:2311.18781.)</p></li>
+<li id="ref-vnd25"><p> Antoine Van
+Muylder, Andreas Nuyts, and Dominique Devriese. Nominal type theory by
+nullary internal parametricity. In <em>31st International Conference on
+Types for Proofs and Programs (TYPES 2025)</em>, LIPIcs, volume 384,
+pages 12:1–12:23. Schloss Dagstuhl–Leibniz-Zentrum für Informatik, 2026.
+DOI: <a href="https://doi.org/10.4230/LIPIcs.TYPES.2025.12" target="_blank" rel="noopener"
+class="uri">https://doi.org/10.4230/LIPIcs.TYPES.2025.12</a>. (Preprint:
+arXiv:2512.09464.)</p></li>
+</ol>
+
+</body>
+</html>
