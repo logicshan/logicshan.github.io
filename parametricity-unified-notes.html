@@ -105,8 +105,7 @@ id="问一参数性最早是某个类型论的性质后来才被抽成显式构�
 把这个直觉做成了关系式的元定理（metatheorem）。后来，人们把这条定理推广到许多系统。在依赖类型论（dependent
 type
 theory）中，它还可以表述为内部命题，每个具体可定义的项都可以由外部翻译给出证明。再后来，人们设计新的类型论，把这条元定理内化/物化（reification）为理论内部的显式结构。这最后一步不只是“抽象出来”，它改变了理论本身。</p>
-<h4 data-number="0.0.0.1" id="核心图式"><span
-class="header-section-number">0.0.0.1</span> 1. 核心图式。</h4>
+<h4 class="unnumbered" id="核心图式">1. 核心图式。</h4>
 <p>在一个系统里，先规定什么叫关系（relation），还要规定：一个类型上的关系，如何诱导出复合类型上的关系。然后，参数性定理说：每个可定义的项都保持关系；更准确地说，项与它自身相关。</p>
 <p>在 Reynolds 那里，这条定理叫抽象定理（abstraction
 theorem）；在依赖类型论里，它常叫基本引理（fundamental
@@ -122,9 +121,8 @@ variable）处选定关系。只要输入彼此相关，输出就彼此相关。
 <li><p>验证输入在这个关系下相关；</p></li>
 <li><p>由定理推出，输出在诱导出的关系下相关。</p></li>
 </ol>
-<h4 data-number="0.0.0.2"
-id="起源先是均匀性直觉reynolds-做成关系式元定理"><span
-class="header-section-number">0.0.0.2</span> 2.
+<h4 class="unnumbered"
+id="起源先是均匀性直觉reynolds-做成关系式元定理">2.
 起源：先是均匀性直觉，Reynolds 做成关系式元定理。</h4>
 <p>这段历史包含三个相关但不同的事件：</p>
 <ul>
@@ -146,8 +144,7 @@ independence）。后来，Wadler（1989）的 <em>Theorems for Free!</em> <spa
 <p>所以，起点与其说是“发现 System F
 有某个性质”，不如说是给参数多态的均匀性一个精确的关系式含义；System F
 是它最初的载体。此时参数性是<em>关于</em>类型系统的外部语义性质，而非其内部的公理或构造。</p>
-<h4 data-number="0.0.0.3" id="显式构造不是最后才出现的"><span
-class="header-section-number">0.0.0.3</span> 3.
+<h4 class="unnumbered" id="显式构造不是最后才出现的">3.
 “显式构造”不是最后才出现的。</h4>
 <p>这一点最容易说反。显式构造一开始就在：Reynolds
 的关系解释本身就是显式构造——类型对应到关系，项对应到自相关性的证明。后来真正新增的，是另外两步，这两步不要混成一步：</p>
@@ -198,8 +195,7 @@ class="math inline">\(\triangle\square\)</span> 限制 display
 types）并使语义适用于任意 <span
 class="math inline">\((\infty,1)\)</span>-topos。</p></li>
 </ul>
-<h4 data-number="0.0.0.4" id="三点限定"><span
-class="header-section-number">0.0.0.4</span> 4. 三点限定。</h4>
+<h4 class="unnumbered" id="三点限定">4. 三点限定。</h4>
 <p>理解上述发展时要补三点限定，否则会说得过强：</p>
 <ol>
 <li><p><strong>关系不能任意选</strong>：输入处的关系可以选，输出处的关系由类型结构诱导，不能事后任意指定。</p></li>
@@ -210,8 +206,7 @@ variable）或仿射桥变量——就是这种改变的痕迹（不同路线取
 2024
 选择在语法上不显式施加额外限制，而将约束吸收进跨度与方程）。</p></li>
 </ol>
-<h4 data-number="0.0.0.5" id="更准确的叙述分叉而不是直线"><span
-class="header-section-number">0.0.0.5</span> 5.
+<h4 class="unnumbered" id="更准确的叙述分叉而不是直线">5.
 更准确的叙述：分叉，而不是直线。</h4>
 <p>所以，历史不是一条“性质 <span class="math inline">\(\to\)</span> 推广
 <span class="math inline">\(\to\)</span>
@@ -452,8 +447,7 @@ class="math inline">\(\forall X.\, X \to X\)</span>
 equivalence）/外延等价（extensional
 equivalence）意义下等于恒等函数（而非必然在句法或定义上等于恒等函数）。这就是
 Reynolds 抽象定理 <span class="citation">[<a href="#ref-reynolds83">1</a>]</span>与 Wadler 免费定理 <span class="citation">[<a href="#ref-wadler89">2</a>]</span>的核心思想。从历史上看，Reynolds（1983）是现代多态参数性的经典起点，而非所有逻辑关系方法的历史起点。</p>
-<h4 data-number="1.4.0.1" id="本节要点"><span
-class="header-section-number">1.4.0.1</span> 本节要点。</h4>
+<h4 class="unnumbered" id="本节要点">本节要点。</h4>
 <p>关系保持不是外加的编程纪律，而是类型系统本身决定的结构性事实：只要类型系统为每种构造配备一致的关系解释，抽象定理就保证可定义的程序保持关系（在依赖类型情形中，这一结论在扩充上下文
 <span class="math inline">\(\Gamma^P\)</span> 中成立）。System F
 的恒等类型例子，展示了这条原理最朴素、也最有力的用法——仅凭类型签名就能限定程序的行为。下一节开始把“用什么方式表达并使用这条原理”拆成几个概念上可区分的维度。</p>
@@ -529,8 +523,7 @@ class="math inline">\(\mathsf{dTT}\)</span>） <span class="citation">[<a href=
 mode）与单纯模式（simplicial mode），以兼容一般 <span
 class="math inline">\((\infty,1)\)</span>-topos 语义。</p></li>
 </ul>
-<h4 data-number="2.2.0.1" id="本节要点-1"><span
-class="header-section-number">2.2.0.1</span> 本节要点。</h4>
+<h4 class="unnumbered" id="本节要点-1">本节要点。</h4>
 <p>“逻辑关系”“参数性”“参数类型论”是三个递进的概念，不要混用；而“外部/完全内部/部分内部”刻画的是另一个分析维度——关系操作本身是否、以及在多大程度上成为类型论内部可用的构造。接下来两节会看到，不同系统对这两组维度的选择并不相同。</p>
 <h1 data-number="3" id="sec:n-ary"><span
 class="header-section-number">3</span> <span
@@ -719,8 +712,7 @@ class="math inline">\(n : \mathsf{Nm}\)</span> 分类为“等于 <span
 class="math inline">\(\mathsf{c}\,x\)</span>”或“对 <span
 class="math inline">\(x\)</span> 新鲜”（由 <span
 class="math inline">\(\mathsf{Gel}\)</span> 见证）。</p>
-<h4 data-number="3.3.0.1" id="本节要点-2"><span
-class="header-section-number">3.3.0.1</span> 本节要点。</h4>
+<h4 class="unnumbered" id="本节要点-2">本节要点。</h4>
 <p>元数只回答“一次关系涉及几个对象”这一个问题：二元是最常见的情形（比较两份实现）；一元把关系收窄成附加在单个对象上的性质；零元则放弃预先指定端点，转而表达“相对于某个新引入的变量是否无关”——这正是
 <span class="math inline">\(\mathsf{PNTT}\)</span>
 处理新鲜性的方式。元数的选择与第 <a href="#sec:internalization"
@@ -992,8 +984,7 @@ class="math inline">\(\mathsf{suc}\,f\)</span>
 with
 families，CwF）假设下被证明是同构的，且论文通过胶合展示模型证明了布尔闭项的规范性（canonicity） <span class="citation">[<a href="#ref-acks24">5</a>]</span>。</p></li>
 </ul>
-<h4 data-number="4.2.0.1" id="本节要点-3"><span
-class="header-section-number">4.2.0.1</span> 本节要点。</h4>
+<h4 class="unnumbered" id="本节要点-3">本节要点。</h4>
 <p><span class="math inline">\(\mathsf{dTT}\)</span> 和 ACKS 2024
 展示了把参数性搬进类型论内部的两种不同实现：<span
 class="math inline">\(\mathsf{dTT}\)</span> 属于部分内部，选择用复合模态
