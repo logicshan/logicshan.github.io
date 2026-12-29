@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parametricity：统一定义、元数、内部化与具体类型论 | AI Driven</title>
 <style>body{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif;max-width:44em;margin:3em auto;padding:0 1.2em;line-height:1.8;color:#222}h1{font-size:1.55em;line-height:1.4;color:rgb(25,68,122);margin-top:1.8em}h1.title{font-size:1.8em;margin-top:0}h2{font-size:1.25em;margin-top:1.6em;border-bottom:1px solid #ddd;padding-bottom:.2em}h3{margin-top:1.3em}a{color:rgb(25,68,122);word-break:break-all}table{border-collapse:collapse;margin:1em 0;font-size:.92em;display:block;overflow-x:auto}th,td{border:1px solid #bbb;padding:5px 8px;text-align:left;vertical-align:top}th{background:#f2f2f2}caption{caption-side:top;text-align:left;font-size:.92em;color:#444;margin-bottom:.4em}nav{margin-bottom:2em}pre{background:#f7fafc;border:1px solid #ddd;padding:.8em;overflow-x:auto;line-height:1.5}code{font-family:"Noto Sans Mono CJK SC",monospace}blockquote{border-left:3px solid rgb(25,68,122);margin:1em 0;padding:.2em 1em;color:#444}figure{margin:1.5em 0;text-align:center}figure.diagram{overflow-x:auto}.subtitle{color:#444}.author{margin-bottom:2em}.toc{border:1px solid #ddd;background:#f7fafc;padding:.5em 1.2em 1em}.toc ul{list-style:none;padding-left:0}.toc-l2{padding-left:1.6em;font-size:.95em}.toc-title{border:none;margin-top:.6em}.bibliography li{margin:.5em 0}.footnotes{font-size:.92em}.toc-l3{padding-left:3.2em;font-size:.92em}</style>
-<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{boxslash:'\\unicode{x29C4}',llbracket:'\\unicode{x27E6}',rrbracket:'\\unicode{x27E7}'}}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
 <body>
@@ -24,12 +24,12 @@
 <li class="toc-l1"><a href="#sec:taxonomy">2 分类维度：概念边界与内部化程度</a></li>
 <li class="toc-l2"><a href="#sec:lr-ptt">2.1 Logical Relations、Parametricity 与 PTT</a></li>
 <li class="toc-l2"><a href="#sec:internalization">2.2 External、Fully Internal 与 Partially Internal</a></li>
-<li class="toc-l1"><a href="#sec:n-ary">3 n-ary Parametricity 与几何端点</a></li>
+<li class="toc-l1"><a href="#sec:n-ary">3 <span class="math inline">\(n\)</span>-ary Parametricity 与几何端点</a></li>
 <li class="toc-l2"><a href="#sec:binary">3.1 二元参数性（两个指定端点）</a></li>
 <li class="toc-l2"><a href="#sec:unary">3.2 一元参数性（一个指定端点）</a></li>
 <li class="toc-l2"><a href="#sec:nullary">3.3 零元参数性（无指定端点）与名义类型论</a></li>
-<li class="toc-l1"><a href="#sec:routes">4 两种代表性的内部化路线：\mathsf{dTT} 与无需显式区间语法的参数性</a></li>
-<li class="toc-l2"><a href="#sec:dtt">4.1 Displayed Type Theory (\mathsf{dTT})：复合模态受限的一元半立方参数性</a></li>
+<li class="toc-l1"><a href="#sec:routes">4 两种代表性的内部化路线：<span class="math inline">\(\mathsf{dTT}\)</span> 与无需显式区间语法的参数性</a></li>
+<li class="toc-l2"><a href="#sec:dtt">4.1 Displayed Type Theory (<span class="math inline">\(\mathsf{dTT}\)</span>)：复合模态受限的一元半立方参数性</a></li>
 <li class="toc-l2"><a href="#sec:acks">4.2 无需显式区间语法的内部参数性（ACKS 2024）</a></li>
 <li class="toc-l1"><a href="#sec:semantics">5 四类语义实现（而非单一历史演化链）</a></li>
 <li class="toc-l1"><a href="#sec:overview">6 五类代表性理论总览与统一框架</a></li>
@@ -375,7 +375,7 @@ class="math inline">\(\Gamma = (X : \mathcal{U},\, x : X)\)</span> 以及
 \text{Contexts},\qquad \text{Types},\qquad \text{Terms},
 \]</span>
 并协调上下文变量的多种解释、它们之间的依赖关系、类型在相关环境中的关系解释以及项在相关环境中的关系保持。只写
-<span class="math inline">\(A \mapsto [\![A ]\!]_n\)</span>
+<span class="math inline">\(A \mapsto \llbracket A \rrbracket_n\)</span>
 仅覆盖了完整关系翻译中的类型部分。</p>
 <h2 data-number="1.3" id="sec:abstraction-thm"><span
 class="header-section-number">1.3</span>
@@ -385,13 +385,14 @@ A\)</span>，以及上下文 <span class="math inline">\(\Gamma\)</span> 在
 <span class="math inline">\(n\)</span> 个环境中的解释 <span
 class="math inline">\(\gamma_0, \dots,
 \gamma_{n-1}\)</span>，它们满足上下文关系解释 <span
-class="math inline">\([\![\Gamma ]\!]_n(\gamma_0, \dots,
+class="math inline">\(\llbracket \Gamma \rrbracket_n(\gamma_0, \dots,
 \gamma_{n-1})\)</span>。<strong>抽象定理</strong>（亦称参数性基本定理，Fundamental
 Theorem of Parametricity）陈述： <span class="math display">\[
 \boxed{
-    [\![\Gamma ]\!]_n(\gamma_0, \dots, \gamma_{n-1})
+    \llbracket \Gamma \rrbracket_n(\gamma_0, \dots, \gamma_{n-1})
     \implies
-    [\![A ]\!]_n\bigl(t[\gamma_0], \dots, t[\gamma_{n-1}]\bigr).
+    \llbracket A \rrbracket_n\bigl(t[\gamma_0], \dots,
+t[\gamma_{n-1}]\bigr).
   }
 \]</span>
 （注：上式仅为直观示意，省略了关系解释对上下文关系见证与各环境中类型解释的依赖，也未区分语义环境与句法代换。）在二元外部关系翻译的判断层面，完整形式通常写作：
@@ -414,8 +415,9 @@ class="math inline">\(\Gamma\)</span>。这一点特别有助于区分外部与�
 可以不同，因而参数性既能比较同一类型内的对象，也能比较不同类型中的对象。</p></li>
 <li><p><strong>开放上下文</strong>：闭项（closed term） <span
 class="math inline">\(\varnothing \vdash t : A\)</span>
-只是特例，此时得到 <span class="math inline">\([\![t ]\!]_n : [\![A
-]\!]_n(t, \dots, t)\)</span>。外部关系翻译完全可以作用于开放类型（open
+只是特例，此时得到 <span class="math inline">\(\llbracket t \rrbracket_n
+: \llbracket A \rrbracket_n(t, \dots,
+t)\)</span>。外部关系翻译完全可以作用于开放类型（open
 type）与开放项（open term） <span class="citation">[<a href="#ref-bjp12">3</a>, <a href="#ref-vnd25">7</a>]</span>，但关系见证生活在扩充的关系上下文 <span
 class="math inline">\(\Gamma^P\)</span>
 中，并不意味着关系操作已成为原类型论内部可在原上下文中直接调用的构造。</p></li>
@@ -691,9 +693,8 @@ class="math inline">\(\mathsf{Gel}\)</span></td>
 <li><p><strong>语义视角</strong>：<span
 class="math inline">\(\mathsf{PNTT}\)</span>
 的模型需同时保留路径维度与零元仿射桥维度（论文中采用形如 <span
-class="math inline">\(\mathsf{PSh}(\mathbin{\Box\mkern-11.5mu/}_2 \times
-\Box_0)\)</span> 的预层模型，其中 <span
-class="math inline">\(\mathbin{\Box\mkern-11.5mu/}_2\)</span>
+class="math inline">\(\mathsf{PSh}(\boxslash_2 \times \Box_0)\)</span>
+的预层模型，其中 <span class="math inline">\(\boxslash_2\)</span>
 为路径维度的二元笛卡尔立方范畴（binary Cartesian cube category），<span
 class="math inline">\(\Box_0 \cong
 (\mathrm{FinInj})^{\mathrm{op}}\)</span>（有限序数与单射范畴的反范畴）为零元仿射桥维度范畴，同时也是
@@ -1000,8 +1001,8 @@ class="header-section-number">5</span>
 href="#sec:nullary" data-reference-type="ref"
 data-reference="sec:nullary">3.3</a> 节 <span
 class="math inline">\(\mathsf{PNTT}\)</span> 的 <span
-class="math inline">\(\mathsf{PSh}(\mathbin{\Box\mkern-11.5mu/}_2 \times
-\Box_0)\)</span> 实现）：</p>
+class="math inline">\(\mathsf{PSh}(\boxslash_2 \times \Box_0)\)</span>
+实现）：</p>
 <div class="center">
 <table>
 <thead>
