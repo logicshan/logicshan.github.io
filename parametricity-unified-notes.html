@@ -3221,8 +3221,9 @@ Narya
 Cavallo–Harper 双立方模型（路径方向 + 桥方向）的一般化。</p>
 <ul>
 <li><p><strong>配置方式、独立元数与多方向并存</strong>：每个使用参数性的源文件开头必须声明方向选项（多方向用
-<code>and</code> 连接，且只能导入使用同一套类型论的文件）： <span
-class="math display">\[
+<code>and</code>
+连接且<strong>声明顺序无关</strong>，且只能导入使用同一套类型论的文件）：
+<span class="math display">\[
 \texttt{option parametric LETTER (NAMES) }\coloneqq\texttt{ ARITY}
 \]</span> 其中方向字母 <code>LETTER</code>（非 <code>e</code>
 的小写字母）与元数 <code>ARITY</code> 均<strong>必填</strong>，名称列表
@@ -3254,8 +3255,10 @@ class="math inline">\(n\)</span>
 会分不清“维度一-零”与“维度十”。</p></li>
 </ul>
 <p>下表对比了 Narya
-内部参数模式下几种代表性元数的写法与直觉（注意不同方向命名方案彼此独立，例如零元常用的
-<code>w/wk</code> 与二元常用的 <code>p/rel/Br</code> 不能混用）：</p>
+内部参数模式下几种代表性元数的写法与直觉（注意不同方向命名方案彼此独立，例如
+<code>nominal.html</code> 中零元常用的
+<code>w/wk</code>、<code>parametricity.html</code> 多方向示例中的零元
+<code>c/cr</code> 与二元 <code>p/rel/Br</code> 不能混用）：</p>
 <div class="center">
 <table>
 <thead>
@@ -3284,7 +3287,8 @@ Schanuel topos 为直觉目标模型）</td>
 class="math inline">\(1\)</span></td>
 <td style="text-align: left;"><code>p (rel, Br)</code></td>
 <td
-style="text-align: left;"><code>Br A x</code>；<code>Gel (A : Type) (R : A -&gt; Type) : Br Type A := sig (a .ungel : R a.0)</code></td>
+style="text-align: left;"><code>Br A x</code>；<code>Gel (A : Type) (R : A -&gt; Type) : Br Type A </code><span
+class="math inline">\(\coloneqq\)</span><code> sig (a .ungel : R a.0)</code></td>
 <td style="text-align: left;"><span class="math inline">\(1\)</span>
 元半笛卡尔立方范畴等价于增广对称单纯形范畴，从而其预层拓扑斯等价于增广对称单纯集（<em>含退化与对称</em>，不同于
 <span class="math inline">\(\mathsf{dTT}\)</span> 的增广半单纯集）</td>
@@ -3337,7 +3341,7 @@ class="math inline">\(\cubebox_n\)</span>（含面、退化与对称，无对角
 <code>refl (rel a)</code> 的维度为 <code>pe</code>，而
 <code>rel (refl a)</code> 的维度为
 <code>ep</code>），二者并非定义相等，而是由 <code>sym</code>
-相互关联；同时每条参数性方向各自维持其核心性质（例如二元内部方向下，<code>Br</code><sup><code>(p)</code></sup><code> Type A</code><sub><code>0</code></sub><code> A</code><sub><code>1</code></sub>
+相互关联；同时每条参数性方向各自维持其核心性质（例如二元内部方向下，<code>Br Type A</code><sub><code>0</code></sub><code> A</code><sub><code>1</code></sub>
 包含
 <code>A</code><sub><code>0</code></sub><code> -&gt; A</code><sub><code>1</code></sub><code> -&gt; Type</code>
 作为定义同构意义下的收缩）。</p>
@@ -3359,7 +3363,8 @@ topos</strong>：外部参数性方向对应<em>无退化</em>的半立方因子
 称为其<em>直觉目标模型</em>，但单纯的预层范畴 <span
 class="math inline">\(\mathsf{PSh}(\cubebox_0)\)</span>
 并不自动满足保拉回的层条件，因此不能直接与层范畴 Schanuel topos
-划等号。</p></li>
+划等号（此提醒比手册 <code>nominal.rst</code>
+中的非正式概括更严格）。</p></li>
 <li><p><strong>不是笛卡尔/De Morgan 立方模型，也不自动给出 Kan
 复形</strong>：Narya 的立方范畴刻意不含对角线与连接；<code>Id</code>
 按类型结构作观测计算（在
@@ -3369,6 +3374,41 @@ class="math inline">\(\eta\)</span>-规则）。裸集合值预层给出的是�
 + 参数性”的直觉语义；若要得到完整的同伦/高阶类型论模型（如 Kan 复形或
 Reedy fibrant 对象），还需在此基础上叠加纤维化条件或内部构造。</p></li>
 </ol>
+<blockquote>
+<p><strong>补充机制：<code>Gel</code> 限制、高维退化与混合维度面编号（据
+<code>parametricity.rst</code>）</strong></p>
+<ol>
+<li><p><strong><code>Br Type</code> 引入限制与 self variable
+语法</strong>：为保证类型检查器可识别，<code>Br Type</code>
+的抽象体必须是新声明的 canonical 类型，且当前仅允许 <strong>record type
+或 codatatype</strong>（不支持
+<strong>datatype</strong>，中间亦不得夹杂模式匹配等 case tree
+操作）。定义必须使用 self variable 语法，如
+<code>sig ( a .ungel : R a.0 a.1 )</code>（旧写法
+<code>sig a b </code><span
+class="math inline">\(\mapsto\)</span><code> ( ungel : R a b )</code>
+已弃用）。</p></li>
+<li><p><strong>内蕴高维类型的退化与 <code>sym</code></strong>：普通
+<span class="math inline">\(0\)</span> 维 canonical
+类型的退化可归约为纯退化（如
+<code>M</code><sup><code>(pp)(21)</code></sup> 化为
+<code>M</code><sup><code>(pp)</code></sup>），但像 <code>Gel</code>
+这类内蕴高维类型，其置换退化
+<code>(Gel A B R)</code><sup><code>(p1)</code></sup> <em>不再</em>是
+canonical/record 类型，不能直接写 <code>M .ungel</code>；必须先用
+<code>sym M</code> 转回
+<code>(Gel A B R)</code><sup><code>(1p)</code></sup> 才能写
+<code>sym M .ungel</code>（不过因同构它仍满足 <span
+class="math inline">\(\eta\)</span>-规则）。</p></li>
+<li><p><strong>混合维度通用退化与面编号</strong>：通用退化中字母标出新增退化的方向，数字标出被作用对象原有维度的位置（各位置保留其自身方向），如
+<code>(rel a)</code><sup><code>(e1)</code></sup><code> : A</code><sup><code>(ep)</code></sup><code> (rel a) (rel a) (refl a) (refl a)</code>。混合维度立方体变量按上标中各方向的元数顺序编号：例如
+<code>x</code> 为 <code>pd</code> 维（<code>p</code> 为 2
+元、<code>d</code> 为 1 元）时，面为
+<code>x.00, x.01, x.10, x.11, x.20, x.21</code>（顶面
+<code>x.21</code>）；为 <code>ec</code> 维（<code>c</code> 为 0
+元）时，面为 <code>x.00, x.10, x.20</code>。</p></li>
+</ol>
+</blockquote>
 <h4 class="unnumbered"
 id="与前文具体理论的关系">与前文具体理论的关系。</h4>
 <p>Narya 说明元数确实可以作为统一框架中的可调参数；但这<em>不意味着</em>
@@ -3380,8 +3420,9 @@ class="math inline">\(1\)</span>-ary
 class="math inline">\(\mathsf{dTT}\)</span> 的配置是
 <code>option dtt</code>（外部一元方向 + <code>tconn</code>
 模态），但与原 <span class="math inline">\(\mathsf{dTT}\)</span>
-仍有关键差异：Narya 带有对称、display 仅计算到定义性同构（原 <span
-class="math inline">\(\mathsf{dTT}\)</span>
+仍有关键差异：Narya 带有对称、display 仅计算到同构，且在
+<code>Type</code> 上仅计算到同构意义下的收缩（retract up to
+isomorphism；原 <span class="math inline">\(\mathsf{dTT}\)</span>
 为定义性计算），且退化括号写法不同；Narya 的内部 <span
 class="math inline">\(0\)</span>-ary 用高维维度隐式追踪新鲜名字，而
 <span class="math inline">\(\mathsf{PNTT}\)</span> 则显式引入名字类型
