@@ -227,9 +227,7 @@ univalence)」，因为其等价概念建立在关系而非函数之上。这种
 <span class="math display">\[\mathsf{Id}_{A \to B}\,f\,g \equiv (x,
 x&#39; : A)(e : \mathsf{Id}_A\,x\,x&#39;) \to
 \mathsf{Id}_B\,(f(x))\,(g(x&#39;)),\]</span>
-这恰好是外部参数性中「保持关系」的对应物。<a href="#fn6"
-class="footnote-ref" id="fnref6"
-role="doc-noteref"><sup>6</sup></a>因此，将参数性内部化很自然地被视为迈向这一理想相等类型的第一步。然而，在先前的工作中，内部化的参数性并不满足类型构造子上的定义性规则，所以这一步并非轻而易举。考察宇宙上的情形同样很有趣。设我们工作在宇宙
+这恰好是外部参数性中「保持关系」的对应物。因此，将参数性内部化很自然地被视为迈向这一理想相等类型的第一步。然而，在先前的工作中，内部化的参数性并不满足类型构造子上的定义性规则，所以这一步并非轻而易举。考察宇宙上的情形同样很有趣。设我们工作在宇宙
 <span class="math inline">\(\mathsf{U}\)</span>
 中。来自外部参数性的直觉是 <span
 class="math inline">\(\mathsf{Bridge}_\mathsf{U}\,A\,B \equiv A \to B
@@ -264,8 +262,8 @@ class="math display">\[
 后的关系纤维可缩。若另行假设每个 <span
 class="math inline">\(R(a,b)\)</span>
 都是命题，则可缩性条件可化为通常的端点存在唯一；但在证明相关的情形中，不能省略对关系见证唯一性的要求。<a
-href="#fn7" class="footnote-ref" id="fnref7"
-role="doc-noteref"><sup>7</sup></a> 此处的 <span
+href="#fn6" class="footnote-ref" id="fnref6"
+role="doc-noteref"><sup>6</sup></a> 此处的 <span
 class="math inline">\(\mathsf{Id}_X(x,y)\)</span>
 是类型论中的相等类型，而不是元理论中预先给定的外部相等关系。这一条件不只是“关系单值”或“某个函数单射”，而是要求关系在两个方向上都给出存在且唯一的对应，并且其关系见证也在相应纤维中唯一。
 并且至少要求从 <span class="math inline">\(R\)</span>
@@ -589,9 +587,7 @@ class="math inline">\(A\)</span> 的一个截面，即对每个 <span
 class="math inline">\((I,\gamma_I)\)</span> 指定一个元素 <span
 class="math inline">\(a(I,\gamma_I) \in A(I,\gamma_I)\)</span>，满足
 <span class="math inline">\(f^A(a(I,\gamma_I)) =
-a(J,f^\Gamma(\gamma_I))\)</span>。<a href="#fn8" class="footnote-ref"
-id="fnref8"
-role="doc-noteref"><sup>8</sup></a>替换通过预复合在项上作用。</p></li>
+a(J,f^\Gamma(\gamma_I))\)</span>。替换通过预复合在项上作用。</p></li>
 <li><p>语境扩张在对象上定义为 <span class="math inline">\((\Gamma
 \mathop{\triangleright}A)(I) = \{(\gamma_I, a_I) \mid \gamma_I \in
 \Gamma(I),\; a_I \in A(I,\gamma_I)\}\)</span>，在态射上定义为 <span
@@ -603,13 +599,10 @@ class="math inline">\(a \in
 class="math inline">\(\langle \sigma, a \rangle : \Delta \to \Gamma
 \mathop{\triangleright}A\)</span>，其定义为 <span
 class="math inline">\(\langle \sigma, a \rangle_I(\delta_I) =
-(\sigma_I(\delta_I), a(I,\delta_I))\)</span>。<a href="#fn9"
-class="footnote-ref" id="fnref9"
-role="doc-noteref"><sup>9</sup></a><span
+(\sigma_I(\delta_I), a(I,\delta_I))\)</span>。<span
 class="math inline">\(\mathsf{p}\)</span> 和 <span
-class="math inline">\(\mathsf{q}\)</span> 分别为第一与第二投影。<a
-href="#fn10" class="footnote-ref" id="fnref10"
-role="doc-noteref"><sup>10</sup></a></p></li>
+class="math inline">\(\mathsf{q}\)</span>
+分别为第一与第二投影。</p></li>
 </ul>
 <p>我们可以大致逐点地定义带有 <span class="math inline">\(\beta\)</span>
 与 <span class="math inline">\(\eta\)</span> 规则的 <span
@@ -709,8 +702,8 @@ category)。更简短地说：它是对象 <span
 class="math inline">\(\mathbb{I}\)</span> 与态射 <span
 class="math inline">\(o, i : e \to \mathbb{I}\)</span>
 上的自由对称半笛卡尔严格幺半范畴(free symmetric semicartesian strict
-monoidal category)。<a href="#fn11" class="footnote-ref" id="fnref11"
-role="doc-noteref"><sup>11</sup></a>我们可以把自由范畴想作带有若干使其成为范畴的约束条件的自由图；而幺半范畴是配有二元运算
+monoidal category)。<a href="#fn7" class="footnote-ref" id="fnref7"
+role="doc-noteref"><sup>7</sup></a>我们可以把自由范畴想作带有若干使其成为范畴的约束条件的自由图；而幺半范畴是配有二元运算
 <span class="math inline">\(\mathord{\_}\otimes
 \mathord{\_}\)</span>、该运算的「中性元」<span
 class="math inline">\(e\)</span>
@@ -722,8 +715,8 @@ class="math inline">\(I\)</span> 的态射是映射 <span
 class="math inline">\(I \to J \sqcup
 \{+,-\}\)</span>，且将该映射限制到取值落在 <span
 class="math inline">\(J\)</span> 中的定义域子集后，所得映射是单射。<a
-href="#fn12" class="footnote-ref" id="fnref12"
-role="doc-noteref"><sup>12</sup></a>我将 <span
+href="#fn8" class="footnote-ref" id="fnref8"
+role="doc-noteref"><sup>8</sup></a>我将 <span
 class="math inline">\(e\)</span> 简写为 <span
 class="math inline">\(0\)</span>，<span
 class="math inline">\(\mathbb{I}\)</span>（单元素集）简写为 <span
@@ -740,8 +733,7 @@ class="math inline">\(\mathord{\_}+ \mathsf{id}_1\)</span>
 的函子。注意我们也可以对函数应用 <span
 class="math inline">\(\mathord{\_}+
 \mathord{\_}\)</span>，从而得到定义域之和与上域之和之间的函数。</p>
-<p>由此我们得到下图：<a href="#fn13" class="footnote-ref" id="fnref13"
-role="doc-noteref"><sup>13</sup></a></p>
+<p>由此我们得到下图：</p>
 <figure class="diagram"><svg role="img" aria-label="图 2" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="241.38" height="199.71" viewBox="0 0 104.95 86.83">
 <defs>
 <g>
@@ -877,8 +869,8 @@ class="math inline">\(f\)</span>（以及 <span
 class="math inline">\(o,i\)</span>）经 <span
 class="math inline">\(\mathsf{F}_I = \mathsf{id}_I + f\)</span>
 得到，并满足如下方程（其中 <span class="math inline">\(k =
-0,1\)</span>）：<a href="#fn14" class="footnote-ref" id="fnref14"
-role="doc-noteref"><sup>14</sup></a> <span
+0,1\)</span>）：<a href="#fn9" class="footnote-ref" id="fnref9"
+role="doc-noteref"><sup>9</sup></a> <span
 class="math display">\[\begin{aligned}
   \mathsf{R}_I \circ k_I &amp;= \mathsf{id}_I \\
   \mathsf{S}_I \circ k_{I+1} &amp;= \mathsf{suc}\,k_I \\
@@ -898,8 +890,8 @@ class="math inline">\(\mathsf{S}\)</span>（连同 <span
 class="math inline">\(\mathsf{suc}\)</span>）在对象 <span
 class="math inline">\(I\)</span>（<span class="math inline">\(I \ge
 2\)</span>）上生成对称群 <span class="math inline">\(S_I\)</span>
-的结构。<a href="#fn15" class="footnote-ref" id="fnref15"
-role="doc-noteref"><sup>15</sup></a>这种表示方式对我们第 5
+的结构。<a href="#fn10" class="footnote-ref" id="fnref10"
+role="doc-noteref"><sup>10</sup></a>这种表示方式对我们第 5
 节的第二个模型非常有用。</p>
 <p>我们还可以刻画该范畴中的态射，这在从它出发定义函子（语境操作、类型构造子等）时会很有用，因为我们将能够对某种正规形(normal
 form)做「模式匹配(pattern matching)」。这里使用 BCH
@@ -910,9 +902,9 @@ class="math inline">\(\mathsf{sym}_{I,J} : I + J \to J + I\)</span>。记
 class="math inline">\(o\)</span> 或 <span
 class="math inline">\(i\)</span>。</p>
 <h4 class="unnumbered" id="定理-4.">定理 4.</h4>
-<p>BCH 立方体范畴的态射承认如下（带索引的）正规形：<a href="#fn16"
-class="footnote-ref" id="fnref16"
-role="doc-noteref"><sup>16</sup></a></p>
+<p>BCH 立方体范畴的态射承认如下（带索引的）正规形：<a href="#fn11"
+class="footnote-ref" id="fnref11"
+role="doc-noteref"><sup>11</sup></a></p>
 <ul>
 <li><p><span class="math inline">\(r + r + \cdots + r : I \to
 0\)</span></p></li>
@@ -1035,8 +1027,8 @@ class="math inline">\(\{(I_0,I_1,\gamma_{I&#39;}) \mid I_0,I_1 \in
 \Gamma(I_0+I_1)\}\)</span> 中的元素送到 <span
 class="math inline">\(\{o,i\} \times \Gamma(J)\)</span>
 中的元素，具体取决于所用的是哪一个端点映射（原文作「退化态射」）：<a
-href="#fn17" class="footnote-ref" id="fnref17"
-role="doc-noteref"><sup>17</sup></a> <span
+href="#fn12" class="footnote-ref" id="fnref12"
+role="doc-noteref"><sup>12</sup></a> <span
 class="math display">\[\begin{aligned}
   f^{\Gamma.\{\square^1\}}(k, \gamma_I) &amp;= (k, f^\Gamma(\gamma_I))
 \\
@@ -1191,8 +1183,7 @@ A(I_0 + I_1, \gamma_{I&#39;}).
 class="math inline">\(A\)</span> 或 <span
 class="math inline">\(A_k\)</span>
 的作用，除非态射恰好从柱体的填充走向其两端，这时必须使用 <span
-class="math inline">\(t_k\)</span>：<a href="#fn18" class="footnote-ref"
-id="fnref18" role="doc-noteref"><sup>18</sup></a> <span
+class="math inline">\(t_k\)</span>： <span
 class="math display">\[\begin{aligned}
   f^{\mathsf{Span}(A_k,A,t_k)}(a_I) &amp;= f^{A_k}(a_I) \\
   \big((\mathsf{id}_{I_0} + \mathsf{sym}_{I_1,1}) \circ (f +
@@ -1259,9 +1250,7 @@ t_k)) = A\)</span> 与 <span class="math inline">\(\mathsf{Span}(A[k],
 A\)</span>，且其中成立等号的位置与一般版本所期望的完全一致。事实上其证明非常直接。此外，我们可以将
 <span class="math inline">\((A[k], \forall A,
 \mathsf{un}\,\mathsf{q}[k])\)</span> 视为与 <span
-class="math inline">\(A\)</span> 相关联的跨度<a href="#fn19"
-class="footnote-ref" id="fnref19"
-role="doc-noteref"><sup>19</sup></a>，就像将 <span
+class="math inline">\(A\)</span> 相关联的跨度，就像将 <span
 class="math inline">\(\mathsf{Bridge}_A\)</span> 视为与 <span
 class="math inline">\(A\)</span>
 相关联的关系一样。这将给问题带来巨大简化；不过现在让我们先尝试证明一般版本：
@@ -1461,9 +1450,7 @@ class="header-section-number">5.1.1</span> 全局理论</h3>
 <p>让我们重新审视第 3.3.1 节中刻画范畴 <span
 class="math inline">\(\square\)</span>
 的那张图。不难看出它可以提升为涉及 <span
-class="math inline">\(\square\)</span> 上预层范畴的图：<a href="#fn20"
-class="footnote-ref" id="fnref20"
-role="doc-noteref"><sup>20</sup></a></p>
+class="math inline">\(\square\)</span> 上预层范畴的图：</p>
 <figure class="diagram"><svg role="img" aria-label="图 6" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="293.11" height="214.59" viewBox="0 0 127.44 93.3">
 <defs>
 <g>
@@ -1600,8 +1587,8 @@ role="doc-noteref"><sup>20</sup></a></p>
 <p>其中 <span
 class="math inline">\(\mathord{{\color{#9c2a2a}{\forall}}}\)</span>（原报告记作
 <span class="math inline">\(\forall^*\)</span>）是与 <span
-class="math inline">\(\mathsf{suc}\)</span> 的预复合：<a href="#fn21"
-class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a>
+class="math inline">\(\mathsf{suc}\)</span> 的预复合：<a href="#fn13"
+class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a>
 <span class="math display">\[\begin{aligned}
   \mathord{{\color{#9c2a2a}{\forall}}}\Gamma(I) &amp;:= \Gamma(I+1) \\
   f^{\mathord{{\color{#9c2a2a}{\forall}}}\Gamma}(\gamma_{I+1}) &amp;:=
@@ -1655,8 +1642,8 @@ class="math display">\[\begin{aligned}
 (\mathsf{suc}\,f)^A(a_{I+1}) \\
   \mathord{{\color{#9c2a2a}{\forall}}}t(I, \gamma_{I+1}) &amp;:= t(I+1,
 \gamma_{I+1}).
-\end{aligned}\]</span> <a href="#fn22" class="footnote-ref" id="fnref22"
-role="doc-noteref"><sup>22</sup></a> 注意此时若 <span
+\end{aligned}\]</span> <a href="#fn14" class="footnote-ref" id="fnref14"
+role="doc-noteref"><sup>14</sup></a> 注意此时若 <span
 class="math inline">\(\Gamma \vdash A\)</span>，则有 <span
 class="math inline">\(\mathord{{\color{#9c2a2a}{\forall}}}\Gamma \vdash
 \mathord{{\color{#9c2a2a}{\forall}}}A\)</span>。保持 CwF 结构意味着
@@ -1665,8 +1652,8 @@ class="math inline">\(\mathord{{\color{#9c2a2a}{\forall}}}\)</span>
 与语境扩张、<span class="math inline">\(\Sigma\)</span>
 以及相等类型可交换，且 <span
 class="math inline">\(\mathord{{\color{#9c2a2a}{\forall}}}\top =
-\top\)</span>。<a href="#fn23" class="footnote-ref" id="fnref23"
-role="doc-noteref"><sup>23</sup></a>现在的问题是：<span
+\top\)</span>。<a href="#fn15" class="footnote-ref" id="fnref15"
+role="doc-noteref"><sup>15</sup></a>现在的问题是：<span
 class="math inline">\(\Pi\)</span> 和 <span
 class="math inline">\(\mathsf{U}\)</span>
 怎么办？事实上，我们得到了所期望的结果：<span
@@ -1697,9 +1684,9 @@ class="math inline">\({\color{#9c2a2a}{k}}_A \in
 \circ \mathsf{p}])\)</span> 定义为 <span
 class="math inline">\({\color{#9c2a2a}{k}}_A :=
 \mathsf{q}[{\color{#9c2a2a}{k}}_{\Gamma
-\mathop{\triangleright}A}]\)</span>。<a href="#fn24"
-class="footnote-ref" id="fnref24"
-role="doc-noteref"><sup>24</sup></a>在论文所列往返方程下，该运算是一个同构，其逆可用已有运算定义。特别是，这意味着从
+\mathop{\triangleright}A}]\)</span>。<a href="#fn16"
+class="footnote-ref" id="fnref16"
+role="doc-noteref"><sup>16</sup></a>在论文所列往返方程下，该运算是一个同构，其逆可用已有运算定义。特别是，这意味着从
 <span
 class="math inline">\(\mathord{{\color{#9c2a2a}{\forall}}}(\Pi\,A\,B)\)</span>
 可以提取出 <span
@@ -1954,8 +1941,8 @@ class="math inline">\({\color{#9c2a2a}{k}},
 {\color{#9c2a2a}{\mathsf{R}}}, {\color{#9c2a2a}{\mathsf{S}}}\)</span>
 内部化。本质上同样是先应用全局运算，再用 <span
 class="math inline">\({\color{#9c2a2a}{\mathsf{R}}}_\Gamma\)</span>
-拉回：<a href="#fn25" class="footnote-ref" id="fnref25"
-role="doc-noteref"><sup>25</sup></a> <span
+拉回：<a href="#fn17" class="footnote-ref" id="fnref17"
+role="doc-noteref"><sup>17</sup></a> <span
 class="math display">\[\begin{alignedat}{2}
 {2}
   &amp;\mathsf{ap}: \mathsf{Tm}\,(\Gamma
@@ -2082,8 +2069,8 @@ class="math inline">\(\mathord{{\color{#9c2a2a}{\forall}}}&#39;\Gamma\)</span>
 与 <span class="math inline">\(\diamond
 \mathop{\triangleright}\forall(\mathsf{K}(\Gamma))\)</span>
 之间的同构。这比看起来要省力得多，所有定义和方程都很容易得到。<a
-href="#fn26" class="footnote-ref" id="fnref26"
-role="doc-noteref"><sup>26</sup></a></p>
+href="#fn18" class="footnote-ref" id="fnref18"
+role="doc-noteref"><sup>18</sup></a></p>
 <p>我们还可以证明：先局部化再全局化等于恒等映射，反之亦然。这意味着局部理论与全局理论是同构的。这一点非常有用，因为某些性质（例如规范性）在全局理论中更容易证明，从而可以直接推得局部理论也满足这些性质。</p>
 <h2 data-number="5.2" id="一个优美的语法与参数性有关的规则节选"><span
 class="header-section-number">5.2</span>
@@ -2111,11 +2098,11 @@ u]} \\
   \frac{\displaystyle A}{\displaystyle \mathsf{c}\,A : \mathsf{U}} \qquad
   \mathsf{El}\,(\mathsf{c}\,A) = A \qquad \mathsf{c}\,(\mathsf{El}\,a) =
 a
-\end{gathered}\]</span> <a href="#fn27" class="footnote-ref" id="fnref27"
-role="doc-noteref"><sup>27</sup></a></p>
-<p>下面是用于内部参数性的新增运算与方程：<a href="#fn28"
-class="footnote-ref" id="fnref28"
-role="doc-noteref"><sup>28</sup></a></p>
+\end{gathered}\]</span> <a href="#fn19" class="footnote-ref" id="fnref19"
+role="doc-noteref"><sup>19</sup></a></p>
+<p>下面是用于内部参数性的新增运算与方程：<a href="#fn20"
+class="footnote-ref" id="fnref20"
+role="doc-noteref"><sup>20</sup></a></p>
 <p><strong>新运算：</strong> <span
 class="math display">\[\begin{gathered}
   \frac{\displaystyle A}{\displaystyle \forall A} \qquad
@@ -2259,8 +2246,8 @@ class="math inline">\(\Pi\)</span>
 的单射性(injectivity)不相容，而且无论如何对称性在语义中非常重要，尤其是对
 <span
 class="math inline">\({\color{#9c2a2a}{\mathsf{mk}{\forall}{\Pi}}}\)</span>
-而言。<a href="#fn29" class="footnote-ref" id="fnref29"
-role="doc-noteref"><sup>29</sup></a>有趣的是，我们可以推导出方程 <span
+而言。<a href="#fn21" class="footnote-ref" id="fnref21"
+role="doc-noteref"><sup>21</sup></a>有趣的是，我们可以推导出方程 <span
 class="math display">\[\mathsf{R}_A\,a = \mathsf{R}_A\,(a[\_ \mapsto
 \mathsf{tt}]) = \mathsf{ap}(\_.a)\,(\mathsf{R}_\top\,\mathsf{tt}) =
 \mathsf{ap}(\_.a)\,\mathsf{tt},\]</span>
@@ -2293,8 +2280,8 @@ class="math display">\[\pi_2\,\Big(\mathsf{apd}(x.f
 \mathbin{\$}x)\,\big(\mathsf{unspan}\,A\,(\Sigma(x:A).P)\,(x.\pi_1\,x),
 (a,p)\big)\Big) : P[x \mapsto f \mathbin{\$}(\mathsf{c}\,A,
 a)].\]</span> 首先验证其中 <span class="math inline">\(\mathsf{apd}(x.f
-\mathbin{\$}x)\,(\dots)\)</span> 的类型为：<a href="#fn30"
-class="footnote-ref" id="fnref30" role="doc-noteref"><sup>30</sup></a>
+\mathbin{\$}x)\,(\dots)\)</span> 的类型为：<a href="#fn22"
+class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a>
 <span class="math display">\[\begin{aligned}
   &amp;\mathord{{\forall}{\hspace{-0.15em}}\mathsf{d}}(x.\mathsf{El}\,(\pi_1\,x))\,\big(\mathsf{unspan}\,A\,(\Sigma(x:A).P)\,(x.\pi_1\,x),
 (a,p)\big) \\
@@ -2327,8 +2314,8 @@ class="math display">\[\begin{aligned}
 k_{\Sigma(y:\mathsf{U}).\mathsf{El}\,y}\,\big(\mathsf{unspan}\,A\,(\Sigma(x:A).P)\,(x.\pi_1\,x),
 (a,p)\big)\big] \\
   &amp;= f \mathbin{\$}(\mathsf{c}\,A, a).
-\end{aligned}\]</span> <a href="#fn31" class="footnote-ref" id="fnref31"
-role="doc-noteref"><sup>31</sup></a>
+\end{aligned}\]</span> <a href="#fn23" class="footnote-ref" id="fnref23"
+role="doc-noteref"><sup>23</sup></a>
 其中我们用到了几条可推导但未直接列入语法的方程。核心思路是考虑 <span
 class="math inline">\(\mathsf{apd}(x.f
 \mathbin{\$}x)\)</span>：它本质上是一个函数 <span
@@ -2375,9 +2362,9 @@ class="header-section-number">5.3.2</span> Church
 编码自然数的依赖归纳原理</h3>
 <p>这是（二元）参数性的另一个常见结果，展示了如何使用 <span
 class="math inline">\(\mathsf{mk}{\forall}{\Pi}\)</span>
-推导出高阶多态类型的性质。我们遵循 <span class="citation">[<a href="#ref-wadler90">22</a>]</span> 的思路。<a href="#fn32"
-class="footnote-ref" id="fnref32"
-role="doc-noteref"><sup>32</sup></a></p>
+推导出高阶多态类型的性质。我们遵循 <span class="citation">[<a href="#ref-wadler90">22</a>]</span> 的思路。<a href="#fn24"
+class="footnote-ref" id="fnref24"
+role="doc-noteref"><sup>24</sup></a></p>
 <p>Church 编码自然数的类型是： <span class="math display">\[N =
 \Pi\Big(x : \Sigma\big(y :
 \Sigma(z:\mathsf{U}).\mathsf{El}\,z\big).\big(\Pi(w:\mathsf{El}\,(\pi_1\,y)).\mathsf{El}\,(\pi_1\,y)\big)\Big).\mathsf{El}\,(\pi_1\,(\pi_1\,x)),\]</span>
@@ -2402,8 +2389,8 @@ class="math display">\[\begin{aligned}
 \mathbin{\$}x) \\
   \mathit{ite}_{(A,z_A,s_A)} &amp;:= \lambda n.n
 \mathbin{\$}(\mathsf{c}\,A, z_A, s_A).
-\end{aligned}\]</span> <a href="#fn33" class="footnote-ref" id="fnref33"
-role="doc-noteref"><sup>33</sup></a></p>
+\end{aligned}\]</span> <a href="#fn25" class="footnote-ref" id="fnref25"
+role="doc-noteref"><sup>25</sup></a></p>
 <p>我们想要的归纳原理宣称 <span class="math inline">\((N, \mathit{zero},
 \mathit{suc})\)</span> 是 <span class="math inline">\(N\)</span>
 的模型范畴中的始对象(initial object)，即 <span
@@ -2425,8 +2412,8 @@ B \to B \\
   &amp;s : \Pi\big(y : \Sigma((a,b):A \times B).Q\big).Q\big[x \mapsto
 \big(s_A \mathbin{\$}(\pi_1\,(\pi_1\,y)),\; s_B
 \mathbin{\$}(\pi_2\,(\pi_1\,y))\big)\big],
-\end{aligned}\]</span> <a href="#fn34" class="footnote-ref" id="fnref34"
-role="doc-noteref"><sup>34</sup></a>我们可以构造： <span
+\end{aligned}\]</span> <a href="#fn26" class="footnote-ref" id="fnref26"
+role="doc-noteref"><sup>26</sup></a>我们可以构造： <span
 class="math display">\[\begin{aligned}
   ((s_A, s_B), s) &amp;: \Sigma((a,b):A \times B).Q \to \Sigma((a,b):A
 \times B).Q \\
@@ -2456,8 +2443,8 @@ class="math inline">\((X, z_X, s_X)\)</span> 将自然性应用于模型态射
 <span class="math inline">\(\mathit{ite}_X : N \to X\)</span>：得到
 <span class="math inline">\(\mathit{ite}_X \mathbin{\$}(\mathit{ite}_N
 \mathbin{\$}n) = \mathit{ite}_X \mathbin{\$}n\)</span>，该等式对任意代数
-<span class="math inline">\((X, z_X, s_X)\)</span> 成立。<a href="#fn35"
-class="footnote-ref" id="fnref35" role="doc-noteref"><sup>35</sup></a>即
+<span class="math inline">\((X, z_X, s_X)\)</span> 成立。<a href="#fn27"
+class="footnote-ref" id="fnref27" role="doc-noteref"><sup>27</sup></a>即
 <span class="math inline">\((n \mathbin{\$}(\mathsf{c}\,N,
 \mathit{zero}, \mathit{suc})) \mathbin{\$}(\mathsf{c}\,X, z_X, s_X) = n
 \mathbin{\$}(\mathsf{c}\,X, z_X, s_X)\)</span>。利用函数外延性（连同
@@ -2485,8 +2472,8 @@ Kaposi、Kovács 与 Altenkirch（2019） <span class="citation">[<a href="#ref
 class="header-section-number">5.3.3</span> 规范性</h3>
 <p>最后提一下，我们可以利用胶合(gluing) <span class="citation">[<a href="#ref-shulman15">19</a>, <a href="#ref-khs19">10</a>]</span> 证明规范性。我们在论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span>
 中完成了这一证明，但实习期间我并未参与该部分，因此不展开细节。<a
-href="#fn36" class="footnote-ref" id="fnref36"
-role="doc-noteref"><sup>36</sup></a></p>
+href="#fn28" class="footnote-ref" id="fnref28"
+role="doc-noteref"><sup>28</sup></a></p>
 <h1 data-number="6" id="结论与未来工作"><span
 class="header-section-number">6</span> 结论与未来工作</h1>
 <p>如我们所见，我们构造了一个具有「基于跨度的定义性内部参数性」的类型论：它是
@@ -2497,9 +2484,9 @@ Reedy
 纤维替换时遇到的问题，从而最终得到基于关系而非基于跨度的理论。其次，我们可以对模型做「严格化(strictify)」，使
 <span class="math inline">\(\mathsf{mk}{\forall}{\Pi}\)</span>
 对应的方程成为定义性等式而非同构，这在实践中会很有用：前面展示的例子表明，我们的语法目前还不够「用户友好」。最后，我们希望利用胶合技术证明该理论的其他性质，例如正规化(normalisation)。</p>
-<p>最后说明，我们已将论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 投稿至 POPL 2024。<a href="#fn37"
-class="footnote-ref" id="fnref37"
-role="doc-noteref"><sup>37</sup></a></p>
+<p>最后说明，我们已将论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 投稿至 POPL 2024。<a href="#fn29"
+class="footnote-ref" id="fnref29"
+role="doc-noteref"><sup>29</sup></a></p>
 <h1 class="unnumbered" id="参考文献">参考文献</h1>
 <ol class="bibliography">
 <li id="ref-ourpaper"><p>
@@ -2644,35 +2631,11 @@ class="math inline">\(A&#39; = A\)</span>，由 <span
 class="math inline">\((a,a) \in \mathscr{X}\)</span>
 同样可得结论）可使其严格成立。<a href="#fnref5" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn6"><p>译者注[原报告校勘；原报告第 5 页]：原文此处写作 <span
-class="math inline">\(\mathsf{Id}_B\,(f(x),
-g(x&#39;))\)</span>，译文依上下文柯里化记号统一写作 <span
-class="math inline">\(\mathsf{Id}_B\,(f(x))\,(g(x&#39;))\)</span>。<a
-href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn7"><p>译者注[据正式论文补充]：本文所说的 relation 是
+<li id="fn6"><p>译者注[据正式论文补充]：本文所说的 relation 是
 proof-relevant
 relation，即以类型为值的关系族，而非预设为命题的集合论关系。因此，单独要求端点对象唯一不足以表达全纤维的唯一性；这里采用两个方向的关系纤维均可缩的定义。<a
-href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn8"><p>译者注[原报告校勘；原报告第 8 页]：原文此处误写作 <span
-class="math inline">\(a(I,f^\Gamma(\gamma_I))\)</span>，第一分量应为
-<span class="math inline">\(J\)</span> 而非 <span
-class="math inline">\(I\)</span>，译文已予修正。<a href="#fnref8"
-class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn9"><p>译者注[原报告校勘；原报告第 8 页]：原文此处误写作 <span
-class="math inline">\(a(I,\sigma_I(\delta_I))\)</span>，由于 <span
-class="math inline">\(a \in
-\mathsf{Tm}\,\Delta\,A[\sigma]\)</span>，其索引应为 <span
-class="math inline">\((I,\delta_I)\)</span>，译文已予修正。<a
-href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn10"><p>译者注[原报告校勘；原报告第 8
-页]：原文语境扩张的态射作用同时携带维度索引 <span
-class="math inline">\((I, (\gamma_I, a_I)) \mapsto (I,
-\dots)\)</span>（且右端首分量误作 <span
-class="math inline">\(I\)</span>），与上文不带索引的 <span
-class="math inline">\(f^\Gamma, f^A\)</span>
-层级不一致，译文已统一为直接作用于元素。<a href="#fnref10"
-class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn11"><p>译者注[原报告校勘；原报告第 9 页]：原文此处误将 <span
+href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>译者注[原报告校勘；原报告第 9 页]：原文此处误将 <span
 class="math inline">\(o,i\)</span> 的方向写为 <span
 class="math inline">\(o,i : \mathbb{I} \to e\)</span>，与上句的 <span
 class="math inline">\(o,i : e \to \mathbb{I}\)</span>
@@ -2682,9 +2645,9 @@ class="math inline">\(o,i : e \to \mathbb{I}\)</span>
 class="math inline">\(o,i : e \to
 \mathbb{I}\)</span>；且原文漏写了「对称」(symmetric)，无对称态射 <span
 class="math inline">\(s\)</span> 便得不到 BCH
-立方体范畴，译文已予补入。<a href="#fnref11" class="footnote-back"
+立方体范畴，译文已予补入。<a href="#fnref7" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn12"><p>译者注[据正式论文校勘]：若采用「对象为 <span
+<li id="fn8"><p>译者注[据正式论文校勘]：若采用「对象为 <span
 class="math inline">\(n\)</span> 个维度名，态射 <span
 class="math inline">\(f : J \to I\)</span> 为变量替换 <span
 class="math inline">\(I \to J \sqcup \{+,-\}\)</span>」的协变视角，则
@@ -2694,13 +2657,9 @@ class="math inline">\(\{+,-\}\)</span>，<span class="math inline">\(r :
 1 \to 0\)</span> 对应空映射，这与本文此处完全一致。需留意后续论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 定义 3.3
 后的说明中将此处箭头方向误记为「从 <span
 class="math inline">\(J\)</span> 到 <span class="math inline">\(I +
-\{0,1\}\)</span>」。<a href="#fnref12" class="footnote-back"
+\{0,1\}\)</span>」。<a href="#fnref8" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn13"><p>译者注[据正式论文补充]：此处仿照论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 图 1（左）的
-<code>tikzcd</code> 代码改绘，节点按报告原文作 <span
-class="math inline">\(\square\)</span>。<a href="#fnref13"
-class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn14"><p>译者注[记号约定]：本报告中 <span
+<li id="fn9"><p>译者注[记号约定]：本报告中 <span
 class="math inline">\(\mathsf{suc}:= \mathord{\_}+
 1\)</span> 在<strong>右侧</strong>加 <span
 class="math inline">\(1\)</span>，而 <span
@@ -2717,8 +2676,8 @@ class="math inline">\(\square(J,I) \to
 class="math inline">\(k_{1+I}\)</span>、<span
 class="math inline">\(\mathsf{R}_{1+I}\)</span>、<span
 class="math inline">\(\mathsf{S}_{1+I}\)</span>。两者本质完全相同，仅维度编号方向相反。<a
-href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn15"><p>译者注[原报告校勘；原报告第 10 页]：原文写作「在对象
+href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>译者注[原报告校勘；原报告第 10 页]：原文写作「在对象
 <span class="math inline">\(I\)</span> 上生成 <span
 class="math inline">\(S_I\)</span> 群结构」，严格来说 <span
 class="math inline">\(\mathsf{S}_I\)</span> 作用于对象 <span
@@ -2726,9 +2685,9 @@ class="math inline">\(I+2\)</span>，故由 <span
 class="math inline">\(\mathsf{S}\)</span> 与 <span
 class="math inline">\(\mathsf{suc}\)</span> 共同在对象 <span
 class="math inline">\(I\)</span> 上生成 <span
-class="math inline">\(S_I\)</span>。<a href="#fnref15"
+class="math inline">\(S_I\)</span>。<a href="#fnref10"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn16"><p>译者注[据正式论文补充]：在后续论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 的问题 3.5
+<li id="fn11"><p>译者注[据正式论文补充]：在后续论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 的问题 3.5
 中，作者将本定理改造为更便于形式化的商归纳集 <span
 class="math inline">\(\square\)</span>
 的<strong>构造性分类讨论</strong>（基于广义对称态射 <span
@@ -2739,8 +2698,8 @@ class="math inline">\((\mathsf{sym}_{1,I_0}\mid\mathsf{id}_{I_1})\)</span>），
 class="math inline">\({\color{#9c2a2a}{\mathsf{mk}{\forall}{\Pi}}}\)</span>
 与 <span
 class="math inline">\({\color{#9c2a2a}{\mathsf{unspan}}}\)</span>。<a
-href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn17"><p>译者注[原报告校勘；原报告第 11 页]：原文正文作 <span
+href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>译者注[原报告校勘；原报告第 11 页]：原文正文作 <span
 class="math inline">\(\{o,i\} \times \Gamma(I_0+I_1)\)</span>，相当于
 <span class="math inline">\(f=\mathsf{id}\)</span>
 的情形；下面公式中一般地 <span class="math inline">\(f:J\to
@@ -2749,26 +2708,8 @@ class="math inline">\(\Gamma(J)\)</span>。原文下面第二、三行公式中�
 <span class="math inline">\(\gamma_I\)</span> 应为 <span
 class="math inline">\(\gamma_{I&#39;}\)</span>（属于 <span
 class="math inline">\(\Gamma(I_0+I_1)\)</span>），译文已予修正。<a
-href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn18"><p>译者注[原报告校勘；原报告第 13 页]：第二行原文写作
-<span class="math inline">\(t_k(I, (f^\Gamma(\gamma_I),
-f^A(a_I)))\)</span>。由于此处 <span class="math inline">\(f : J \to I_0
-+ I_1\)</span> 且 <span class="math inline">\(\gamma_{I&#39;} \in
-\Gamma(I_0+I_1)\)</span>，作用后落在索引 <span
-class="math inline">\(J\)</span> 上，故应为 <span
-class="math inline">\(t_k(J, (f^\Gamma(\gamma_{I&#39;}),
-f^A(a_{I&#39;})))\)</span>（其中 <span class="math inline">\(I&#39; :=
-I_0 + I_1\)</span>），译文已予修正。<a href="#fnref18"
-class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn19"><p>译者注[原报告校勘；原报告第 14 页]：原文此处首分量误作
-<span class="math inline">\(A\)</span>，按跨度定义应为 <span
-class="math inline">\(\Gamma\)</span> 上的类型 <span
-class="math inline">\(A[k]\)</span>，译文已予修正。<a href="#fnref19"
-class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn20"><p>译者注[据正式论文补充]：此处仿照论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 图 1（右）的
-<code>tikzcd</code> 代码改绘。<a href="#fnref20" class="footnote-back"
-role="doc-backlink">↩︎</a></p></li>
-<li id="fn21"><p>译者注[记号约定]：本报告用 <span
+href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>译者注[记号约定]：本报告用 <span
 class="math inline">\(\forall^*, k^*, \mathsf{R}^*,
 \mathsf{S}^*\)</span>
 等星号记号区分全局算子与局部算子；后续正式论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 改用砖红色（<span
@@ -2777,9 +2718,9 @@ class="math inline">\(\mathord{{\color{#9c2a2a}{\forall}}},
 {\color{#9c2a2a}{\mathsf{S}}},
 {\color{#9c2a2a}{\mathsf{mk}{\forall}{\Pi}}},
 {\color{#9c2a2a}{\mathsf{unspan}}}\)</span>）来区分全局算子与局部算子。译文从本节起统一采用论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span>
-的砖红色记号，以便与正式文献对照。<a href="#fnref21"
+的砖红色记号，以便与正式文献对照。<a href="#fnref13"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn22"><p>译者注[原报告校勘；原报告第 17
+<li id="fn14"><p>译者注[原报告校勘；原报告第 17
 页]：原文此处第一行混用了 <span
 class="math inline">\(\gamma_{1+I}\)</span> 与 <span
 class="math inline">\(\gamma_{I+1}\)</span>，第二行漏掉了 <span
@@ -2790,9 +2731,9 @@ class="math inline">\(\mathsf{suc}=\mathord{\_}+1\)</span>
 的右加约定，类型上的重索引必须经 <span
 class="math inline">\(\mathsf{suc}\)</span> 提升为 <span
 class="math inline">\((\mathsf{suc}\,f)^A(a_{I+1})\)</span>（论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 问题 3.7 (1)
-是左加约定的类比形式），译文已予修正。<a href="#fnref22"
+是左加约定的类比形式），译文已予修正。<a href="#fnref14"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn23"><p>译者注[据正式论文补充]：在论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span>
+<li id="fn15"><p>译者注[据正式论文补充]：在论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span>
 中，核心理论（定义 3.1）还具备严格民主性(strict democracy) <span
 class="math inline">\(\mathsf{K}\)</span>、严格相等类型 <span
 class="math inline">\(\mathsf{Eq}\)</span> 以及带依赖消去 <span
@@ -2805,9 +2746,9 @@ class="math inline">\(\mathsf{K}\)</span>、<span
 class="math inline">\(\top\)</span>、<span
 class="math inline">\(\Sigma\)</span>、<span
 class="math inline">\(\mathsf{Eq}\)</span>，并严格保持 <span
-class="math inline">\(\mathsf{Bool}\)</span>。<a href="#fnref23"
+class="math inline">\(\mathsf{Bool}\)</span>。<a href="#fnref15"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn24"><p>译者注[原报告校勘；原报告第 17 页]：原报告中给出的
+<li id="fn16"><p>译者注[原报告校勘；原报告第 17 页]：原报告中给出的
 <span
 class="math inline">\({\color{#9c2a2a}{\mathsf{mk}{\forall}{\Pi}}}\)</span>
 仅写了 <span class="math inline">\(\sigma = \mathsf{id}\)</span>
@@ -2815,8 +2756,8 @@ class="math inline">\({\color{#9c2a2a}{\mathsf{mk}{\forall}{\Pi}}}\)</span>
 class="math inline">\(\mathsf{q}[{\color{#9c2a2a}{k}}_{\Gamma
 \mathop{\triangleright}A}]\)</span> 的全局标记；这里采用论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 定义 3.2 (6)
 的签名形式（未抄其自然性与往返方程）；签名本身并不保证替换稳定性，稳定性依赖此处未抄的自然性方程。<a
-href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn25"><p>译者注[原报告校勘；原报告第 18 页]：原报告与论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 第 4.1 节均将 <span
+href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p>译者注[原报告校勘；原报告第 18 页]：原报告与论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 第 4.1 节均将 <span
 class="math inline">\(\mathord{{\forall}{\hspace{-0.15em}}\mathsf{d}}\)</span>
 的类型签名简写为 <span
 class="math inline">\(\mathord{{\forall}{\hspace{-0.15em}}\mathsf{d}}:
@@ -2830,8 +2771,8 @@ class="math inline">\(B\)</span> 映射得到 <span
 class="math inline">\(\Gamma \mathop{\triangleright}\forall A\)</span>
 上的类型 <span
 class="math inline">\(\mathord{{\forall}{\hspace{-0.15em}}\mathsf{d}}B\)</span>。译文下方改用修正后的签名。<a
-href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn26"><p>译者注[据正式论文补充]：在论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 第 4.2 节中，这一互归纳显式定义 <span
+href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p>译者注[据正式论文补充]：在论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 第 4.2 节中，这一互归纳显式定义 <span
 class="math inline">\(\mathord{{\color{#9c2a2a}{\forall}}}\diamond :=
 \diamond\)</span>，并通过民主性同构 <span class="math inline">\(\Gamma
 \cong \diamond \mathop{\triangleright}\mathsf{K}(\Gamma)\)</span> 将
@@ -2853,8 +2794,8 @@ class="math inline">\(\mathsf{Ty}\,(\mathord{{\color{#9c2a2a}{\forall}}}\Gamma)\
 class="math inline">\(\mathord{{\color{#9c2a2a}{\forall}}}(\Gamma
 \mathop{\triangleright}A)\)</span>，同时同步构造 <span
 class="math inline">\(\mathord{{\color{#9c2a2a}{\forall}}}^{\cong}_\Gamma\)</span>。<a
-href="#fnref26" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn27"><p>译者注[原报告校勘；原报告第 20
+href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p>译者注[原报告校勘；原报告第 20
 页]：原报告此处以及后续正式论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 的图 2 中，均将 <span
 class="math inline">\(\Sigma\)</span> 引入规则的前提误印作 <span
 class="math inline">\(v : B[v \mapsto u]\)</span>；正确写法应为 <span
@@ -2867,14 +2808,14 @@ class="math inline">\(\mathsf{Bool}\)</span>
 class="math inline">\(\mathsf{Eq}\)</span>、<span
 class="math inline">\(\mathsf{Bool}\)</span> 的参数性方程（<span
 class="math inline">\(\top\)</span> 仅 <span
-class="math inline">\(\forall\top=\top\)</span>）。<a href="#fnref27"
+class="math inline">\(\forall\top=\top\)</span>）。<a href="#fnref19"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn28"><p>译者注[据正式论文补充]：本节公式仿照论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 图 3 的
+<li id="fn20"><p>译者注[据正式论文补充]：本节公式仿照论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 图 3 的
 LaTeX 源码改排（宏与版式已调整，并省略报告正文中尚未引入的 <span
 class="math inline">\(\mathsf{Eq}\)</span> 与 <span
-class="math inline">\(\mathsf{Bool}\)</span> 方程）。<a href="#fnref28"
+class="math inline">\(\mathsf{Bool}\)</span> 方程）。<a href="#fnref20"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn29"><p>译者注[据正式论文补充]：论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 第 1 节（第 4–5 页）给出了具体反例：若假设
+<li id="fn21"><p>译者注[据正式论文补充]：论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 第 1 节（第 4–5 页）给出了具体反例：若假设
 <span class="math inline">\(\mathsf{R}_{\Gamma^{\mathsf{P}}} =
 (\mathsf{R}_\Gamma)^{\mathsf{P}}\)</span>，则 <span
 class="math inline">\({\mathsf{U}^{\mathsf{P}}}^{\mathsf{P}}[\mathsf{R}_{(\diamond,a:\mathsf{U})^{\mathsf{P}}}]
@@ -2887,25 +2828,25 @@ x_{01}:\mathsf{El}\,a_1,\dots).\cdots\)</span>；若 <span
 class="math inline">\(\Pi\)</span> 具有单射性，便会推出对任意 <span
 class="math inline">\(a_0, a_1 : \mathsf{U}\)</span> 均有 <span
 class="math inline">\(\mathsf{El}\,a_0 = \mathsf{El}\,a_1\)</span>！<a
-href="#fnref29" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn30"><p>译者注[据正式论文补充]：原报告第 23 页此处未显式列出
+href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn22"><p>译者注[据正式论文补充]：原报告第 23 页此处未显式列出
 <span class="math inline">\(\mathsf{apd}(x.f
 \mathbin{\$}x)\,(\dots)\)</span> 的类型推导，译文自论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 第 2.2
-节补入以增强完整性。<a href="#fnref30" class="footnote-back"
+节补入以增强完整性。<a href="#fnref22" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn31"><p>译者注[记号约定]：原报告第 23
+<li id="fn23"><p>译者注[记号约定]：原报告第 23
 页倒数第二行将约束变量写作 <span
 class="math inline">\(k_{\Sigma(x:\mathsf{U}).\mathsf{El}\,x}\)</span>，与前面的
 <span class="math inline">\(y\)</span> 不一致（属 <span
 class="math inline">\(\alpha\)</span>-等价，并非错误），此处为与论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 第 2.2 节统一写作 <span
 class="math inline">\(k_{\Sigma(y:\mathsf{U}).\mathsf{El}\,y}\)</span>。<a
-href="#fnref31" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn32"><p>译者注[术语说明]：原报告的英文小节标题为 <em>Full
+href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn24"><p>译者注[术语说明]：原报告的英文小节标题为 <em>Full
 induction
 principle</em>；这里译为“依赖归纳原理”，以免中文“完全归纳”被误解为强归纳法。后续正式论文相应小节标题为
 <em>Induction for Church-encoded natural numbers</em>。<a
-href="#fnref32" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn33"><p>译者注[原报告校勘；原报告第 23 页]：原文此处写作 <span
+href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn25"><p>译者注[原报告校勘；原报告第 23 页]：原文此处写作 <span
 class="math inline">\(n \mathbin{\$}(A, z_A, s_A)\)</span>，由于 <span
 class="math inline">\(N\)</span> 的第一分量在宇宙 <span
 class="math inline">\(\mathsf{U}\)</span> 中，严格来说应使用编码 <span
@@ -2914,8 +2855,8 @@ class="math inline">\(\mathsf{c}\,A\)</span>、<span
 class="math inline">\(\mathsf{c}\,B\)</span>、<span
 class="math inline">\(\mathsf{c}\,N\)</span>、<span
 class="math inline">\(\mathsf{c}\,X\)</span> 均同此统一补入。<a
-href="#fnref33" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn34"><p>译者注[原报告校勘；原报告第 24
+href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn26"><p>译者注[原报告校勘；原报告第 24
 页]：原报告此处将第二分量误写为 <span
 class="math inline">\(\pi_1\,(\pi_2\,y)\)</span>；由于 <span
 class="math inline">\(y : \Sigma((a,b):A\times B).Q\)</span>，其第一分量
@@ -2926,18 +2867,18 @@ class="math inline">\(\pi_2\,y\)</span> 是 <span
 class="math inline">\(Q\)</span>
 的证明而非偶对）。值得一提的是，论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 第 14 页仍保留了 <span
 class="math inline">\(\pi_1\,(\pi_2\,y)\)</span>
-之笔误，此处一并更正。<a href="#fnref34" class="footnote-back"
+之笔误，此处一并更正。<a href="#fnref26" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn35"><p>译者注[原报告校勘；原报告第 24 页]：原文此处写作 “by
+<li id="fn27"><p>译者注[原报告校勘；原报告第 24 页]：原文此处写作 “by
 applying the naturality to <span
 class="math inline">\(\mathit{ite}_N\)</span>”，但要得到下式须取自然性中的态射为
 <span class="math inline">\(\mathit{ite}_X : N \to X\)</span>；若应用于
 <span class="math inline">\(\mathit{ite}_N\)</span>，得到的是 <span
 class="math inline">\(\mathit{ite}_N \mathbin{\$}(\mathit{ite}_N
 \mathbin{\$}n) = \mathit{ite}_N
-\mathbin{\$}n\)</span>，不是下式。译文已改正。<a href="#fnref35"
+\mathbin{\$}n\)</span>，不是下式。译文已改正。<a href="#fnref27"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn36"><p>译者注[据正式论文补充]：在论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 第 5 节（定理 5.4）中，作者通过从全局语法
+<li id="fn28"><p>译者注[据正式论文补充]：在论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 第 5 节（定理 5.4）中，作者通过从全局语法
 <span class="math inline">\({\color{#9c2a2a}{\mathsf{Syn}}}\)</span>
 到预层模型 <span class="math inline">\(\mathsf{PSh}(\square)\)</span>
 的全局截面函子 <span class="math inline">\(\mathsf{G}\)</span>
@@ -2946,12 +2887,12 @@ model)，严格证明了：在局部或全局语法中，对于任意闭项 <spa
 class="math inline">\(t :
 \mathsf{Tm}\,\diamond\,\mathsf{Bool}\)</span>，都有 <span
 class="math inline">\(t = \mathsf{true}\)</span> 或 <span
-class="math inline">\(t = \mathsf{false}\)</span>。<a href="#fnref36"
+class="math inline">\(t = \mathsf{false}\)</span>。<a href="#fnref28"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn37"><p>译者注[据正式论文补充]：该论文已于 2023 年 11 月 7 日被
+<li id="fn29"><p>译者注[据正式论文补充]：该论文已于 2023 年 11 月 7 日被
 POPL 2024 正式接收，并于 2024 年 1 月正式发表（<em>Proc. ACM
 Program. Lang.</em> 8, POPL, Article 78, arXiv:2307.06448v2）。<a
-href="#fnref37" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+href="#fnref29" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 
