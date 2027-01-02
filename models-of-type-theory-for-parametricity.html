@@ -296,13 +296,16 @@ class="header-section-number">3</span> 类型论的模型</h1>
 class="header-section-number">3.1</span> 带族范畴</h2>
 <p>范畴论 <span class="citation">[<a href="#ref-maclane">15</a>]</span>是一个用于描述一组对象(object)及其间态射(morphism)的通用框架。例如，集合（对象）以及集合之间的映射（态射）构成一个范畴。作为初步近似，一个范畴
 <span class="math inline">\(\mathcal{C}\)</span>
-只是一个（带权有向）图：每个顶点 <span class="math inline">\(a\)</span>
-上都有一个称为恒等态射(identity morphism)的自环 <span
+只是一个有向多重图（箭图, quiver）：每个顶点 <span
+class="math inline">\(a\)</span> 上都有一个称为恒等态射(identity
+morphism)的自环 <span
 class="math inline">\(\mathsf{id}_a\)</span>，并且在箭头上定义了一个处处有定义的复合(composition)关系（即若
 <span class="math inline">\(x \xrightarrow{f} y\)</span> 且 <span
 class="math inline">\(y \xrightarrow{g} z\)</span>，则其复合 <span
 class="math inline">\(x \xrightarrow{g \circ f} z\)</span>
-良定义）。顾名思义，任何箭头与恒等态射复合仍得到其自身。顶点称为对象，箭头称为态射。我们用
+良定义），且复合满足结合律 <span class="math inline">\((h \circ g) \circ
+f = h \circ (g \circ
+f)\)</span>。顾名思义，任何箭头与恒等态射复合仍得到其自身。顶点称为对象，箭头称为态射。我们用
 <span class="math inline">\(\mathcal{C}(x,y)\)</span> 表示范畴中对象
 <span class="math inline">\(x\)</span> 与 <span
 class="math inline">\(y\)</span> 之间的态射集合，对 <span
@@ -387,9 +390,11 @@ class="math inline">\(\mathcal{C}\)</span>
 class="math inline">\(\mathcal{C}^\mathrm{op}\)</span>
 是将所有箭头反向后得到的图。<span
 class="math inline">\(\mathcal{C}\)</span>
-上的<strong>预层(presheaf)</strong>是一个函子 <span
+上的<strong>预层(presheaf)</strong>是 <span
+class="math inline">\(\mathcal{C}\)</span> 上的反变函子，即函子 <span
 class="math inline">\(\mathcal{C}^\mathrm{op}\to
-\mathsf{Set}\)</span>，其中 <span
+\mathsf{Set}\)</span>（反转复合顺序，即 <span class="math inline">\((f
+\circ g)^\Gamma = g^\Gamma \circ f^\Gamma\)</span>），其中 <span
 class="math inline">\(\mathsf{Set}\)</span> 为集合与映射构成的范畴。</p>
 <p>换言之，预层是由 <span class="math inline">\(\mathcal{C}\)</span>
 的对象集合 <span class="math inline">\(|\mathcal{C}|\)</span>
@@ -594,8 +599,8 @@ role="doc-noteref"><sup>10</sup></a>替换通过预复合在项上作用。</p><
 <li><p>语境扩张在对象上定义为 <span class="math inline">\((\Gamma
 \mathop{\triangleright}A)(I) = \{(\gamma_I, a_I) \mid \gamma_I \in
 \Gamma(I),\; a_I \in A(I,\gamma_I)\}\)</span>，在态射上定义为 <span
-class="math inline">\(f^{\Gamma \mathop{\triangleright}A}(I, (\gamma_I,
-a_I)) = (J, (f^\Gamma(\gamma_I), f^A(a_I)))\)</span>。给定 <span
+class="math inline">\(f^{\Gamma \mathop{\triangleright}A}(\gamma_I, a_I)
+= (f^\Gamma(\gamma_I), f^A(a_I))\)</span>。给定 <span
 class="math inline">\(\sigma : \Delta \to \Gamma\)</span> 与 <span
 class="math inline">\(a \in
 \mathsf{Tm}\,\Delta\,A[\sigma]\)</span>，可构造替换 <span
@@ -624,50 +629,28 @@ class="math inline">\(\mathsf{U}\)</span>。为简洁起见隐藏索引，下面
 class="math inline">\(\Sigma\)</span> 和 <span
 class="math inline">\(\mathsf{U}\)</span> 的规则： <span
 class="math display">\[\begin{gathered}
-  %
-  \frac{\displaystyle \Gamma \vdash A \quad \Gamma
-\mathop{\triangleright}A \vdash B}{\displaystyle \Gamma \vdash
-\Sigma\,A\,B}%
-\qquad
-  %
+  \frac{\displaystyle \Gamma \vdash A \quad \Gamma \mathop{\triangleright}A
+\vdash B}{\displaystyle \Gamma \vdash \Sigma\,A\,B} \qquad
   \frac{\displaystyle \Gamma \vdash u : A \quad \Gamma \vdash v :
-B[\mathsf{id},u]}{\displaystyle \Gamma \vdash (u,v) : \Sigma\,A\,B}%
+B[\mathsf{id},u]}{\displaystyle \Gamma \vdash (u,v) : \Sigma\,A\,B} \qquad
+  \frac{\displaystyle \Gamma \vdash t : \Sigma\,A\,B}{\displaystyle \Gamma \vdash \pi_1\,t : A}
 \qquad
-  %
-  \frac{\displaystyle \Gamma \vdash t : \Sigma\,A\,B}{\displaystyle
-\Gamma \vdash \pi_1\,t : A}%
-\qquad
-  %
-  \frac{\displaystyle \Gamma \vdash t : \Sigma\,A\,B}{\displaystyle
-\Gamma \vdash \pi_2\,t : B[\mathsf{id},\pi_1\,t]}%
-\\
+  \frac{\displaystyle \Gamma \vdash t : \Sigma\,A\,B}{\displaystyle \Gamma \vdash \pi_2\,t :
+B[\mathsf{id},\pi_1\,t]} \\
   \pi_1\,(u,v) = u \qquad \pi_2\,(u,v) = v \qquad t =
 (\pi_1\,t,\pi_2\,t) \\[0.6em]
-  %
-  \frac{\displaystyle \Gamma \vdash A \quad \Gamma
-\mathop{\triangleright}A \vdash B}{\displaystyle \Gamma \vdash
-\Pi\,A\,B}%
-\qquad
-  %
-  \frac{\displaystyle \Gamma \mathop{\triangleright}A \vdash t :
-B}{\displaystyle \Gamma \vdash \mathsf{lam}\,t : \Pi\,A\,B}%
-\qquad
-  %
+  \frac{\displaystyle \Gamma \vdash A \quad \Gamma \mathop{\triangleright}A
+\vdash B}{\displaystyle \Gamma \vdash \Pi\,A\,B} \qquad
+  \frac{\displaystyle \Gamma \mathop{\triangleright}A \vdash t : B}{\displaystyle \Gamma \vdash
+\mathsf{lam}\,t : \Pi\,A\,B} \qquad
   \frac{\displaystyle \Gamma \vdash t : \Pi\,A\,B}{\displaystyle \Gamma
-\mathop{\triangleright}A \vdash \mathsf{app}\,t : B}%
-\\
+\mathop{\triangleright}A \vdash \mathsf{app}\,t : B} \\
   \mathsf{app}\,\mathsf{lam}\,t = t \qquad t =
 \mathsf{lam}\,\mathsf{app}\,t \\[0.6em]
-  %
-  \frac{\displaystyle \Gamma}{\displaystyle \Gamma \vdash \mathsf{U}}%
+  \frac{\displaystyle \Gamma}{\displaystyle \Gamma \vdash \mathsf{U}} \qquad
+  \frac{\displaystyle \Gamma \vdash a : \mathsf{U}}{\displaystyle \Gamma \vdash \mathsf{El}\,a}
 \qquad
-  %
-  \frac{\displaystyle \Gamma \vdash a : \mathsf{U}}{\displaystyle \Gamma
-\vdash \mathsf{El}\,a}%
-\qquad
-  %
-  \frac{\displaystyle \Gamma \vdash A}{\displaystyle \Gamma \vdash
-\mathsf{c}\,A : \mathsf{U}}%
+  \frac{\displaystyle \Gamma \vdash A}{\displaystyle \Gamma \vdash \mathsf{c}\,A : \mathsf{U}}
 \qquad
   \mathsf{El}\,(\mathsf{c}\,A) = A \qquad \mathsf{c}\,(\mathsf{El}\,a) =
 a
@@ -974,8 +957,9 @@ extension)给出）。更具体地，对任意语境 <span
 class="math inline">\(\Gamma\)</span>，定义： <span
 class="math display">\[\Gamma.\{\square^1\}(I) = \{o,i\} \times
 \Gamma(I) \sqcup \{(I_0, I_1, \gamma_{I&#39;}) \mid I_0, I_1 \in
-|\mathcal{C}|,\; I = I_0 + 1 + I_1,\; \gamma_{I&#39;} \in \Gamma(I_0 +
-I_1)\}.\]</span> 直观上，我们的语境是立方集(cubical
+|\mathcal{C}|,\; I = I_0 + 1 + I_1,\; I&#39; := I_0 + I_1,\;
+\gamma_{I&#39;} \in \Gamma(I&#39;)\}.\]</span>
+直观上，我们的语境是立方集(cubical
 set)，而与自然数同构的对象代表维度：<span
 class="math inline">\(\Gamma(0)\)</span> 是点集，<span
 class="math inline">\(\Gamma(1)\)</span> 是线段集，<span
@@ -1220,12 +1204,12 @@ id="fnref20" role="doc-noteref"><sup>20</sup></a> <span
 class="math display">\[\begin{aligned}
   f^{\mathsf{Span}(A_k,A,t_k)}(a_I) &amp;= f^{A_k}(a_I) \\
   \big((\mathsf{id}_{I_0} + \mathsf{sym}_{I_1,1}) \circ (f +
-k)\big)^{\mathsf{Span}(A_k,A,t_k)}(a_I) &amp;= t_k\big(J,
-(f^\Gamma(\gamma_{I&#39;}), f^A(a_I))\big) \\
+k)\big)^{\mathsf{Span}(A_k,A,t_k)}(a_{I&#39;}) &amp;= t_k\big(J,
+(f^\Gamma(\gamma_{I&#39;}), f^A(a_{I&#39;}))\big) \\
   \big((\mathsf{id}_{I_0} + \mathsf{sym}_{I_1,1}) \circ (f +
 \mathsf{id}_1) \circ (\mathsf{id}_{J_0} +
-\mathsf{sym}_{1,J_1})\big)^{\mathsf{Span}(A_k,A,t_k)}(a_I) &amp;=
-f^A(a_I)
+\mathsf{sym}_{1,J_1})\big)^{\mathsf{Span}(A_k,A,t_k)}(a_{I&#39;}) &amp;=
+f^A(a_{I&#39;})
 \end{aligned}\]</span></p>
 <p>然而，给定类型 <span class="math inline">\(\Gamma \vdash
 A_k\)</span>，我们更喜欢处理关系，即类型 <span
@@ -1731,7 +1715,10 @@ class="math inline">\(\mathord{{\color{#9c2a2a}{\forall}}}\Gamma\)</span>
 语境中的一个（二元情形下是两个）<span
 class="math inline">\(\Pi\,A\,B[{\color{#9c2a2a}{k}}_\Gamma]\)</span>
 与一个 <span
-class="math inline">\(\Pi\,(\mathord{{\color{#9c2a2a}{\forall}}}A)\,(\mathord{{\color{#9c2a2a}{\forall}}}B)\)</span>，它们满足下图交换的相容性方程：</p>
+class="math inline">\(\Pi\,(\mathord{{\color{#9c2a2a}{\forall}}}A)\,(\mathord{{\color{#9c2a2a}{\forall}}}B)\)</span>，它们满足下图交换的相容性方程（下图以非依赖特例示意，以便直接书写
+<span class="math inline">\(B[{\color{#9c2a2a}{0}}_\Gamma]\)</span> 与
+<span
+class="math inline">\(B[{\color{#9c2a2a}{1}}_\Gamma]\)</span>）：</p>
 <figure class="diagram"><svg role="img" aria-label="图 7" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="231.03" height="227.38" viewBox="0 0 100.45 98.86">
 <defs>
 <g>
@@ -1938,7 +1925,18 @@ class="math inline">\(\mathord{{\color{#9c2a2a}{\forall}}}\mathsf{U}\)</span>
 经截面—收缩对与跨度类型相联系，而非与跨度类型等同。特别是，从中提取
 <span class="math inline">\(A\)</span>、<span
 class="math inline">\(A_k\)</span> 和 <span
-class="math inline">\(t_k\)</span> 的运算都是可定义的。</p>
+class="math inline">\(t_k\)</span> 的运算都是可定义的。用 <span
+class="math inline">\(E\)</span> 记这一提取运算（在语法中由 <span
+class="math inline">\(k_\mathsf{U}\)</span>、<span
+class="math inline">\(\mathord{{\forall}{\hspace{-0.15em}}\mathsf{d}}\)</span>
+与 <span
+class="math inline">\(\mathord{k{\hspace{-0.1em}}\mathsf{d}}\)</span>
+三个分量给出），截面方程是 <span class="math inline">\(E \circ
+{\color{#9c2a2a}{\mathsf{unspan}}}= \mathsf{id}\)</span>，即提取 <span
+class="math inline">\({\color{#9c2a2a}{\mathsf{unspan}}}\)</span>
+构造出的跨度三元组还原原三元组；反向的 <span
+class="math inline">\({\color{#9c2a2a}{\mathsf{unspan}}}\circ E =
+\mathsf{id}\)</span> 一般不要求，在预层模型中也不成立。</p>
 <p>所有这些运算和方程构成了我们所谓的<strong>全局理论(global
 theory)</strong>的模型。</p>
 <h3 data-number="5.1.2" id="局部化"><span
@@ -2002,7 +2000,8 @@ A)[\mathsf{p}]) \\
 \uparrow] &amp;&amp; \mathsf{S}_A :=
 \mathsf{q}[{\color{#9c2a2a}{\mathsf{S}}}_{\Gamma
 \mathop{\triangleright}A}][{\color{#9c2a2a}{\mathsf{R}}}_{\mathord{{\color{#9c2a2a}{\forall}}}\Gamma}
-\circ {\color{#9c2a2a}{\mathsf{R}}}_\Gamma \uparrow]
+\circ {\color{#9c2a2a}{\mathsf{R}}}_\Gamma \circ \mathsf{p},
+\mathsf{q}]
 \end{alignedat}\]</span></p>
 <p>全局理论的方程以及各运算的自然性直接诱导出局部理论中的方程。例如：
 <span class="math display">\[\begin{aligned}
@@ -2103,45 +2102,22 @@ class="header-section-number">5.2</span>
 class="math inline">\(\Gamma\)</span>。这稍微改变了核心理论的语法，使其更易读。我采用与 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span>
 相同的记号。下面先列出与本文讨论直接相关的核心规则；随后新增运算与方程也只列出与参数性构造直接相关的部分，并非正式论文全部签名和全部规则的完整重述：
 <span class="math display">\[\begin{gathered}
-  %
-  \frac{\displaystyle A \quad x:A \vdash B}{\displaystyle
-\Sigma(x:A).B}%
+  \frac{\displaystyle A \quad x:A \vdash B}{\displaystyle \Sigma(x:A).B} \qquad
+  \frac{\displaystyle u : A \quad v : B[x \mapsto u]}{\displaystyle (u,v) : \Sigma(x:A).B}
 \qquad
-  %
-  \frac{\displaystyle u : A \quad v : B[x \mapsto u]}{\displaystyle
-(u,v) : \Sigma(x:A).B}%
-\qquad
-  %
-  \frac{\displaystyle t : \Sigma(x:A).B}{\displaystyle \pi_1\,t : A}%
-\qquad
-  %
-  \frac{\displaystyle t : \Sigma(x:A).B}{\displaystyle \pi_2\,t : B[x
-\mapsto \pi_1\,t]}%
-\\
+  \frac{\displaystyle t : \Sigma(x:A).B}{\displaystyle \pi_1\,t : A} \qquad
+  \frac{\displaystyle t : \Sigma(x:A).B}{\displaystyle \pi_2\,t : B[x \mapsto \pi_1\,t]} \\
   \pi_1\,(u,v) = u \qquad \pi_2\,(u,v) = v \qquad t = (\pi_1\,t,
 \pi_2\,t) \\[0.5em]
-  %
-  \frac{\displaystyle A \quad x:A \vdash B}{\displaystyle \Pi(x:A).B}%
-\qquad
-  %
-  \frac{\displaystyle x:A \vdash t : B}{\displaystyle \lambda x.t :
-\Pi(x:A).B}%
-\qquad
-  %
-  \frac{\displaystyle t : \Pi(x:A).B \quad u : A}{\displaystyle t
-\mathbin{\$}u : B[x \mapsto u]}%
-\\
+  \frac{\displaystyle A \quad x:A \vdash B}{\displaystyle \Pi(x:A).B} \qquad
+  \frac{\displaystyle x:A \vdash t : B}{\displaystyle \lambda x.t : \Pi(x:A).B} \qquad
+  \frac{\displaystyle t : \Pi(x:A).B \quad u : A}{\displaystyle t \mathbin{\$}u : B[x \mapsto
+u]} \\
   (\lambda x.t) \mathbin{\$}u = t[x \mapsto u] \qquad t = \lambda x.\,t
 \mathbin{\$}x \\[0.5em]
-  %
-  \frac{\displaystyle }{\displaystyle \mathsf{U}}%
-\qquad
-  %
-  \frac{\displaystyle a : \mathsf{U}}{\displaystyle \mathsf{El}\,a}%
-\qquad
-  %
-  \frac{\displaystyle A}{\displaystyle \mathsf{c}\,A : \mathsf{U}}%
-\qquad
+  \frac{\displaystyle }{\displaystyle \mathsf{U}} \qquad
+  \frac{\displaystyle a : \mathsf{U}}{\displaystyle \mathsf{El}\,a} \qquad
+  \frac{\displaystyle A}{\displaystyle \mathsf{c}\,A : \mathsf{U}} \qquad
   \mathsf{El}\,(\mathsf{c}\,A) = A \qquad \mathsf{c}\,(\mathsf{El}\,a) =
 a
 \end{gathered}\]</span> <a href="#fn29" class="footnote-ref" id="fnref29"
@@ -2151,38 +2127,22 @@ class="footnote-ref" id="fnref30"
 role="doc-noteref"><sup>30</sup></a></p>
 <p><strong>新运算：</strong> <span
 class="math display">\[\begin{gathered}
-  %
-  \frac{\displaystyle A}{\displaystyle \forall A}%
-\qquad
-  %
+  \frac{\displaystyle A}{\displaystyle \forall A} \qquad
   \frac{\displaystyle B \quad x:A \vdash t : B \quad a_2 : \forall
-A}{\displaystyle \mathsf{ap}(x.t)\,a_2 : \forall B}%
-\qquad
-  %
-  \frac{\displaystyle x:A \vdash B \quad a_2 : \forall A}{\displaystyle
-\mathord{{\forall}{\hspace{-0.15em}}\mathsf{d}}(x.B)\,a_2}%
-\qquad
-  %
-  \frac{\displaystyle x:A \vdash B \quad x:A \vdash t : B \quad a_2 :
-\forall A}{\displaystyle \mathsf{apd}(x.t)\,a_2 :
-\mathord{{\forall}{\hspace{-0.15em}}\mathsf{d}}(x.B)\,a_2}%
-\\[0.5em]
-  %
-  \frac{\displaystyle a_2 : \forall A}{\displaystyle k_A\,a_2 : A}%
-\qquad
-  %
-  \frac{\displaystyle a : A}{\displaystyle \mathsf{R}_A\,a : \forall A}%
-\qquad
-  %
-  \frac{\displaystyle a_{22} : \forall(\forall A)}{\displaystyle
-\mathsf{S}_A\,a_{22} : \forall(\forall A)}%
-\qquad
-  %
+A}{\displaystyle \mathsf{ap}(x.t)\,a_2 : \forall B} \qquad
+  \frac{\displaystyle x:A \vdash B \quad a_2 : \forall
+A}{\displaystyle \mathord{{\forall}{\hspace{-0.15em}}\mathsf{d}}(x.B)\,a_2} \qquad
+  \frac{\displaystyle x:A \vdash B \quad x:A \vdash t : B \quad a_2 : \forall
+A}{\displaystyle \mathsf{apd}(x.t)\,a_2 :
+\mathord{{\forall}{\hspace{-0.15em}}\mathsf{d}}(x.B)\,a_2} \\[0.5em]
+  \frac{\displaystyle a_2 : \forall A}{\displaystyle k_A\,a_2 : A} \qquad
+  \frac{\displaystyle a : A}{\displaystyle \mathsf{R}_A\,a : \forall A} \qquad
+  \frac{\displaystyle a_{22} : \forall(\forall A)}{\displaystyle \mathsf{S}_A\,a_{22} :
+\forall(\forall A)} \qquad
   \frac{\displaystyle A_k \quad A \quad x:A \vdash t_k :
-A_k}{\displaystyle \mathsf{unspan}\,A_k\,A\,x.t_k : \forall\mathsf{U}}%
+A_k}{\displaystyle \mathsf{unspan}\,A_k\,A\,x.t_k : \forall\mathsf{U}}
 \end{gathered}\]</span> <span class="math display">\[\begin{gathered}
-%
-  \frac{\displaystyle \begin{array}{l}
+\frac{\displaystyle 
   x:A \vdash B \qquad x:A, y:B \vdash C \qquad a_2 : \forall A \\
   t_k : \Pi(y:B[x \mapsto k_A\,a_2]).C[x \mapsto k_A\,a_2] \\
   t :
@@ -2192,19 +2152,20 @@ y_2) \\
 t_k \mathbin{\$}\mathord{k{\hspace{-0.1em}}\mathsf{d}}_{x.B}\,a_2\,y_2 =
 \mathord{k{\hspace{-0.1em}}\mathsf{d}}_{(x,y).C}\,(a_2, y_2)\,(t
 \mathbin{\$}y_2)
-\end{array}}{\displaystyle \mathsf{mk}{\forall}{\Pi}\,a_2\,t_k\,t :
-\mathord{{\forall}{\hspace{-0.15em}}\mathsf{d}}(x.\Pi(y:B).C)\,a_2}%
-\\[0.8em]
+}{\displaystyle 
+  \mathsf{mk}{\forall}{\Pi}\,a_2\,t_k\,t :
+\mathord{{\forall}{\hspace{-0.15em}}\mathsf{d}}(x.\Pi(y:B).C)\,a_2
+} \\[0.8em]
 \text{简记：}\quad
-%
-  \frac{\displaystyle x:A \vdash B \qquad a_2 : \forall A \qquad b_2 :
-\mathord{{\forall}{\hspace{-0.15em}}\mathsf{d}}(x.B)\,a_2}{\displaystyle
-\begin{array}{l}
+\frac{\displaystyle 
+  x:A \vdash B \qquad a_2 : \forall A \qquad b_2 :
+\mathord{{\forall}{\hspace{-0.15em}}\mathsf{d}}(x.B)\,a_2
+}{\displaystyle 
   \mathord{k{\hspace{-0.1em}}\mathsf{d}}_{x.B}\,a_2\,b_2 : B[x \mapsto
 k_A\,a_2] \\
   \mathord{k{\hspace{-0.1em}}\mathsf{d}}_{x.B}\,a_2\,b_2 :=
 \pi_2\,(k_{\Sigma(x:A).B}\,(a_2, b_2))
-\end{array}}%
+}
 \end{gathered}\]</span></p>
 <p><strong>新方程：</strong> <span
 class="math display">\[\begin{alignedat}{2}
@@ -2223,10 +2184,8 @@ A).\mathord{{\forall}{\hspace{-0.15em}}\mathsf{d}}(x.B)\,x_2 \qquad
 \mathsf{apd}(x.v)\,a_2) \\[0.3em]
   &amp;\text{Const}\quad &amp;&amp;
 \mathord{{\forall}{\hspace{-0.15em}}\mathsf{d}}(\_.B)\,a_2 = \forall B
-\qquad %
-  \dfrac{\scriptstyle B \quad x:A \vdash t : B}{\scriptstyle
-\mathsf{apd}(x.t)\,a_2 = \mathsf{ap}(x.t)\,a_2}%
-\\[0.3em]
+\qquad \frac{\displaystyle \scriptstyle B \quad x:A \vdash t : B}{\displaystyle \scriptstyle
+\mathsf{apd}(x.t)\,a_2 = \mathsf{ap}(x.t)\,a_2} \\[0.3em]
   &amp;k,\mathsf{R},\mathsf{S}\quad &amp;&amp;
 k_B\,(\mathsf{ap}(x.f)\,a_2) = f[x \mapsto k_A\,a_2] \qquad
 \mathsf{ap}(x.f)\,(\mathsf{R}_A\,a) = \mathsf{R}_B\,(f[x \mapsto a]) \\
@@ -2436,7 +2395,9 @@ role="doc-noteref"><sup>35</sup></a>这不过是 <span
 class="math inline">\((A:\mathsf{U}) \to \mathsf{El}\,A \to
 (\mathsf{El}\,A \to \mathsf{El}\,A) \to \mathsf{El}\,A\)</span>
 的非柯里化版本。<span class="math inline">\(N\)</span>
-的一个模型（代数）由类型 <span class="math inline">\(A\)</span>、<span
+的一个模型（代数）由类型 <span
+class="math inline">\(A\)</span>（其在宇宙中的编码为 <span
+class="math inline">\(\mathsf{c}\,A : \mathsf{U}\)</span>）、<span
 class="math inline">\(z_A : A\)</span> 和 <span
 class="math inline">\(s_A : A \to A\)</span> 组成。模型 <span
 class="math inline">\((A, z_A, s_A)\)</span> 到 <span
@@ -2466,8 +2427,10 @@ class="math inline">\(f\)</span> 都满足 <span class="math inline">\(f
 \mathbin{\$}(\mathsf{c}\,B, z_B, s_B)\)</span>。给定： <span
 class="math display">\[\begin{aligned}
   &amp;n : N \\
-  &amp;A, z_A : A, s_A : A \to A \\
-  &amp;B, z_B : B, s_B : B \to B \\
+  &amp;A\ \text{为类型}\ (\mathsf{c}\,A : \mathsf{U}),\ z_A : A,\ s_A :
+A \to A \\
+  &amp;B\ \text{为类型}\ (\mathsf{c}\,B : \mathsf{U}),\ z_B : B,\ s_B :
+B \to B \\
   &amp;(x : A \times B) \vdash Q \\
   &amp;z : Q[x \mapsto (z_A, z_B)] \\
   &amp;s : \Pi\big(y : \Sigma((a,b):A \times B).Q\big).Q\big[x \mapsto
@@ -2499,18 +2462,25 @@ class="math inline">\(\mathit{ite}_X\)</span> 关于 <span
 class="math inline">\(X\)</span> 是自然的。</p>
 <p>最后，要证明从 <span class="math inline">\(N\)</span> 到 <span
 class="math inline">\(X\)</span> 的唯一模型态射是 <span
-class="math inline">\(\mathit{ite}_X\)</span>，只需将自然性应用于 <span
-class="math inline">\(\mathit{ite}_N\)</span>：得到 <span
-class="math inline">\(\mathit{ite}_X \mathbin{\$}(\mathit{ite}_N
-\mathbin{\$}n) = \mathit{ite}_X \mathbin{\$}n\)</span>，即 <span
-class="math inline">\((n \mathbin{\$}(\mathsf{c}\,N, \mathit{zero},
-\mathit{suc})) \mathbin{\$}(\mathsf{c}\,X, z_X, s_X) = n
-\mathbin{\$}(\mathsf{c}\,X, z_X, s_X)\)</span>。利用函数外延性得到 <span
-class="math inline">\(n \mathbin{\$}(\mathsf{c}\,N, \mathit{zero},
-\mathit{suc}) = n\)</span>，这意味着 <span
-class="math inline">\(\mathit{ite}_N\)</span>
-就是恒等函数。从而对任意模型态射 <span class="math inline">\(f : N \to
-A\)</span>，有 <span class="math inline">\(f \mathbin{\$}n = f
+class="math inline">\(\mathit{ite}_X\)</span>，先对任意模型 <span
+class="math inline">\((X, z_X, s_X)\)</span> 将自然性应用于模型态射
+<span class="math inline">\(\mathit{ite}_X : N \to X\)</span>：得到
+<span class="math inline">\(\mathit{ite}_X \mathbin{\$}(\mathit{ite}_N
+\mathbin{\$}n) = \mathit{ite}_X \mathbin{\$}n\)</span>，该等式对任意代数
+<span class="math inline">\((X, z_X, s_X)\)</span> 成立。<a href="#fn38"
+class="footnote-ref" id="fnref38" role="doc-noteref"><sup>38</sup></a>即
+<span class="math inline">\((n \mathbin{\$}(\mathsf{c}\,N,
+\mathit{zero}, \mathit{suc})) \mathbin{\$}(\mathsf{c}\,X, z_X, s_X) = n
+\mathbin{\$}(\mathsf{c}\,X, z_X, s_X)\)</span>。利用函数外延性（连同
+<span class="math inline">\(\Sigma\)</span> 的 <span
+class="math inline">\(\eta\)</span> 规则与 <span
+class="math inline">\(\mathsf{El}\,(\mathsf{c}\,X) = X\)</span>）得到
+<span class="math inline">\(n \mathbin{\$}(\mathsf{c}\,N, \mathit{zero},
+\mathit{suc}) = n\)</span>，再对变量 <span
+class="math inline">\(n\)</span> 应用一次函数外延性即得 <span
+class="math inline">\(\mathit{ite}_N =
+\mathsf{id}_N\)</span>。从而对任意模型态射 <span class="math inline">\(f
+: N \to A\)</span>，有 <span class="math inline">\(f \mathbin{\$}n = f
 \mathbin{\$}(\mathit{ite}_N \mathbin{\$}n) = \mathit{ite}_A
 \mathbin{\$}n\)</span>。</p>
 <p>上面的论证首先证明 <span
@@ -2526,8 +2496,8 @@ Kaposi、Kovács 与 Altenkirch（2019） <span class="citation">[<a href="#ref
 class="header-section-number">5.3.3</span> 规范性</h3>
 <p>最后提一下，我们可以利用胶合(gluing) <span class="citation">[<a href="#ref-shulman15">19</a>, <a href="#ref-khs19">10</a>]</span> 证明规范性。我们在论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span>
 中完成了这一证明，但实习期间我并未参与该部分，因此不展开细节。<a
-href="#fn38" class="footnote-ref" id="fnref38"
-role="doc-noteref"><sup>38</sup></a></p>
+href="#fn39" class="footnote-ref" id="fnref39"
+role="doc-noteref"><sup>39</sup></a></p>
 <h1 data-number="6" id="结论与未来工作"><span
 class="header-section-number">6</span> 结论与未来工作</h1>
 <p>如我们所见，我们构造了一个具有「基于跨度的定义性内部参数性」的类型论：它是
@@ -2538,9 +2508,9 @@ Reedy
 纤维替换时遇到的问题，从而最终得到基于关系而非基于跨度的理论。其次，我们可以对模型做「严格化(strictify)」，使
 <span class="math inline">\(\mathsf{mk}{\forall}{\Pi}\)</span>
 对应的方程成为定义性等式而非同构，这在实践中会很有用：前面展示的例子表明，我们的语法目前还不够「用户友好」。最后，我们希望利用胶合技术证明该理论的其他性质，例如正规化(normalisation)。</p>
-<p>最后说明，我们已将论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 投稿至 POPL 2024。<a href="#fn39"
-class="footnote-ref" id="fnref39"
-role="doc-noteref"><sup>39</sup></a></p>
+<p>最后说明，我们已将论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 投稿至 POPL 2024。<a href="#fn40"
+class="footnote-ref" id="fnref40"
+role="doc-noteref"><sup>40</sup></a></p>
 <h1 class="unnumbered" id="参考文献">参考文献</h1>
 <p>译者注[原报告校勘；原报告第 26–27 页]：参考文献条目经规范化：原文
 Hofmann 条目作者重复、Moulin 条目校名截断、Kan/Voevodsky 大小写及
@@ -2717,9 +2687,12 @@ class="math inline">\(a \in
 class="math inline">\((I,\delta_I)\)</span>，译文已予修正。<a
 href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn12"><p>译者注[原报告校勘；原报告第 8
-页]：原文语境扩张的态射作用右端首分量误作 <span
-class="math inline">\(I\)</span>，应为 <span
-class="math inline">\(J\)</span>，译文已予修正。<a href="#fnref12"
+页]：原文语境扩张的态射作用同时携带维度索引 <span
+class="math inline">\((I, (\gamma_I, a_I)) \mapsto (I,
+\dots)\)</span>（且右端首分量误作 <span
+class="math inline">\(I\)</span>），与上文不带索引的 <span
+class="math inline">\(f^\Gamma, f^A\)</span>
+层级不一致，译文已统一为直接作用于元素。<a href="#fnref12"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn13"><p>译者注[原报告校勘；原报告第 9 页]：原文此处误将 <span
 class="math inline">\(o,i\)</span> 的方向写为 <span
@@ -2806,7 +2779,8 @@ f^A(a_I)))\)</span>。由于此处 <span class="math inline">\(f : J \to I_0
 \Gamma(I_0+I_1)\)</span>，作用后落在索引 <span
 class="math inline">\(J\)</span> 上，故应为 <span
 class="math inline">\(t_k(J, (f^\Gamma(\gamma_{I&#39;}),
-f^A(a_I)))\)</span>，译文已予修正。<a href="#fnref20"
+f^A(a_{I&#39;})))\)</span>（其中 <span class="math inline">\(I&#39; :=
+I_0 + I_1\)</span>），译文已予修正。<a href="#fnref20"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn21"><p>译者注[原报告校勘；原报告第 14 页]：原文此处首分量误作
 <span class="math inline">\(A\)</span>，按跨度定义应为 <span
@@ -2879,17 +2853,28 @@ class="math inline">\(\Gamma \mathop{\triangleright}\forall A\)</span>
 上的类型 <span
 class="math inline">\(\mathord{{\forall}{\hspace{-0.15em}}\mathsf{d}}B\)</span>。译文下方改用修正后的签名。<a
 href="#fnref27" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn28"><p>译者注[据正式论文补充]：在论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 第 4.2 节中，这一互归纳显式写作 <span
+<li id="fn28"><p>译者注[据正式论文补充]：在论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 第 4.2 节中，这一互归纳显式定义 <span
 class="math inline">\(\mathord{{\color{#9c2a2a}{\forall}}}\diamond :=
-\diamond\)</span>、<span
-class="math inline">\(\mathord{{\color{#9c2a2a}{\forall}}}(\Gamma\mathop{\triangleright}A)
-:= \mathord{{\color{#9c2a2a}{\forall}}}\Gamma
-\mathop{\triangleright}\mathord{{\forall}{\hspace{-0.15em}}\mathsf{d}}(A[\mathsf{q}])[\mathord{{\color{#9c2a2a}{\forall}}}^{\cong}\Gamma]\)</span>，并与
+\diamond\)</span>，并通过民主性同构 <span class="math inline">\(\Gamma
+\cong \diamond \mathop{\triangleright}\mathsf{K}(\Gamma)\)</span> 将
+<span class="math inline">\(A : \mathsf{Ty}\,\Gamma\)</span>
+搬运为扩张语境上的类型族 <span class="math inline">\(A&#39; \in
+\mathsf{Ty}\,(\diamond
+\mathop{\triangleright}\mathsf{K}(\Gamma))\)</span>，对其应用 <span
+class="math inline">\(\mathord{{\forall}{\hspace{-0.15em}}\mathsf{d}}:
+\mathsf{Ty}\,(\diamond \mathop{\triangleright}\mathsf{K}(\Gamma)) \to
+\mathsf{Ty}\,(\diamond
+\mathop{\triangleright}\forall(\mathsf{K}\,\Gamma))\)</span> 后，再经
 <span
-class="math inline">\(\mathord{{\color{#9c2a2a}{\forall}}}^{\cong} :
-(\Gamma:\mathsf{Con}) \to \mathord{{\color{#9c2a2a}{\forall}}}\Gamma
-\cong \diamond
-\mathop{\triangleright}\forall(\mathsf{K}\,\Gamma)\)</span> 同时定义。<a
+class="math inline">\(\mathord{{\color{#9c2a2a}{\forall}}}^{\cong}_\Gamma
+: \mathord{{\color{#9c2a2a}{\forall}}}\Gamma \cong \diamond
+\mathop{\triangleright}\forall(\mathsf{K}\,\Gamma)\)</span> 拉回得到
+<span
+class="math inline">\(\mathsf{Ty}\,(\mathord{{\color{#9c2a2a}{\forall}}}\Gamma)\)</span>
+中的类型以定义 <span
+class="math inline">\(\mathord{{\color{#9c2a2a}{\forall}}}(\Gamma
+\mathop{\triangleright}A)\)</span>，同时同步构造 <span
+class="math inline">\(\mathord{{\color{#9c2a2a}{\forall}}}^{\cong}_\Gamma\)</span>。<a
 href="#fnref28" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn29"><p>译者注[原报告校勘；原报告第 20
 页]：原报告此处以及后续正式论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 的图 2 中，均将 <span
@@ -2974,7 +2959,16 @@ class="math inline">\(s_B\)</span> 但仍保留了 <span
 class="math inline">\(\pi_1\,(\pi_2\,y)\)</span>
 之笔误，此处一并更正。<a href="#fnref37" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn38"><p>译者注[据正式论文补充]：在论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 第 5 节（定理 5.4）中，作者通过从全局语法
+<li id="fn38"><p>译者注[原报告校勘；原报告第 24 页]：原文此处写作 “by
+applying the naturality to <span
+class="math inline">\(\mathit{ite}_N\)</span>”，但要得到下式须取自然性中的态射为
+<span class="math inline">\(\mathit{ite}_X : N \to X\)</span>；若应用于
+<span class="math inline">\(\mathit{ite}_N\)</span>，得到的是 <span
+class="math inline">\(\mathit{ite}_N \mathbin{\$}(\mathit{ite}_N
+\mathbin{\$}n) = \mathit{ite}_N
+\mathbin{\$}n\)</span>，不是下式。译文已改正。<a href="#fnref38"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn39"><p>译者注[据正式论文补充]：在论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 第 5 节（定理 5.4）中，作者通过从全局语法
 <span class="math inline">\({\color{#9c2a2a}{\mathsf{Syn}}}\)</span>
 到预层模型 <span class="math inline">\(\mathsf{PSh}(\square)\)</span>
 的全局截面函子 <span class="math inline">\(\mathsf{G}\)</span>
@@ -2983,12 +2977,12 @@ model)，严格证明了：在局部或全局语法中，对于任意闭项 <spa
 class="math inline">\(t :
 \mathsf{Tm}\,\diamond\,\mathsf{Bool}\)</span>，都有 <span
 class="math inline">\(t = \mathsf{true}\)</span> 或 <span
-class="math inline">\(t = \mathsf{false}\)</span>。<a href="#fnref38"
+class="math inline">\(t = \mathsf{false}\)</span>。<a href="#fnref39"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn39"><p>译者注[据正式论文补充]：该论文已于 2023 年 11 月 7 日被
+<li id="fn40"><p>译者注[据正式论文补充]：该论文已于 2023 年 11 月 7 日被
 POPL 2024 正式接收，并于 2024 年 1 月正式发表（<em>Proc. ACM
 Program. Lang.</em> 8, POPL, Article 78, arXiv:2307.06448v2）。<a
-href="#fnref39" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+href="#fnref40" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 
