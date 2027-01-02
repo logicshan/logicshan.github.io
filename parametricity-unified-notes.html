@@ -1809,9 +1809,8 @@ class="math inline">\(\mathsf{suc}^*\)</span>。</p></li>
 class="math inline">\(\mathsf{unspan}\)</span>（将关系打包进宇宙 <span
 class="math inline">\(\forall\mathcal{U}\)</span>）</strong>：这一步在无区间设定下扮演带区间路线中
 <span class="math inline">\(\mathsf{Gel}\,A_0\,A_1\,R\,i\)</span>
-的角色。本节采用 Tarski 风格宇宙（以 <span
-class="math inline">\(\mathsf{El}\)</span>
-表示宇宙代码到类型的解码；为简明起见仅省略宇宙层级下标，严格写法中，包含所有
+的角色。本节采用罗素风格宇宙（不显式写出解码算子 <span
+class="math inline">\(\mathsf{El}\)</span>，并省略宇宙层级下标；严格写法中，包含所有
 <span class="math inline">\(A_0, A_1, X : \mathcal{U}\)</span>
 的跨度总类型通常需置于足够高的宇宙层级）。直观上，我们面对的是两个对象与两个反方向的动作：</p>
 <ul>
@@ -1861,13 +1860,25 @@ class="math inline">\(e \circ \mathsf{unspan}=
 <span class="math inline">\(e : \forall\mathcal{U}\to
 \mathsf{Span}(\mathcal{U})\)</span>。下文顺便说明，ACKS
 的设计足够省力：<strong>不需要为 <span class="math inline">\(e\)</span>
-的两条腿单加新公理</strong>，只要利用已有的 <span
-class="math inline">\(\forall^d\)</span> 与 <span
-class="math inline">\(\Sigma\)</span> 分配方程，就能直接派生出 <span
-class="math inline">\(k_d\)</span>。</p>
+的两条腿单加新公理</strong>（<span class="math inline">\(e(c)\)</span>
+输出五元组 <span class="math inline">\((A_0, A_1, X_c, \ell_{0,c},
+\ell_{1,c})\)</span>，所谓“两条腿”即把顶点 <span
+class="math inline">\(X_c := \forall^d(x.\,x)\,c\)</span> 投回两个基类型
+<span class="math inline">\(A_0, A_1\)</span> 的投影函数 <span
+class="math inline">\(\ell_{0,c} : X_c \to A_0\)</span> 与 <span
+class="math inline">\(\ell_{1,c} : X_c \to
+A_1\)</span>）：只要利用已有的普通投影 <span
+class="math inline">\(k_A\)</span> 与 <span
+class="math inline">\(\Sigma\)</span>
+分配方程，就能直接用一行定义派生出依赖投影 <span
+class="math inline">\(k^d\)</span>（从而将 <span class="math inline">\(A
+:= \mathcal{U},\; B(x) := x\)</span> 代入即免费得到 <span
+class="math inline">\(\ell_{0,c},
+\ell_{1,c}\)</span>）；真正需要单加原语与计算方程的，只有反向的打包映射
+<span class="math inline">\(\mathsf{unspan}\)</span>。</p>
 <p><em>技术细节（按“先 <span
 class="math inline">\(\forall^d\)</span>、再 <span
-class="math inline">\(k_d\)</span>、最后拼出 <span
+class="math inline">\(k^d\)</span>、最后拼出 <span
 class="math inline">\(e(c)\)</span>”三步展开，全文沿用罗素风格宇宙并省略层级下标）</em></p>
 <ol>
 <li><p><strong>第一步：理解依赖版跨度算子 <span
@@ -2252,7 +2263,7 @@ class="math inline">\(d\)</span>，但主符号分别为 <span
 class="math inline">\(\forall\)</span> 与类型 <span
 class="math inline">\(A\)</span>，语境上无歧义。）</p></li>
 <li><p><strong>第二步：理解依赖端点投影 <span
-class="math inline">\(k_d\)</span>（<span class="math inline">\(k \in
+class="math inline">\(k^d\)</span>（<span class="math inline">\(k \in
 \{0,1\}\)</span> = 端点指标，<span class="math inline">\(d\)</span> =
 dependent）</strong>。 如上图所示，对 <span class="math inline">\(b_2 :
 \forall^d(x.\,B(x))\,a_2\)</span>，其两个端点分别落在不同的纤维类型
@@ -2336,9 +2347,11 @@ class="math inline">\(\forall(\Sigma(x:A).\,B(x)) \to
 <td style="text-align: left;"><span class="math inline">\(\pi_1,\;
 \pi_2\)</span></td>
 <td style="text-align: left;"><span class="math inline">\((\Sigma x.\,B)
-\to A\)</span>；<span class="math inline">\(\prod_p
+\to A\)</span>；<span class="math inline">\(\prod_{p:\Sigma x.\,B}
 B(\pi_1\,p)\)</span></td>
-<td style="text-align: left;">依赖和的两个标准投影</td>
+<td style="text-align: left;">依赖和的标准投影，满足 <span
+class="math inline">\(\pi_1(a,b)=a\)</span>、<span
+class="math inline">\(\pi_2(a,b)=b\)</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><span
@@ -2353,23 +2366,21 @@ class="math inline">\(0_{x.B}^d, 1_{x.B}^d\)</span>）</td>
 </tbody>
 </table>
 </div>
-<p><strong><span class="math inline">\(k_d\)</span>
-是可定义的派生操作，而非系统额外提供的原语。</strong>只要系统已具备普通端点投影
-<span class="math inline">\(k_A\)</span>、<span
-class="math inline">\(\Sigma\)</span> 跨度等式 <span
+<p><strong><span class="math inline">\(k^d\)</span>
+是可定义的派生操作，而非系统额外提供的原语。</strong>借用上表记号（并记
+<span class="math inline">\(\Sigma\)</span> 跨度等式 <span
 class="math inline">\(\forall(\Sigma(x:A).\,B(x)) = \Sigma(a_2:\forall
-A).\,\forall^d(x.\,B(x))\,a_2\)</span>、标准投影 <span
-class="math inline">\(\pi_1, \pi_2\)</span>，以及第一分量方程 <span
-class="math inline">\(\pi_1\bigl(k_{\Sigma(x:A).B}(a_2, b_2)\bigr) =
-k_A\,a_2\)</span>，即可直接定义为 <span class="math display">\[
-k_{x.B}^d\,a_2\,b_2 := \pi_2\!\bigl(k_{\Sigma(x:A).B}(a_2, b_2)\bigr) :
-B(k_A\,a_2).
-\]</span> 正因第一分量方程保证了 <span
-class="math inline">\(\pi_1\bigl(k_{\Sigma(x:A).B}(a_2, b_2)\bigr) =
-k_A\,a_2\)</span>，第二分量 <span class="math inline">\(\pi_2\)</span>
-的类型才定义性地落在 <span class="math inline">\(B(k_A\,a_2)\)</span>
-中，无需为 <span class="math inline">\(k_d\)</span>
-单独添加公理。</p></li>
+A).\,\forall^d(x.\,B(x))\,a_2\)</span>），对任意 <span
+class="math inline">\(a_2 : \forall A\)</span> 与 <span
+class="math inline">\(b_2 : \forall^d(x.\,B(x))\,a_2\)</span>，简记
+<span class="math display">\[
+p := k_{\Sigma(x:A).B}(a_2, b_2) \;:\; \Sigma(x:A).\,B(x).
+\]</span> 只要系统满足第一分量方程 <span class="math inline">\(\pi_1\,p
+= k_A\,a_2\)</span>，即可直接定义 <span class="math display">\[
+k_{x.B}^d\,a_2\,b_2 := \pi_2\,p \;:\; B(\pi_1\,p) = B(k_A\,a_2),
+\]</span> 其类型定义性地落在 <span
+class="math inline">\(B(k_A\,a_2)\)</span> 中，无需为 <span
+class="math inline">\(k^d\)</span> 单独添加公理。</p></li>
 <li><p><strong>第三步：特化为 <span class="math inline">\(A :=
 \mathcal{U},\; B(x) := x\)</span>，拼出解包映射 <span
 class="math inline">\(e(c)\)</span></strong>。 把基类型取成宇宙 <span
@@ -2416,10 +2427,9 @@ class="math inline">\(A_0, A_1\)</span>）</td>
 </tr>
 <tr>
 <td style="text-align: left;"><span class="math inline">\(X_c :=
-\forall^d(x.\,\mathsf{El}\,x)\,c\)</span></td>
+\forall^d(x.\,x)\,c\)</span></td>
 <td style="text-align: left;"><span
-class="math inline">\(\mathsf{type}\)</span>（对应 <span
-class="math inline">\(X : \mathcal{U}\)</span> 的解码）</td>
+class="math inline">\(\mathcal{U}\)</span></td>
 <td style="text-align: left;">跨度 <span
 class="math inline">\(c\)</span> 的中间顶点类型（apex）</td>
 </tr>
@@ -2434,11 +2444,10 @@ class="math inline">\(b_2\)</span>）</td>
 </tr>
 <tr>
 <td style="text-align: left;"><span
-class="math inline">\(k_{x.\,\mathsf{El}\,x}^d\)</span></td>
+class="math inline">\(k_{x.\,x}^d\)</span></td>
 <td style="text-align: left;"><span
-class="math inline">\(\prod_{c:\forall\mathcal{U}}
-\forall^d(x.\,\mathsf{El}\,x)\,c \to
-\mathsf{El}(k_\mathcal{U}\,c)\)</span></td>
+class="math inline">\(\prod_{c:\forall\mathcal{U}} \forall^d(x.\,x)\,c
+\to k_\mathcal{U}\,c\)</span></td>
 <td style="text-align: left;">将元素跨度投影回第 <span
 class="math inline">\(k\)</span> 个基类型</td>
 </tr>
@@ -2460,7 +2469,7 @@ k_{x.\,x}^d\,c\,x_2\)</span></td>
 \xrightarrow{\ell_{1,c}} A_1\)</span>。</p></li>
 <li><p><strong>第四步：回到 <span
 class="math inline">\(\mathsf{unspan}\)</span>——它是系统原语，而非派生定义</strong>。
-与上面可由一行式子派生出来的 <span class="math inline">\(k_d\)</span>
+与上面可由一行式子派生出来的 <span class="math inline">\(k^d\)</span>
 恰好相反，<strong><span class="math inline">\(\mathsf{unspan}\)</span>
 是 ACKS 系统直接添加的原语（primitive）</strong>，不能在语法内部用 <span
 class="math inline">\(\forall\)</span>、<span
@@ -2512,8 +2521,8 @@ class="math inline">\(1\)</span> 处为 <span
 class="math inline">\(A_1\)</span>、且 1-维内部元素由 <span
 class="math inline">\(X\)</span> 及其两条腿 <span
 class="math inline">\(p_0, p_1\)</span> 决定的宇宙跨度对象。</p></li>
-<li><p><strong>与 <span class="math inline">\(k_d\)</span>
-的一句话对照</strong>：<span class="math inline">\(k_d\)</span>
+<li><p><strong>与 <span class="math inline">\(k^d\)</span>
+的一句话对照</strong>：<span class="math inline">\(k^d\)</span>
 是<strong>派生操作</strong>（由 <span
 class="math inline">\(k_\Sigma\)</span> 与 <span
 class="math inline">\(\pi_2\)</span> 一行定义），<span
@@ -3187,6 +3196,65 @@ families，CwF）假设下被证明是同构的，且论文通过胶合展示模
 reflection
 后的正规化（normalization）在该论文中仍是未证明的猜想）。</p></li>
 </ul>
+<blockquote>
+<p><strong>直觉理解：全局 vs. 局部、设计取舍与 Narya 的对应</strong></p>
+<ol>
+<li><p><strong>核心区别：<span class="math inline">\(\forall\)</span>
+动不动左边的上下文 <span
+class="math inline">\(\Gamma\)</span></strong>。<strong>全局理论</strong>将
+<span class="math inline">\(\forall\)</span>
+视为作用于整个判断的操作（例如由 <span class="math inline">\(\Gamma
+\vdash t : A\)</span> 得到 <span class="math inline">\(\forall\Gamma
+\vdash \forall t : \forall A\)</span>），直接贴合 CwF
+态射与代换语义；<strong>局部理论</strong>则在固定上下文 <span
+class="math inline">\(\Gamma\)</span> 内直接书写 <span
+class="math inline">\(\Gamma \vdash \forall A\
+\mathsf{type}\)</span>、<span class="math inline">\(\Gamma \vdash
+\mathsf{ap}\,f\,a_2 : \forall B\)</span>
+等（即上文汇总表采用的写法）。在<strong>民主 CwF</strong>
+假设下，每个上下文 <span class="math inline">\(\Gamma\)</span>
+都可打包为对应闭类型（如用 <span
+class="math inline">\(\Sigma\)</span>-类型绑定全部变量），因此两种呈现在数学上同构。</p></li>
+<li><p><strong>选哪一种是设计选择</strong>：两者表达力等价。做语义模型与元理论证明时通常选用全局版；设计证明助手语法与日常推导时通常选用局部版，以避免每次调用
+<span class="math inline">\(\forall\)</span> 都显式重写上下文。</p></li>
+<li><p><strong>Narya 是哪一种（据
+<code>external.rst</code>）</strong>：Narya
+同时体现了两种风格。其<strong>内部参数性</strong>（默认模式）属于<strong>局部风格</strong>，可在任意上下文中对任意类型和项直接调用
+<code>rel</code>、<code>Br</code>、<sup><code>(p)</code></sup>。其<strong>外部参数性</strong>（<code>external</code>
+标志，如 <code>option dtt</code>）在手册中称作 <em>Global
+parametricity</em>，更接近<strong>全局风格</strong>：由于直接对普通局部假设（如排中律
+<code>LEM</code>）施加参数性会推出矛盾 <span
+class="math inline">\(\bot\)</span>，它仅允许三种用法：</p>
+<ul>
+<li><p><em>闭项</em>：对空上下文中定义的全局对象（如 <span
+class="math inline">\(\mathbb{N}\)</span>、<code>Group</code>）直接计算
+<span
+class="math inline">\(\mathbb{N}^{\texttt{(p)}}\)</span>、<code>Group</code><sup><code>(p)</code></sup>；</p></li>
+<li><p><em>模态锁保护的项</em>：如 <code>def pid (f :</code><span
+class="math inline">\(\triangle\square\mid\)</span><code> (X : Type) -&gt; X -&gt; X) ...</code>
+承诺 <code>f</code> 不依赖普通自由变量，因而函数体中可合法写
+<code>rel f</code>（但无锁的局部 <code>LEM</code> 既不能写
+<code>LEM</code><sup><code>(p)</code></sup>，也不能传入
+<code>pid</code>）；</p></li>
+<li><p><em>先抽象再退化</em>：若处于非空上下文 <code>x : A</code>
+下，不能直接写
+<code>b(x)</code><sup><code>(p)</code></sup>，而须先抽象为闭函数
+<code>x </code><span
+class="math inline">\(\mapsto\)</span><code> b(x) : A -&gt; B</code>，再得到
+<span class="math display">\[
+\text{\footnotesize\texttt{(x $\mapsto$ b(x))\textsuperscript{(p)} :
+\{a\textsubscript{0} : A\} \{a\textsubscript{1} : A\}
+(a\textsubscript{2} : Br A a\textsubscript{0} a\textsubscript{1}) -&gt;
+Br B (b a\textsubscript{0}) (b a\textsubscript{1})}},
+\]</span> 使原上下文 <code>x : A</code> 随之一同被退化/扩充为
+<code>a</code><sub><code>0</code></sub><code>, a</code><sub><code>1</code></sub><code>, a</code><sub><code>2</code></sub>。</p></li>
+</ul>
+<p>可见，ACKS 的“全局”侧重形式规则显式改写 <span
+class="math inline">\(\Gamma \mapsto \forall\Gamma\)</span>，而 Narya 的
+<em>Global parametricity</em>
+侧重“闭化、加锁或连上下文一同退化”；两者表达的是同一件事——参数性操作不能绕开上下文、随手作用在任意局部自由变量上。</p></li>
+</ol>
+</blockquote>
 <h2 data-number="4.3" id="sec:narya"><span
 class="header-section-number">4.3</span> 在统一框架中参数化元数：Narya
 的多方向参数性</h2>
@@ -3219,11 +3287,62 @@ Narya
 <code>e</code> 和 <code>p</code>
 走一步便形成一个混合方块（横向是相等、纵向是参数性关系）。这两条互不混淆的轴就是两个“方向”。这一设计本质上是对
 Cavallo–Harper 双立方模型（路径方向 + 桥方向）的一般化。</p>
+<blockquote>
+<p><strong>严格说明：“同时沿 <code>e</code> 和 <code>p</code>
+走一步”是什么意思？</strong></p>
+<p>这只是几何比喻——这里没有时间上的“移动”，而是把两个方向的维度同时从
+<span class="math inline">\(0\)</span> 提到 <span
+class="math inline">\(1\)</span>：</p>
+<ol>
+<li><p><strong>语法层（维度列表为 <code>ep</code> 或
+<code>pe</code>）</strong>：设类型 <span
+class="math inline">\(A\)</span> 上有两条桥边 <span
+class="math inline">\(v_0 : \texttt{Br A a\textsubscript{00}
+a\textsubscript{01}}\)</span>、<span class="math inline">\(v_1 :
+\texttt{Br A a\textsubscript{10} a\textsubscript{11}}\)</span>
+与两条相等边 <span class="math inline">\(u_0 : \texttt{Id A
+a\textsubscript{00} a\textsubscript{10}}\)</span>、<span
+class="math inline">\(u_1 : \texttt{Id A a\textsubscript{01}
+a\textsubscript{11}}\)</span>。混合方块就是类型为 <span
+class="math display">\[
+\texttt{q : A\textsuperscript{(ep)} v\textsubscript{0}
+v\textsubscript{1} u\textsubscript{0} u\textsubscript{1}}
+\]</span> 的 <span class="math inline">\(2\)</span>
+维项（也可理解为“两座桥之间的相等”；经 <code>sym</code> 转置到
+<code>A</code><sup><code>(pe)</code></sup><code> u</code><sub><code>0</code></sub><code> u</code><sub><code>1</code></sub><code> v</code><sub><code>0</code></sub><code> v</code><sub><code>1</code></sub>
+后则为“两条相等边之间的桥”）。最简单的现成例子是对普通元素 <span
+class="math inline">\(a : A\)</span> 连续做两次不同方向的退化： <span
+class="math display">\[
+\text{\footnotesize\texttt{rel (refl a) : A\textsuperscript{(ep)} (rel
+a) (rel a) (refl a) (refl a)}},
+\]</span> <span class="math display">\[
+\text{\footnotesize\texttt{refl (rel a) : A\textsuperscript{(pe)} (refl
+a) (refl a) (rel a) (rel a)}}.
+\]</span></p></li>
+<li><p><strong>语义层（预层模型）</strong>：若 <code>e</code> 与
+<code>p</code> 各自对应形状范畴 <span
+class="math inline">\(\mathcal{C}_e\)</span> 与 <span
+class="math inline">\(\mathcal{C}_p\)</span>，则类型 <span
+class="math inline">\(A\)</span> 是直积形状范畴 <span
+class="math inline">\(\mathcal{C}_e \times \mathcal{C}_p\)</span>
+上的预层。“同时走一步”严格指在形状对象 <span class="math inline">\((1_e,
+1_p) \in \mathcal{C}_e \times \mathcal{C}_p\)</span> 处求值，得到在
+<code>e</code> 与 <code>p</code> 方向上各为 <span
+class="math inline">\(1\)</span> 维的 <span
+class="math inline">\((1,1)\)</span>-胞腔集合 <span
+class="math inline">\(A(1_e, 1_p)\)</span>。</p></li>
+</ol>
+</blockquote>
 <ul>
 <li><p><strong>配置方式、独立元数与多方向并存</strong>：每个使用参数性的源文件开头必须声明方向选项（多方向用
 <code>and</code>
-连接且<strong>声明顺序无关</strong>，且只能导入使用同一套类型论的文件）：
-<span class="math display">\[
+连接，<strong>各方向在文件头中的排列顺序不影响所得类型论</strong>（例如先写
+<code>p</code> 再写 <code>d</code> 与先写 <code>d</code> 再写
+<code>p</code>
+等价；注意不要与具体项上标中的维度嵌套顺序混淆——<code>A</code><sup><code>(ep)</code></sup>
+与 <code>A</code><sup><code>(pe)</code></sup> 是不同类型，需靠
+<code>sym</code> 互转），且只能导入使用同一套类型论的文件）： <span
+class="math display">\[
 \texttt{option parametric LETTER (NAMES) }\coloneqq\texttt{ ARITY}
 \]</span> 其中方向字母 <code>LETTER</code>（非 <code>e</code>
 的小写字母）与元数 <code>ARITY</code> 均<strong>必填</strong>，名称列表
@@ -3238,11 +3357,10 @@ class="math inline">\(\coloneqq\)</span><code> 2</code>。除内置始终保留�
 <code>.ny</code> 文件里可以同时拥有：内置相等方向
 <code>e</code>、二元内部参数性方向
 <code>p</code>（处理关系与表示无关性）、零元内部参数性方向
-<code>w</code>（追踪新鲜名字与弱化），以及在配备
-<code>Param. Locker</code>
-的离散模态理论前提下的外部参数性方向（无退化的半立方语义；多个外部方向共用同一
-locker，部分模态理论如 <code>tconn</code>
-仅支持一元，无模态理论时声明外部方向会报错）。</p></li>
+<code>w</code>（追踪新鲜名字与弱化），以及须配合离散模态理论声明的外部参数性方向（由该理论的“门锁模态”
+<code>Param. Locker</code> 保护，如 <span
+class="math inline">\(\triangle\square\)</span>；无此模态理论时声明
+<code>external</code> 会报错，详见下方说明框）。</p></li>
 <li><p><strong>内部与外部的语义区分</strong>：不能笼统地说 Narya
 的所有参数化配置都带退化。具体来说，<strong>内部</strong>参数性（元数
 <span class="math inline">\(n\)</span>）在 <strong><span
@@ -3254,10 +3372,69 @@ class="math inline">\(n\)</span>
 时，立方体变量的记号 <code>x.10</code>
 会分不清“维度一-零”与“维度十”。</p></li>
 </ul>
+<blockquote>
+<p><strong>补充说明：<code>Param. Locker</code> 与
+<code>modal </code><span
+class="math inline">\(\coloneqq\)</span><code> tconn (discrete </code><span
+class="math inline">\(\coloneqq\)</span><code> p)</code></strong></p>
+<p><strong>1. 什么是 <code>Param. Locker</code>？</strong>
+<code>Param.</code> 是 <em>Parametricity</em>
+的缩写，<code>Param. Locker</code> 原样引自 Narya 手册
+<code>discrete.rst</code>
+的模态理论表列名，指“<strong>用来锁住上下文、允许做外部参数性的门锁模态</strong>”（在
+<code>adjunction</code> 与 <code>tconn</code> 中均为 <span
+class="math inline">\(\triangle\square\)</span>）。若声明多个外部方向，它们共用同一把
+locker。</p>
+<p><strong>2. 典型用法示例（据 <code>external.rst</code>）</strong>：
+<span class="math display">\[
+\text{\footnotesize\texttt{option parametric p (rel, Br) $\coloneqq$ 1
+(external) \quad and modal $\coloneqq$ tconn (discrete $\coloneqq$ p)}}
+\]</span> 给参数加上 <span
+class="math inline">\(\triangle\square\mid\)</span>
+封条后，函数体即可合法调用 <code>rel f</code>
+证明“闭的多态恒等函数唯一”： <span class="math display">\[
+\begin{aligned}
+    &amp;\text{\footnotesize\texttt{def pid (f :$\triangle\square\mid$
+(X : Type) -&gt; X -&gt; X) (A : Type) (a : A) : eq A a (f A a)
+$\coloneqq$}} \\
+    &amp;\qquad \text{\footnotesize\texttt{rel f (Gel A (eq A a)) \{a\}
+(rfl.,) .ungel}}
+  \end{aligned}
+\]</span> 而没有带锁的普通局部排中律假设
+<code>LEM : (X : Type) -&gt; X + </code><span
+class="math inline">\(\neg\)</span><code> X</code> 既不能写
+<code>LEM</code><sup><code>(p)</code></sup>，也无法经由它构造项再传入
+<code>pid</code>（因 <span
+class="math inline">\(\triangle\square\mid\)</span>
+锁住的上下文里普通变量 <code>LEM</code> 不可见）。</p>
+<p><strong>3. <code>modal </code><span
+class="math inline">\(\coloneqq\)</span><code> tconn (discrete </code><span
+class="math inline">\(\coloneqq\)</span><code> p)</code>
+的含义</strong>：</p>
+<ul>
+<li><p><code>modal </code><span
+class="math inline">\(\coloneqq\)</span><code> ...</code>：启用模态类型论，为当前文件选定模式与模态规则；</p></li>
+<li><p><code>tconn</code>（<em>totally
+connected</em>，全连通几何态射）：含两个模式 <code>Type</code> 与
+<code>Disc</code> 及伴随三元组 <span class="math inline">\(\diamond
+\dashv \triangle \dashv \square\)</span>（可拼出门锁 <span
+class="math inline">\(\triangle\square\)</span> 与挂经典公理的 <span
+class="math inline">\(\triangle\diamond\)</span>）；因语义依赖 <span
+class="math inline">\(1\)</span>
+元立方体的终对象性质，<code>tconn</code>
+仅支持一元参数性（<code>arity = 1</code>）；</p></li>
+<li><p><code>(discrete </code><span
+class="math inline">\(\coloneqq\)</span><code> p)</code>：指定
+<code>Disc</code> 模式抹掉的是方向 <code>p</code>
+的高维结构，内置相等方向 <code>e</code> 仍保留（多方向可用空格并列，如
+<code>(discrete </code><span
+class="math inline">\(\coloneqq\)</span><code> p q)</code>）。</p></li>
+</ul>
+</blockquote>
 <p>下表对比了 Narya
 内部参数模式下几种代表性元数的写法与直觉（注意不同方向命名方案彼此独立，例如
-<code>nominal.html</code> 中零元常用的
-<code>w/wk</code>、<code>parametricity.html</code> 多方向示例中的零元
+<code>nominal.rst</code> 中零元常用的
+<code>w/wk</code>、<code>parametricity.rst</code> 多方向示例中的零元
 <code>c/cr</code> 与二元 <code>p/rel/Br</code> 不能混用）：</p>
 <div class="center">
 <table>
@@ -3324,10 +3501,18 @@ id="注-4.2多方向如何整合对应的模型就是-narya-的模型吗">注
 在语义上，把多条方向放在一起的核心机制是取各方向<strong>形状范畴（shape
 category）的直积</strong>，等价于迭代预层构造： <span
 class="math display">\[
-\mathsf{PSh}(\mathcal{C}_1 \times \mathcal{C}_2) \;\simeq\;
-\mathsf{PSh}\!\bigl(\mathcal{C}_1,\, \mathsf{PSh}(\mathcal{C}_2)\bigr).
-\]</span> 每条方向各贡献一个独立的形状范畴因子：内部 <span
-class="math inline">\(n\)</span> 元方向贡献 <span
+\mathsf{PSh}(\mathcal{C}_1 \times \mathcal{C}_2,\, \mathbf{Set})
+\;\simeq\; \mathsf{PSh}\!\bigl(\mathcal{C}_1,\,
+\mathsf{PSh}(\mathcal{C}_2,\, \mathbf{Set})\bigr)
+\]</span> （这里 <span class="math inline">\(\mathsf{PSh}(\mathcal{C},
+\mathcal{E}) \coloneqq [\mathcal{C}^{\mathrm{op}},\,
+\mathcal{E}]\)</span>，省略第二参数时默认取值范畴为 <span
+class="math inline">\(\mathbf{Set}\)</span>；写成函子范畴即标准的柯里化
+<span class="math inline">\([(\mathcal{C}_1 \times
+\mathcal{C}_2)^{\mathrm{op}},\, \mathbf{Set}] \simeq
+[\mathcal{C}_1^{\mathrm{op}},\, [\mathcal{C}_2^{\mathrm{op}},\,
+\mathbf{Set}]]\)</span>。） 每条方向各贡献一个独立的形状范畴因子：内部
+<span class="math inline">\(n\)</span> 元方向贡献 <span
 class="math inline">\(n\)</span> 元半笛卡尔立方范畴 <span
 class="math inline">\(\cubebox_n\)</span>（含面、退化与对称，无对角线与连接），外部
 <span class="math inline">\(n\)</span>
@@ -3341,10 +3526,15 @@ class="math inline">\(\cubebox_n\)</span>（含面、退化与对称，无对角
 <code>refl (rel a)</code> 的维度为 <code>pe</code>，而
 <code>rel (refl a)</code> 的维度为
 <code>ep</code>），二者并非定义相等，而是由 <code>sym</code>
-相互关联；同时每条参数性方向各自维持其核心性质（例如二元内部方向下，<code>Br Type A</code><sub><code>0</code></sub><code> A</code><sub><code>1</code></sub>
-包含
-<code>A</code><sub><code>0</code></sub><code> -&gt; A</code><sub><code>1</code></sub><code> -&gt; Type</code>
-作为定义同构意义下的收缩）。</p>
+相互关联；同时每条参数性方向各自维持其核心性质（例如二元内部方向下，任意关系
+<code>R : A</code><sub><code>0</code></sub><code> -&gt; A</code><sub><code>1</code></sub><code> -&gt; Type</code>
+都可经由
+<code>Gel A</code><sub><code>0</code></sub><code> A</code><sub><code>1</code></sub><code> R</code>
+打包进
+<code>Br Type A</code><sub><code>0</code></sub><code> A</code><sub><code>1</code></sub>，且按端点取出后（<code>Gel A</code><sub><code>0</code></sub><code> A</code><sub><code>1</code></sub><code> R a b</code>）与原关系
+<code>R a b</code> 定义同构、不丢信息；反过来则不要求（因
+<code>Br Type</code> 本身无 <span
+class="math inline">\(\eta\)</span>-规则），即术语所谓“定义同构意义下的收缩（retract）”）。</p>
 <p><strong>2. 这个多向预层模型就是 Narya 的模型吗？（三点澄清）</strong>
 大体上，多向预层模型确实是 Narya
 参数性功能的目标语义框架，但需要避免以下三个常见误解：</p>
