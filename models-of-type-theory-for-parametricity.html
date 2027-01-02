@@ -147,51 +147,51 @@ function)在所有类型上都表现出相同的行为」这一事实，例如�
 <span class="math inline">\(\Pi(A:\mathsf{Ty}).\,A \to A\)</span>
 的函数只有一个。为了使其形式化，我们为每个类型指派一个（二元）关系(relation)，并证明所有项都尊重其所属类型所对应的关系。我将仿照 <span class="citation">[<a href="#ref-wadler89">21</a>]</span>给出一个简化的构造。对于类型 <span
 class="math inline">\(A\)</span>，我用 <span
-class="math inline">\(\mathcal{A}\)</span>
+class="math inline">\(\mathscr{A}\)</span>
 表示它对应的关系。如果有一个基本类型如 <span
 class="math inline">\(\mathsf{Bool}\)</span>，其关系就是恒等关系：<span
-class="math inline">\((x,y) \in \mathcal{R} \iff x =
+class="math inline">\((x,y) \in \mathscr{R} \iff x =
 y\)</span>。对于乘积类型 <span class="math inline">\(A \times
-B\)</span>，其关系是 <span class="math inline">\(\mathcal{A}\)</span> 与
-<span class="math inline">\(\mathcal{B}\)</span> 的乘积，即 <span
-class="math inline">\(((x,y),(z,t)) \in \mathcal{A} \times \mathcal{B}
-\iff (x,z) \in \mathcal{A} \text{ 且 } (y,t) \in
-\mathcal{B}\)</span>。对于函数类型 <span class="math inline">\(A \to
-B\)</span>， <span class="math display">\[(f,g) \in \mathcal{A} \to
-\mathcal{B} \iff \forall (x,x&#39;) \in \mathcal{A},\; (f(x),g(x&#39;))
-\in \mathcal{B},\]</span>
+B\)</span>，其关系是 <span class="math inline">\(\mathscr{A}\)</span> 与
+<span class="math inline">\(\mathscr{B}\)</span> 的乘积，即 <span
+class="math inline">\(((x,y),(z,t)) \in \mathscr{A} \times \mathscr{B}
+\iff (x,z) \in \mathscr{A} \text{ 且 } (y,t) \in
+\mathscr{B}\)</span>。对于函数类型 <span class="math inline">\(A \to
+B\)</span>， <span class="math display">\[(f,g) \in \mathscr{A} \to
+\mathscr{B} \iff \forall (x,x&#39;) \in \mathscr{A},\; (f(x),g(x&#39;))
+\in \mathscr{B},\]</span>
 这意味着两个函数相关，当且仅当它们保持关系。最后，（类型）变量变成（关系）变量；而对于宇宙上的量化
 <span
 class="math inline">\(\Pi(A:\mathsf{Ty}).\,B\)</span>，我们需要对所有关系进行量化：
 <span class="math display">\[(T,T&#39;) \in \forall
-\mathcal{A}.\,\mathcal{B} \iff \forall A, A&#39;,\; \mathcal{X} \subset
+\mathscr{A}.\,\mathscr{B} \iff \forall A, A&#39;,\; \mathscr{X} \subset
 A \times A&#39;,\; (T(A),T&#39;(A&#39;)) \in
-\mathcal{B}(\mathcal{X}).\]</span></p>
+\mathscr{B}(\mathscr{X}).\]</span></p>
 <p>参数性定理表明：对于任意 <span class="math inline">\(t :
 A\)</span>，都有 <span class="math inline">\((t,t) \in
-\mathcal{A}\)</span>，这通过对语法作归纳即可证明。例如，考察类型 <span
+\mathscr{A}\)</span>，这通过对语法作归纳即可证明。例如，考察类型 <span
 class="math inline">\(\Pi(A:\mathsf{Ty}).\,A \to
 A\)</span>，我们得到的关系 <span
-class="math inline">\(\mathcal{R}\)</span> 为： <span
-class="math display">\[(f,f&#39;) \in \mathcal{R} \iff \forall A,
-A&#39;,\; \mathcal{X} \subset A \times A&#39;,\; (f(A),f&#39;(A&#39;))
-\in \mathcal{X} \to \mathcal{X},\]</span> 更显式地写作： <span
-class="math display">\[(f,f&#39;) \in \mathcal{R} \iff \forall A,
-A&#39;,\; \mathcal{X} \subset A \times A&#39;,\; \forall (x,x&#39;) \in
-\mathcal{X},\; (f(A)(x),f&#39;(A&#39;)(x&#39;)) \in
-\mathcal{X}.\]</span> 现在给定具有该类型的 <span
+class="math inline">\(\mathscr{R}\)</span> 为： <span
+class="math display">\[(f,f&#39;) \in \mathscr{R} \iff \forall A,
+A&#39;,\; \mathscr{X} \subset A \times A&#39;,\; (f(A),f&#39;(A&#39;))
+\in \mathscr{X} \to \mathscr{X},\]</span> 更显式地写作： <span
+class="math display">\[(f,f&#39;) \in \mathscr{R} \iff \forall A,
+A&#39;,\; \mathscr{X} \subset A \times A&#39;,\; \forall (x,x&#39;) \in
+\mathscr{X},\; (f(A)(x),f&#39;(A&#39;)(x&#39;)) \in
+\mathscr{X}.\]</span> 现在给定具有该类型的 <span
 class="math inline">\(f\)</span>、类型 <span
 class="math inline">\(A\)</span> 以及元素 <span class="math inline">\(a
 : A\)</span>，我们有 <span class="math inline">\((f,f) \in
-\mathcal{R}\)</span>；若取 <span class="math inline">\(A&#39; =
-\top\)</span> 并令关系 <span class="math inline">\(\mathcal{X}\)</span>
-为 <span class="math inline">\((x,x&#39;) \in \mathcal{X} \iff x =
+\mathscr{R}\)</span>；若取 <span class="math inline">\(A&#39; =
+\top\)</span> 并令关系 <span class="math inline">\(\mathscr{X}\)</span>
+为 <span class="math inline">\((x,x&#39;) \in \mathscr{X} \iff x =
 a\)</span>，则有 <span class="math inline">\((a,\mathsf{tt}) \in
-\mathcal{X}\)</span>。<a href="#fn5" class="footnote-ref" id="fnref5"
+\mathscr{X}\)</span>。<a href="#fn5" class="footnote-ref" id="fnref5"
 role="doc-noteref"><sup>5</sup></a>于是根据 <span
-class="math inline">\(\mathcal{R}\)</span> 的定义，<span
+class="math inline">\(\mathscr{R}\)</span> 的定义，<span
 class="math inline">\((f(A)(a),\mathsf{tt}) \in
-\mathcal{X}\)</span>，从而 <span class="math inline">\(f(A)(a) =
+\mathscr{X}\)</span>，从而 <span class="math inline">\(f(A)(a) =
 a\)</span>，故 <span class="math inline">\(f\)</span>
 就是多态恒等函数。这被称为「二元(binary)」参数性，因为我们使用的是二元关系；同样地，也可以讨论一元(unary)或一般的
 <span class="math inline">\(n\)</span> 元(<span
@@ -293,7 +293,7 @@ class="header-section-number">3</span> 类型论的模型</h1>
 <h2 data-number="3.1" id="带族范畴"><span
 class="header-section-number">3.1</span> 带族范畴</h2>
 <p>范畴论 <span class="citation">[<a href="#ref-maclane">15</a>]</span>是一个用于描述一组对象(object)及其间态射(morphism)的通用框架。例如，集合（对象）以及集合之间的映射（态射）构成一个范畴。作为初步近似，一个范畴
-<span class="math inline">\(\mathcal{C}\)</span>
+<span class="math inline">\(\mathscr{C}\)</span>
 只是一个有向多重图（箭图, quiver）：每个顶点 <span
 class="math inline">\(a\)</span> 上都有一个称为恒等态射(identity
 morphism)的自环 <span
@@ -304,22 +304,22 @@ class="math inline">\(x \xrightarrow{g \circ f} z\)</span>
 良定义），且复合满足结合律 <span class="math inline">\((h \circ g) \circ
 f = h \circ (g \circ
 f)\)</span>。顾名思义，任何箭头与恒等态射复合仍得到其自身。顶点称为对象，箭头称为态射。我们用
-<span class="math inline">\(\mathcal{C}(x,y)\)</span> 表示范畴中对象
+<span class="math inline">\(\mathscr{C}(x,y)\)</span> 表示范畴中对象
 <span class="math inline">\(x\)</span> 与 <span
 class="math inline">\(y\)</span> 之间的态射集合，对 <span
-class="math inline">\(f \in \mathcal{C}(x,y)\)</span> 记作 <span
+class="math inline">\(f \in \mathscr{C}(x,y)\)</span> 记作 <span
 class="math inline">\(f : x \to
 y\)</span>。一个关键例子是类型论的语法范畴(syntactic
 category)，其对象是语境，态射是替换(substitution)。反过来，若给定一个范畴
 <span
-class="math inline">\(\mathcal{C}\)</span>，在满足若干条件下，我们可以将其对象视作语境，将态射视作语境间的替换。下面我给出形式化条件（不展开全部细节），并附以清晰的类型论翻译（部分术语将在下一小节解释）：</p>
+class="math inline">\(\mathscr{C}\)</span>，在满足若干条件下，我们可以将其对象视作语境，将态射视作语境间的替换。下面我给出形式化条件（不展开全部细节），并附以清晰的类型论翻译（部分术语将在下一小节解释）：</p>
 <ul>
 <li><p>存在一个终对象(terminal object)，即存在空语境 <span
 class="math inline">\(\diamond\)</span>，以及从任意语境 <span
 class="math inline">\(\Gamma\)</span> 到空语境的唯一替换 <span
 class="math inline">\(\epsilon_\Gamma\)</span>。</p></li>
 <li><p>存在一个反变函子（即预层）<span
-class="math inline">\(\mathcal{C}^\mathrm{op}\to\mathsf{Fam}\)</span>（见下文）；其中
+class="math inline">\(\mathscr{C}^\mathrm{op}\to\mathsf{Fam}\)</span>（见下文）；其中
 <span class="math inline">\(\mathsf{Fam}\)</span> 的对象为集合族 <span
 class="math inline">\((Y_i)_{i \in X}\)</span>（<span
 class="math inline">\(X\)</span> 与各 <span
@@ -343,15 +343,14 @@ class="math inline">\(\mathsf{p}_{\Gamma,A} : \Gamma
 \mathop{\triangleright}A \to \Gamma\)</span>、项 <span
 class="math inline">\(\mathsf{q}_{\Gamma,A} \in \mathsf{Tm}\,(\Gamma
 \mathop{\triangleright}A)\,A[\mathsf{p}_{\Gamma,A}]\)</span>（其中 <span
-class="math inline">\([\mathord{\hspace{1pt}\text{--}\hspace{1pt}}]\)</span>
+class="math inline">\([\mathord{\_}]\)</span>
 表示替换的作用）以及一个（自然的）同构： <span
-class="math display">\[\langle
-\mathord{\hspace{1pt}\text{--}\hspace{1pt}},
-\mathord{\hspace{1pt}\text{--}\hspace{1pt}}\rangle : \{(\gamma, a) \mid
-\gamma : \Delta \to \Gamma,\; a \in \mathsf{Tm}\,\Delta\,A[\gamma]\}
-\cong \mathcal{C}(\Delta, \Gamma \mathop{\triangleright}A),\]</span>
-使得 <span class="math inline">\(\mathsf{p}_{\Gamma,A} \circ \langle
-\gamma, a \rangle = \gamma\)</span> 且 <span
+class="math display">\[\langle \mathord{\_},
+\mathord{\_}\rangle : \{(\gamma, a) \mid \gamma : \Delta
+\to \Gamma,\; a \in \mathsf{Tm}\,\Delta\,A[\gamma]\} \cong
+\mathscr{C}(\Delta, \Gamma \mathop{\triangleright}A),\]</span> 使得
+<span class="math inline">\(\mathsf{p}_{\Gamma,A} \circ \langle \gamma,
+a \rangle = \gamma\)</span> 且 <span
 class="math inline">\(\mathsf{q}_{\Gamma,A}[\langle \gamma, a \rangle] =
 a\)</span>（注意同构的自然性已足够，因为 <span
 class="math inline">\(\mathsf{p}\)</span> 和 <span
@@ -379,29 +378,29 @@ class="header-section-number">3.2</span> 预层模型</h2>
 <p>至此，我们需要给出（或回顾）若干范畴论定义。</p>
 <h4 class="unnumbered" id="定义-1.">定义 1.</h4>
 <p>两个范畴之间的<strong>函子(functor)</strong> <span
-class="math inline">\(F : \mathcal{A}\to \mathcal{B}\)</span>
+class="math inline">\(F : \mathscr{A}\to \mathscr{B}\)</span>
 是对象与态射上的映射，满足 <span class="math inline">\(F(\mathsf{id}_a)
 = \mathsf{id}_{F(a)}\)</span> 且 <span class="math inline">\(F(f \circ
 g) = F(f) \circ F(g)\)</span>。若 <span
-class="math inline">\(\mathcal{C}\)</span>
+class="math inline">\(\mathscr{C}\)</span>
 是一个范畴，其<strong>反范畴(opposite category)</strong> <span
-class="math inline">\(\mathcal{C}^\mathrm{op}\)</span>
+class="math inline">\(\mathscr{C}^\mathrm{op}\)</span>
 是将所有箭头反向后得到的图。<span
-class="math inline">\(\mathcal{C}\)</span>
+class="math inline">\(\mathscr{C}\)</span>
 上的<strong>预层(presheaf)</strong>是 <span
-class="math inline">\(\mathcal{C}\)</span> 上的反变函子，即函子 <span
-class="math inline">\(\mathcal{C}^\mathrm{op}\to
+class="math inline">\(\mathscr{C}\)</span> 上的反变函子，即函子 <span
+class="math inline">\(\mathscr{C}^\mathrm{op}\to
 \mathsf{Set}\)</span>（反转复合顺序，即 <span class="math inline">\((f
 \circ g)^\Gamma = g^\Gamma \circ f^\Gamma\)</span>），其中 <span
 class="math inline">\(\mathsf{Set}\)</span> 为集合与映射构成的范畴。</p>
-<p>换言之，预层是由 <span class="math inline">\(\mathcal{C}\)</span>
-的对象集合 <span class="math inline">\(|\mathcal{C}|\)</span>
+<p>换言之，预层是由 <span class="math inline">\(\mathscr{C}\)</span>
+的对象集合 <span class="math inline">\(|\mathscr{C}|\)</span>
 索引的一族集合。此外，对索引对象之间的每个态射，都有一个沿反方向诱导的集合映射。并且这些映射表现得像函子一样：由态射复合所诱导的映射等于各自诱导映射的复合，由恒等态射所诱导的映射是恒等映射。</p>
 <h4 class="unnumbered" id="定义-2.">定义 2.</h4>
-<p>两个函子 <span class="math inline">\(F, G : \mathcal{A}\to
-\mathcal{B}\)</span> 之间的<strong>自然变换(natural
+<p>两个函子 <span class="math inline">\(F, G : \mathscr{A}\to
+\mathscr{B}\)</span> 之间的<strong>自然变换(natural
 transformation)</strong> <span class="math inline">\(\alpha\)</span>
-是一族对 <span class="math inline">\(\mathcal{A}\)</span> 中每个对象
+是一族对 <span class="math inline">\(\mathscr{A}\)</span> 中每个对象
 <span class="math inline">\(a\)</span> 给出的态射 <span
 class="math inline">\(F(a) \xrightarrow{\alpha_a}
 G(a)\)</span>，使得对每个态射 <span class="math inline">\(a
@@ -549,12 +548,12 @@ G(a)\)</span>，使得对每个态射 <span class="math inline">\(a
 </figure>
 <p>图交换意味着两条复合路径（先右后下与先下后右）得到相同的箭头。预层及其间的自然变换构成范畴
 <span
-class="math inline">\(\mathsf{PSh}(\mathcal{C})\)</span>。现在我们可以陈述模型构造的第一步。</p>
+class="math inline">\(\mathsf{PSh}(\mathscr{C})\)</span>。现在我们可以陈述模型构造的第一步。</p>
 <h4 class="unnumbered" id="定理-3.">定理 3.</h4>
 <p>在固定的宇宙层级约定下，若底范畴 <span
-class="math inline">\(\mathcal{C}\)</span>
+class="math inline">\(\mathscr{C}\)</span>
 是相对于所选宇宙的小范畴，则其集合值预层范畴 <span
-class="math inline">\(\mathsf{PSh}(\mathcal{C})\)</span>
+class="math inline">\(\mathsf{PSh}(\mathscr{C})\)</span>
 可以被赋予相应的 CwF
 结构；必要时应将预层及其值放在适当的更大宇宙中。</p>
 <h4 class="unnumbered" id="构造概述.">构造概述.</h4>
@@ -570,7 +569,7 @@ class="math inline">\(\Gamma(f)\)</span>，但那样记号过于繁重）。类�
 <span class="math inline">\(A \in \mathsf{Ty}\,\Gamma\)</span> 是 <span
 class="math inline">\(\Gamma\)</span> 的「元素范畴(category of
 elements)」上的预层，即由 <span class="math inline">\(\{(I,\gamma_I)
-\mid I \in |\mathcal{C}|,\; \gamma_I \in \Gamma(I)\}\)</span>
+\mid I \in |\mathscr{C}|,\; \gamma_I \in \Gamma(I)\}\)</span>
 索引的一族集合，并在每个配对 <span
 class="math inline">\((I,\gamma_I)\)</span> 与 <span
 class="math inline">\((J,f^\Gamma(\gamma_I))\)</span>（其中 <span
@@ -579,7 +578,7 @@ class="math inline">\(f^A : A(I,\gamma_I) \to
 A(J,f^\Gamma(\gamma_I))\)</span>。替换 <span
 class="math inline">\(\sigma : \Delta \to \Gamma\)</span> 是逐点映射
 <span class="math inline">\((\sigma_I)_{I \in
-|\mathcal{C}|}\)</span>，它通过预复合 <span
+|\mathscr{C}|}\)</span>，它通过预复合 <span
 class="math inline">\((I,\delta_I) \mapsto
 (I,\sigma_I(\delta_I))\)</span> 作用于类型，即 <span
 class="math inline">\(A[\sigma](I,\delta_I) =
@@ -675,7 +674,7 @@ class="math inline">\(A \cong B\)</span>。</p>
 <h2 data-number="3.3" id="立方体们"><span
 class="header-section-number">3.3</span> 立方体（们）</h2>
 <p>现在我们只需为预层模型选择底范畴 <span
-class="math inline">\(\mathcal{C}\)</span>。历史上，HoTT
+class="math inline">\(\mathscr{C}\)</span>。历史上，HoTT
 的一个重要早期语义模型是建立在单纯集范畴(category of simplicial
 sets)上的<strong>单纯集模型(simplicial-set model)</strong> <span class="citation">[<a href="#ref-kl12">12</a>]</span>，而不是通常所说的“单纯富集范畴”（simplicial
 category）。Bezem、Coquand 与 Parmann
@@ -712,16 +711,13 @@ class="math inline">\(o, i : e \to \mathbb{I}\)</span>
 上的自由对称半笛卡尔严格幺半范畴(free symmetric semicartesian strict
 monoidal category)。<a href="#fn11" class="footnote-ref" id="fnref11"
 role="doc-noteref"><sup>11</sup></a>我们可以把自由范畴想作带有若干使其成为范畴的约束条件的自由图；而幺半范畴是配有二元运算
-<span
-class="math inline">\(\mathord{\hspace{1pt}\text{--}\hspace{1pt}}\otimes
-\mathord{\hspace{1pt}\text{--}\hspace{1pt}}\)</span>、该运算的「中性元」<span
+<span class="math inline">\(\mathord{\_}\otimes
+\mathord{\_}\)</span>、该运算的「中性元」<span
 class="math inline">\(e\)</span>
 及若干附加方程的范畴。一种不那么抽象的描述是：它是一个以有限集为对象的幺半范畴，幺半结构
-<span
-class="math inline">\(\mathord{\hspace{1pt}\text{--}\hspace{1pt}}\otimes
-\mathord{\hspace{1pt}\text{--}\hspace{1pt}}\)</span>
-由不相交并给出，单位元为空集，而从 <span
-class="math inline">\(J\)</span> 到 <span
+<span class="math inline">\(\mathord{\_}\otimes
+\mathord{\_}\)</span> 由不相交并给出，单位元为空集，而从
+<span class="math inline">\(J\)</span> 到 <span
 class="math inline">\(I\)</span> 的态射是映射 <span
 class="math inline">\(I \to J \sqcup
 \{+,-\}\)</span>，且将该映射限制到取值落在 <span
@@ -734,17 +730,16 @@ class="math inline">\(\mathbb{I}\)</span>（单元素集）简写为 <span
 class="math inline">\(1\)</span>，<span class="math inline">\(\mathbb{I}
 \otimes \mathbb{I}\)</span> 简写为 <span
 class="math inline">\(2\)</span>，等等，并用 <span
-class="math inline">\(\mathord{\hspace{1pt}\text{--}\hspace{1pt}}+
-\mathord{\hspace{1pt}\text{--}\hspace{1pt}}\)</span> 表示 <span
-class="math inline">\(\mathord{\hspace{1pt}\text{--}\hspace{1pt}}\otimes
-\mathord{\hspace{1pt}\text{--}\hspace{1pt}}\)</span>。特别地，令 <span
-class="math inline">\(\mathsf{suc}:=
-\mathord{\hspace{1pt}\text{--}\hspace{1pt}}+
+class="math inline">\(\mathord{\_}+
+\mathord{\_}\)</span> 表示 <span
+class="math inline">\(\mathord{\_}\otimes
+\mathord{\_}\)</span>。特别地，令 <span
+class="math inline">\(\mathsf{suc}:= \mathord{\_}+
 1\)</span>，它是一个在态射上作用为 <span
-class="math inline">\(\mathord{\hspace{1pt}\text{--}\hspace{1pt}}+
-\mathsf{id}_1\)</span> 的函子。注意我们也可以对函数应用 <span
-class="math inline">\(\mathord{\hspace{1pt}\text{--}\hspace{1pt}}+
-\mathord{\hspace{1pt}\text{--}\hspace{1pt}}\)</span>，从而得到定义域之和与上域之和之间的函数。</p>
+class="math inline">\(\mathord{\_}+ \mathsf{id}_1\)</span>
+的函子。注意我们也可以对函数应用 <span
+class="math inline">\(\mathord{\_}+
+\mathord{\_}\)</span>，从而得到定义域之和与上域之和之间的函数。</p>
 <p>由此我们得到下图：<a href="#fn13" class="footnote-ref" id="fnref13"
 role="doc-noteref"><sup>13</sup></a></p>
 <figure class="diagram"><svg role="img" aria-label="图 2" style="max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="241.38" height="199.71" viewBox="0 0 104.95 86.83">
@@ -954,7 +949,7 @@ extension)给出）。更具体地，对任意语境 <span
 class="math inline">\(\Gamma\)</span>，定义： <span
 class="math display">\[\Gamma.\{\square^1\}(I) = \{o,i\} \times
 \Gamma(I) \sqcup \{(I_0, I_1, \gamma_{I&#39;}) \mid I_0, I_1 \in
-|\mathcal{C}|,\; I = I_0 + 1 + I_1,\; I&#39; := I_0 + I_1,\;
+|\mathscr{C}|,\; I = I_0 + 1 + I_1,\; I&#39; := I_0 + I_1,\;
 \gamma_{I&#39;} \in \Gamma(I&#39;)\}.\]</span>
 直观上，我们的语境是立方集(cubical
 set)，而与自然数同构的对象代表维度：<span
@@ -1023,7 +1018,7 @@ class="math inline">\(4\)</span> 条，因为连接每个点的两个副本）�
 </svg>
 </figure>
 <p>其中的「分类讨论」<span class="math inline">\(I_0, I_1 \in
-|\mathcal{C}|,\; I = I_0 + 1 + I_1\)</span>
+|\mathscr{C}|,\; I = I_0 + 1 + I_1\)</span>
 仅仅源于维度的名称（位置）很重要，因此由两条正交的线构造一个正方形有两种方式（可以交换维度）。态射上的作用定义起来更复杂一些：直观上
 <span class="math inline">\(o\)</span> 和 <span
 class="math inline">\(i\)</span>
@@ -1036,7 +1031,7 @@ class="math inline">\(s\)</span>
 两个副本的那个维度；此时，对态射 <span class="math inline">\(f : J \to
 I_0+I_1\)</span>（经维度交换后），诱导态射会把 <span
 class="math inline">\(\{(I_0,I_1,\gamma_{I&#39;}) \mid I_0,I_1 \in
-|\mathcal{C}|,\; I = I_0 + 1 + I_1,\; \gamma_{I&#39;} \in
+|\mathscr{C}|,\; I = I_0 + 1 + I_1,\; \gamma_{I&#39;} \in
 \Gamma(I_0+I_1)\}\)</span> 中的元素送到 <span
 class="math inline">\(\{o,i\} \times \Gamma(J)\)</span>
 中的元素，具体取决于所用的是哪一个端点映射（原文作「退化态射」）：<a
@@ -1966,7 +1961,7 @@ class="math display">\[\begin{alignedat}{2}
   &amp;\mathsf{ap}: \mathsf{Tm}\,(\Gamma
 \mathop{\triangleright}A)\,(B[\mathsf{p}]) \to \mathsf{Tm}\,(\Gamma
 \mathop{\triangleright}\forall A)\,(\forall B[\mathsf{p}])
-&amp;\qquad&amp; k_{\mathord{\hspace{1pt}\text{--}\hspace{1pt}}} : (A :
+&amp;\qquad&amp; k_{\mathord{\_}} : (A :
 \mathsf{Ty}\,\Gamma) \to \mathsf{Tm}\,(\Gamma
 \mathop{\triangleright}\forall A)\,(A[\mathsf{p}]) \\
   &amp;\mathsf{ap}\,t :=
@@ -1977,9 +1972,9 @@ class="math display">\[\begin{alignedat}{2}
   &amp;\mathord{{\forall}{\hspace{-0.15em}}\mathsf{d}}:
 \mathsf{Ty}\,(\Gamma \mathop{\triangleright}A) \to \mathsf{Ty}\,(\Gamma
 \mathop{\triangleright}\forall A) &amp;&amp;
-\mathsf{R}_{\mathord{\hspace{1pt}\text{--}\hspace{1pt}}} : (A :
-\mathsf{Ty}\,\Gamma) \to \mathsf{Tm}\,(\Gamma
-\mathop{\triangleright}A)\,(\forall A[\mathsf{p}]) \\
+\mathsf{R}_{\mathord{\_}} : (A : \mathsf{Ty}\,\Gamma) \to
+\mathsf{Tm}\,(\Gamma \mathop{\triangleright}A)\,(\forall A[\mathsf{p}])
+\\
   &amp;\mathord{{\forall}{\hspace{-0.15em}}\mathsf{d}}B :=
 (\mathord{{\color{#9c2a2a}{\forall}}}B)[{\color{#9c2a2a}{\mathsf{R}}}_\Gamma
 \uparrow] &amp;&amp; \mathsf{R}_A :=
@@ -1988,10 +1983,9 @@ class="math display">\[\begin{alignedat}{2}
   &amp;\mathsf{apd}: \mathsf{Tm}\,(\Gamma \mathop{\triangleright}A)\,B
 \to \mathsf{Tm}\,(\Gamma \mathop{\triangleright}\forall
 A)\,(\mathord{{\forall}{\hspace{-0.15em}}\mathsf{d}}B) &amp;&amp;
-\mathsf{S}_{\mathord{\hspace{1pt}\text{--}\hspace{1pt}}} : (A :
-\mathsf{Ty}\,\Gamma) \to \mathsf{Tm}\,(\Gamma
-\mathop{\triangleright}\forall(\forall A))\,(\forall(\forall
-A)[\mathsf{p}]) \\
+\mathsf{S}_{\mathord{\_}} : (A : \mathsf{Ty}\,\Gamma) \to
+\mathsf{Tm}\,(\Gamma \mathop{\triangleright}\forall(\forall
+A))\,(\forall(\forall A)[\mathsf{p}]) \\
   &amp;\mathsf{apd}\,t :=
 (\mathord{{\color{#9c2a2a}{\forall}}}t)[{\color{#9c2a2a}{\mathsf{R}}}_\Gamma
 \uparrow] &amp;&amp; \mathsf{S}_A :=
@@ -2642,12 +2636,12 @@ extensionality)的外延类型论作为元语言（同样也可理解为在构�
 href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn5"><p>译者注[原报告校勘；原报告第 4 页]：原文写作「<span
 class="math inline">\((a,\_) \in
-\mathcal{X}\)</span>」，未指明第二分量所在的类型 <span
+\mathscr{X}\)</span>」，未指明第二分量所在的类型 <span
 class="math inline">\(A&#39;\)</span>；取 <span
 class="math inline">\(A&#39; = \top\)</span> 及 <span
 class="math inline">\(x&#39; = \mathsf{tt}\)</span>（或取 <span
 class="math inline">\(A&#39; = A\)</span>，由 <span
-class="math inline">\((a,a) \in \mathcal{X}\)</span>
+class="math inline">\((a,a) \in \mathscr{X}\)</span>
 同样可得结论）可使其严格成立。<a href="#fnref5" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
 <li id="fn6"><p>译者注[原报告校勘；原报告第 5 页]：原文此处写作 <span
@@ -2707,10 +2701,10 @@ role="doc-backlink">↩︎</a></p></li>
 class="math inline">\(\square\)</span>。<a href="#fnref13"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn14"><p>译者注[记号约定]：本报告中 <span
-class="math inline">\(\mathsf{suc}:=
-\mathord{\hspace{1pt}\text{--}\hspace{1pt}}+ 1\)</span>
-在<strong>右侧</strong>加 <span class="math inline">\(1\)</span>，而
-<span class="math inline">\(\mathsf{F}_I = \mathsf{id}_I + f\)</span>
+class="math inline">\(\mathsf{suc}:= \mathord{\_}+
+1\)</span> 在<strong>右侧</strong>加 <span
+class="math inline">\(1\)</span>，而 <span
+class="math inline">\(\mathsf{F}_I = \mathsf{id}_I + f\)</span>
 在右侧作用，故下标写作 <span
 class="math inline">\(k_{I+1}\)</span>、<span
 class="math inline">\(\mathsf{R}_{I+1}\)</span>、<span
@@ -2792,7 +2786,7 @@ class="math inline">\(\gamma_{I+1}\)</span>，第二行漏掉了 <span
 class="math inline">\(\mathsf{suc}\)</span> 并写作 <span
 class="math inline">\(f^{\forall A}(a_{I+1}) =
 f^A(a_{I+1})\)</span>。按本报告 <span
-class="math inline">\(\mathsf{suc}=\mathord{\hspace{1pt}\text{--}\hspace{1pt}}+1\)</span>
+class="math inline">\(\mathsf{suc}=\mathord{\_}+1\)</span>
 的右加约定，类型上的重索引必须经 <span
 class="math inline">\(\mathsf{suc}\)</span> 提升为 <span
 class="math inline">\((\mathsf{suc}\,f)^A(a_{I+1})\)</span>（论文 <span class="citation">[<a href="#ref-ourpaper">1</a>]</span> 问题 3.7 (1)
